@@ -1,0 +1,87 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci --legacy-peer-deps
+
+      - name: Web typecheck & unit tests
+        working-directory: web
+        run: |
+          npm run typecheck
+          npm test
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Kotlin tests
+        run: ./gradlew test --console=plain
+
+      - name: Build unsigned module
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        run: ./gradlew zipModule --console=plain
+
+      - name: Restore signing material
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          CERT_P7B_BASE64: ${{ secrets.IGNITION_SIGNING_CERT_P7B }}
+          KEYSTORE_BASE64: ${{ secrets.IGNITION_SIGNING_KEYSTORE }}
+        run: |
+          mkdir -p .signing
+          printf '%s' "$CERT_P7B_BASE64" | base64 -d > .signing/cert.p7b
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > .signing/keystore.jks
+
+      - name: Build signed module
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          ./gradlew zipModule signModule --console=plain \
+            -PsignModule=true \
+            -PmoduleVersion="${GITHUB_REF_NAME#v}" \
+            -Pignition.signing.certFile=.signing/cert.p7b \
+            -Pignition.signing.certAlias="$CERT_ALIAS" \
+            -Pignition.signing.certPassword="$CERT_PASSWORD" \
+            -Pignition.signing.keystoreFile=.signing/keystore.jks \
+            -Pignition.signing.keystorePassword="$KEYSTORE_PASSWORD"
+        env:
+          CERT_ALIAS: ${{ secrets.IGNITION_SIGNING_CERT_ALIAS }}
+          CERT_PASSWORD: ${{ secrets.IGNITION_SIGNING_CERT_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.IGNITION_SIGNING_KEYSTORE_PASSWORD }}
+
+      - name: Scrub signing material
+        if: always()
+        run: rm -rf .signing
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crucible-perspective-components-modl
+          path: build/*.modl
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.modl

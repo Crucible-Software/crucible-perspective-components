@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "styleUrl": {
+      "type": ["string", "object"],
+      "description": "MapLibre style JSON URL or inline style specification object. Defaults to a clean offline-safe vector/OSM fallback.",
+      "default": {
+        "version": 8,
+        "sources": {
+          "osm": {
+            "type": "raster",
+            "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            "tileSize": 256,
+            "attribution": "© OpenStreetMap contributors"
+          }
+        },
+        "layers": [
+          {
+            "id": "osm-tiles",
+            "type": "raster",
+            "source": "osm"
+          }
+        ]
+      }
+    },
+    "center": {
+      "type": "object",
+      "description": "Initial/controlled center coordinate { lng, lat }.",
+      "default": { "lng": -98.5795, "lat": 39.8283 }
+    },
+    "zoom": {
+      "type": "number",
+      "default": 14
+    },
+    "pitch": {
+      "type": "number",
+      "default": 0
+    },
+    "bearing": {
+      "type": "number",
+      "default": 0
+    },
+    "markers": {
+      "type": "array",
+      "description": "Array of markers: [{ id, lng, lat, label?, color?, popupHtml?, viewPath?, viewParams? }].",
+      "default": []
+    },
+    "geoJsonLayers": {
+      "type": "array",
+      "description": "Array of GeoJSON overlays: [{ id, data, type: 'fill'|'line'|'circle', paint?: {} }].",
+      "default": []
+    },
+    "showNavigationControl": {
+      "type": "boolean",
+      "default": true
+    },
+    "showScaleControl": {
+      "type": "boolean",
+      "default": true
+    },
+    "interactive": {
+      "type": "boolean",
+      "default": true
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

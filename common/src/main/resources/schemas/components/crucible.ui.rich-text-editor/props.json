@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "HTML document content (bidirectional).",
+      "default": "<p>Shift handoff notes...</p>"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Enter operator notes..."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "showToolbar": {
+      "type": "boolean",
+      "default": true
+    },
+    "maxLength": {
+      "type": ["number", "null"],
+      "default": null
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

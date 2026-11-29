@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "option": {
+      "type": "object",
+      "description": "Apache ECharts 6 option object.",
+      "default": {
+        "tooltip": { "trigger": "axis" },
+        "xAxis": { "type": "category", "data": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00"] },
+        "yAxis": { "type": "value" },
+        "series": [
+          {
+            "name": "Temp (F)",
+            "type": "line",
+            "smooth": true,
+            "data": [72, 75, 81, 86, 84, 79]
+          }
+        ]
+      }
+    },
+    "renderer": {
+      "type": "string",
+      "enum": ["canvas", "svg"],
+      "default": "canvas"
+    },
+    "theme": {
+      "type": ["string", "object"],
+      "description": "'auto' follows the active Perspective theme, or pass 'light', 'dark', or a custom ECharts theme object.",
+      "default": "auto"
+    },
+    "notMerge": {
+      "type": "boolean",
+      "default": true
+    },
+    "lazyUpdate": {
+      "type": "boolean",
+      "default": false
+    },
+    "useDirtyRect": {
+      "type": "boolean",
+      "default": false
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

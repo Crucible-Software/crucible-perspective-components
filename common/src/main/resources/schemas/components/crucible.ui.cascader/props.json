@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "options": {
+      "type": "array",
+      "description": "Hierarchical tree of options: [{ value, label, disabled?, children?: [...] }].",
+      "default": [
+        {
+          "value": "plant-1",
+          "label": "Plant 01",
+          "children": [
+            {
+              "value": "area-1",
+              "label": "Process Area 1",
+              "children": [
+                { "value": "TK-101", "label": "Tank 101" },
+                { "value": "TK-102", "label": "Tank 102" }
+              ]
+            },
+            {
+              "value": "area-2",
+              "label": "Utilities",
+              "children": [
+                { "value": "HX-201", "label": "Heat Exchanger 201" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "value": {
+      "type": "array",
+      "description": "Selected path array (single mode: ['plant-1','area-1','TK-101']) or array of path arrays (multiple mode).",
+      "default": []
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": true
+    },
+    "changeOnSelect": {
+      "type": "boolean",
+      "description": "Allow selecting intermediate non-leaf nodes.",
+      "default": false
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "separator": {
+      "type": "string",
+      "default": " / "
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Select equipment..."
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

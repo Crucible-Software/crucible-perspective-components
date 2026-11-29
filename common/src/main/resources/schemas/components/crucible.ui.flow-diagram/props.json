@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "description": "Array of React Flow nodes. Use type 'perspectiveView' with data.viewPath and data.viewParams to embed live Perspective Views.",
+      "default": [
+        {
+          "id": "pump-1",
+          "type": "default",
+          "position": { "x": 60, "y": 80 },
+          "data": { "label": "Feed Pump P-101" }
+        },
+        {
+          "id": "tank-1",
+          "type": "default",
+          "position": { "x": 320, "y": 80 },
+          "data": { "label": "Process Tank TK-101" }
+        }
+      ]
+    },
+    "edges": {
+      "type": "array",
+      "description": "Array of React Flow edges connecting node handles.",
+      "default": [
+        {
+          "id": "e-pump1-tank1",
+          "source": "pump-1",
+          "target": "tank-1",
+          "animated": true,
+          "label": "Transfer"
+        }
+      ]
+    },
+    "dataMode": {
+      "type": "string",
+      "enum": ["props", "local"],
+      "description": "In 'props' mode nodes/edges sync through Perspective properties; in 'local' mode large graphs stay in browser memory and are manipulated via JS bridge.",
+      "default": "props"
+    },
+    "editable": {
+      "type": "boolean",
+      "description": "Allow dragging nodes, connecting edges, and deleting selection.",
+      "default": true
+    },
+    "fitViewOnMount": {
+      "type": "boolean",
+      "description": "Automatically fit all nodes into view on initial mount.",
+      "default": true
+    },
+    "showControls": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMiniMap": {
+      "type": "boolean",
+      "default": true
+    },
+    "showBackground": {
+      "type": "boolean",
+      "default": true
+    },
+    "onlyRenderVisibleElements": {
+      "type": "boolean",
+      "default": true
+    },
+    "layout": {
+      "type": "object",
+      "description": "ELK auto-layout configuration (algorithm, direction, spacing, trigger counter).",
+      "default": {
+        "algorithm": "layered",
+        "direction": "RIGHT",
+        "nodeSpacing": 60,
+        "layerSpacing": 100,
+        "trigger": 0
+      }
+    },
+    "performance": {
+      "type": "object",
+      "description": "LOD placeholder threshold for embedded Perspective View nodes at low zoom.",
+      "default": {
+        "lodZoomThreshold": 0.35
+      }
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

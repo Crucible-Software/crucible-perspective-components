@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "viewPath": {
+      "type": "string",
+      "description": "Perspective View path to mount inside the pan/zoom canvas.",
+      "default": ""
+    },
+    "viewParams": {
+      "type": "object",
+      "description": "Input parameters passed to the embedded Perspective View.",
+      "default": {}
+    },
+    "minZoom": {
+      "type": "number",
+      "default": 0.2
+    },
+    "maxZoom": {
+      "type": "number",
+      "default": 4.0
+    },
+    "initialZoom": {
+      "type": "number",
+      "default": 1.0
+    },
+    "zoomStep": {
+      "type": "number",
+      "default": 0.15
+    },
+    "panEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "wheelZoomEnabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "showControls": {
+      "type": "boolean",
+      "default": true
+    },
+    "disablePanSelector": {
+      "type": "string",
+      "description": "CSS selector for interactive elements inside the view where dragging should not pan.",
+      "default": "input, textarea, select, button, [data-no-pan]"
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

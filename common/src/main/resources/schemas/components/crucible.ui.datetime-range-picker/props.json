@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "properties": {
+    "startMs": {
+      "type": ["number", "null"],
+      "description": "Range start timestamp in UTC epoch milliseconds.",
+      "default": null
+    },
+    "endMs": {
+      "type": ["number", "null"],
+      "description": "Range end timestamp in UTC epoch milliseconds.",
+      "default": null
+    },
+    "showTime": {
+      "type": "boolean",
+      "description": "Include HH:mm time pickers alongside the dual calendar.",
+      "default": true
+    },
+    "presets": {
+      "type": "array",
+      "description": "Quick range presets. Each item has id, label, and either relativeMs or startMs/endMs.",
+      "default": [
+        { "id": "last-1h", "label": "Last 1 Hour", "relativeMs": 3600000 },
+        { "id": "last-8h", "label": "Last 8 Hours (Shift)", "relativeMs": 28800000 },
+        { "id": "last-24h", "label": "Last 24 Hours", "relativeMs": 86400000 },
+        { "id": "last-7d", "label": "Last 7 Days", "relativeMs": 604800000 }
+      ]
+    },
+    "minMs": {
+      "type": ["number", "null"],
+      "description": "Optional earliest selectable UTC epoch ms.",
+      "default": null
+    },
+    "maxMs": {
+      "type": ["number", "null"],
+      "description": "Optional latest selectable UTC epoch ms.",
+      "default": null
+    },
+    "clearable": {
+      "type": "boolean",
+      "description": "Allow clearing the selected range to null.",
+      "default": true
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Disable user interaction.",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Placeholder text when no range is selected.",
+      "default": "Select date/time range..."
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

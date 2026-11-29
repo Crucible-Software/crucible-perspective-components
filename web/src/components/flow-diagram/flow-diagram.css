@@ -1,0 +1,71 @@
+@import '@xyflow/react/dist/style.css';
+
+.crucible-flow {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  position: relative;
+  border: 1px solid var(--crucible-border-subtle);
+  border-radius: var(--crucible-radius);
+  overflow: hidden;
+  background: var(--crucible-surface);
+}
+
+.crucible-flow .react-flow__node-default {
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  font-size: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.crucible-flow .react-flow__node.selected {
+  outline: 2px solid var(--crucible-accent);
+  outline-offset: 2px;
+}
+
+.crucible-flow-perspective-node {
+  width: 100%;
+  height: 100%;
+  min-width: 160px;
+  min-height: 80px;
+  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.crucible-flow-perspective-node [data-crucible-embedded-view],
+.crucible-flow-perspective-node [data-crucible-embedded-view] > div {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+.crucible-flow-lod-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--crucible-text-muted);
+  background: var(--crucible-surface);
+}
+
+.crucible-flow-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+}

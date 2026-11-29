@@ -1,0 +1,63 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+.crucible-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 1px solid var(--crucible-border-subtle);
+  border-radius: var(--crucible-radius);
+  overflow: hidden;
+  background: var(--crucible-surface);
+}
+
+.crucible-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.crucible-map-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  color: var(--crucible-text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.crucible-map-popup-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 15;
+  width: 280px;
+  max-height: 220px;
+  border-radius: var(--crucible-radius);
+  border: 1px solid var(--crucible-border);
+  background: var(--crucible-surface-elevated);
+  box-shadow: var(--crucible-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.crucible-map-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--crucible-border-subtle);
+  background: var(--crucible-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.crucible-map-popup-body {
+  flex: 1;
+  min-height: 120px;
+}

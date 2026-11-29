@@ -1,0 +1,11 @@
+{
+  "pages": {
+    "/": {
+      "title": "Crucible Perspective Components Showcase",
+      "viewPath": "Showcase"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

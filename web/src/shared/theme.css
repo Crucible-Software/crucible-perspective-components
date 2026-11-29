@@ -1,0 +1,99 @@
+/* Crucible Perspective Components — Unified Theme Tokens
+ * Maps cleanly to Ignition Perspective's built-in CSS variables with crisp light/dark fallbacks.
+ */
+:root {
+  --crucible-bg: var(--containerRoot, var(--neutral-10, #ffffff));
+  --crucible-surface: var(--neutral-20, #f8fafc);
+  --crucible-surface-elevated: var(--neutral-10, #ffffff);
+  --crucible-surface-hover: var(--neutral-30, #f1f5f9);
+  --crucible-border: var(--border, var(--neutral-40, #cbd5e1));
+  --crucible-border-subtle: var(--neutral-30, #e2e8f0);
+  --crucible-text: var(--neutral-90, #0f172a);
+  --crucible-text-muted: var(--neutral-60, #64748b);
+  --crucible-accent: var(--callToAction, var(--info, #2563eb));
+  --crucible-accent-hover: var(--callToAction--hover, #1d4ed8);
+  --crucible-accent-soft: color-mix(in srgb, var(--crucible-accent) 14%, transparent);
+  --crucible-danger: var(--error, #dc2626);
+  --crucible-success: var(--qual-good, #16a34a);
+  --crucible-radius: 6px;
+  --crucible-radius-sm: 4px;
+  --crucible-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+  --crucible-font: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --crucible-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.crucible-root {
+  box-sizing: border-box;
+  font-family: var(--crucible-font);
+  color: var(--crucible-text);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.crucible-root *,
+.crucible-root *::before,
+.crucible-root *::after {
+  box-sizing: border-box;
+}
+
+.crucible-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--crucible-radius-sm);
+  border: 1px solid var(--crucible-border);
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.crucible-btn:hover:not(:disabled) {
+  background: var(--crucible-surface-hover);
+  border-color: var(--crucible-accent);
+}
+
+.crucible-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.crucible-btn-primary {
+  background: var(--crucible-accent);
+  border-color: var(--crucible-accent);
+  color: #ffffff;
+}
+
+.crucible-btn-primary:hover:not(:disabled) {
+  background: var(--crucible-accent-hover);
+  border-color: var(--crucible-accent-hover);
+}
+
+.crucible-btn-icon {
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+}
+
+.crucible-input {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--crucible-radius-sm);
+  border: 1px solid var(--crucible-border);
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.crucible-input:focus {
+  border-color: var(--crucible-accent);
+  box-shadow: 0 0 0 2px var(--crucible-accent-soft);
+}

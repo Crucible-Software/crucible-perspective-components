@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "properties": {
+    "events": {
+      "type": "array",
+      "description": "Array of calendar events with id, title, startMs, endMs, optional resourceId, color, allDay, and rrule/exdates.",
+      "default": []
+    },
+    "resources": {
+      "type": "array",
+      "description": "Optional resource columns for day/week views (e.g., Line 1, Line 2): [{ id, title }].",
+      "default": []
+    },
+    "view": {
+      "type": "string",
+      "enum": ["month", "week", "work_week", "day", "agenda"],
+      "default": "week"
+    },
+    "dateMs": {
+      "type": ["number", "null"],
+      "description": "Anchor date in UTC epoch ms (defaults to today when null).",
+      "default": null
+    },
+    "visibleStartMs": {
+      "type": ["number", "null"],
+      "description": "Output: start of currently visible calendar window in UTC epoch ms.",
+      "default": null
+    },
+    "visibleEndMs": {
+      "type": ["number", "null"],
+      "description": "Output: end of currently visible calendar window in UTC epoch ms.",
+      "default": null
+    },
+    "draggable": {
+      "type": "boolean",
+      "default": true
+    },
+    "resizable": {
+      "type": "boolean",
+      "default": true
+    },
+    "selectable": {
+      "type": "boolean",
+      "default": true
+    },
+    "stepMinutes": {
+      "type": "number",
+      "default": 30
+    },
+    "maxRecurrenceInstances": {
+      "type": "number",
+      "description": "Safety bound for RRULE expansion per visible window.",
+      "default": 500
+    },
+    "style": {
+      "type": "object",
+      "default": { "classes": "" }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "custom": {},
+  "params": {
+    "name": "Process Tank TK-101",
+    "status": "ACTIVE",
+    "temp": "84.2 F"
+  },
+  "propConfig": {
+    "params.name": { "paramDirection": "input", "persistent": true },
+    "params.status": { "paramDirection": "input", "persistent": true },
+    "params.temp": { "paramDirection": "input", "persistent": true }
+  },
+  "props": {
+    "defaultSize": { "height": 110, "width": 200 }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": { "name": "root" },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "padding": "10px",
+        "gap": "4px",
+        "backgroundColor": "#eff6ff",
+        "border": "1px solid #3b82f6",
+        "borderRadius": "6px"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.display.label",
+        "meta": { "name": "Title" },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "property",
+              "config": { "path": "view.params.name" }
+            }
+          }
+        },
+        "props": {
+          "style": { "fontWeight": "700", "fontSize": "13px", "color": "#1e3a8a" }
+        }
+      },
+      {
+        "type": "ia.display.label",
+        "meta": { "name": "Status" },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "type": "expr",
+              "config": { "expression": "{view.params.status} + ' · ' + {view.params.temp}" }
+            }
+          }
+        },
+        "props": {
+          "style": { "fontSize": "12px", "color": "#1d4ed8" }
+        }
+      }
+    ]
+  }
+}
