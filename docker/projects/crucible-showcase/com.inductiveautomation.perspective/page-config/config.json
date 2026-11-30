@@ -7,6 +7,10 @@
     "/v2": {
       "title": "Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn & Ops)",
       "viewPath": "ShowcaseV2"
+    },
+    "/v3": {
+      "title": "Crucible Perspective Components — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight cr-* CSS)",
+      "viewPath": "ShowcaseV3"
     }
   },
   "sharedDocks": {

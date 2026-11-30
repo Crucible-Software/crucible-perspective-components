@@ -1,0 +1,106 @@
+.crucible-context-trigger {
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  border-radius: var(--crucible-radius);
+  box-sizing: border-box;
+  position: relative;
+}
+
+.crucible-context-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px;
+  border: 1px dashed var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  background: var(--crucible-surface-2);
+  color: var(--crucible-text);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.crucible-context-placeholder-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.crucible-context-placeholder-sub {
+  font-size: 11.5px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-root.crucible-context-content,
+.crucible-context-content {
+  z-index: 1100;
+  width: auto;
+  height: auto;
+  min-width: 210px;
+  padding: 5px;
+  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  box-shadow: var(--crucible-shadow);
+  font-family: var(--crucible-font);
+  font-size: 13px;
+  color: var(--crucible-text);
+  outline: none;
+}
+
+.crucible-context-label {
+  padding: 5px 8px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-context-separator {
+  height: 1px;
+  margin: 4px -5px;
+  background: var(--crucible-border-subtle);
+}
+
+.crucible-context-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  border-radius: var(--crucible-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  color: var(--crucible-text);
+}
+
+.crucible-context-item[data-highlighted] {
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+}
+
+.crucible-context-item[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.crucible-context-item.is-destructive {
+  color: var(--crucible-danger);
+}
+
+.crucible-context-item.is-destructive[data-highlighted] {
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+}
+
+.crucible-context-shortcut {
+  font-family: var(--crucible-font-mono);
+  font-size: 11px;
+  color: var(--crucible-text-muted);
+}

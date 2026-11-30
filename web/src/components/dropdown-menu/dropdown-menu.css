@@ -1,0 +1,78 @@
+.crucible-root.crucible-dropdown-content,
+.crucible-dropdown-content {
+  z-index: 1100;
+  width: auto;
+  height: auto;
+  min-width: 210px;
+  padding: 5px;
+  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  box-shadow: var(--crucible-shadow);
+  font-family: var(--crucible-font);
+  font-size: 13px;
+  color: var(--crucible-text);
+  outline: none;
+}
+
+.crucible-dropdown-label {
+  padding: 5px 8px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-dropdown-separator {
+  height: 1px;
+  margin: 4px -5px;
+  background: var(--crucible-border-subtle);
+}
+
+.crucible-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 9px;
+  border-radius: var(--crucible-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  color: var(--crucible-text);
+}
+
+.crucible-dropdown-item[data-highlighted] {
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+}
+
+.crucible-dropdown-item[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.crucible-dropdown-item.is-destructive {
+  color: var(--crucible-danger);
+}
+
+.crucible-dropdown-item.is-destructive[data-highlighted] {
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+}
+
+.crucible-dropdown-shortcut {
+  font-family: var(--crucible-font-mono);
+  font-size: 11px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-dropdown-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.crucible-dropdown-btn-ghost:hover {
+  background: var(--crucible-surface-2);
+}

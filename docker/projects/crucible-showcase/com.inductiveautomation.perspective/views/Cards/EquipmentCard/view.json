@@ -22,8 +22,8 @@
       "style": {
         "padding": "10px",
         "gap": "4px",
-        "backgroundColor": "#eff6ff",
-        "border": "1px solid #3b82f6",
+        "backgroundColor": "color-mix(in srgb, var(--callToAction, #2563eb) 10%, var(--neutral-10, #ffffff))",
+        "border": "1px solid color-mix(in srgb, var(--callToAction, #2563eb) 55%, transparent)",
         "borderRadius": "6px"
       }
     },
@@ -40,7 +40,7 @@
           }
         },
         "props": {
-          "style": { "fontWeight": "700", "fontSize": "13px", "color": "#1e3a8a" }
+          "style": { "fontWeight": "700", "fontSize": "13px", "color": "var(--neutral-90, #1e3a8a)" }
         }
       },
       {
@@ -55,7 +55,7 @@
           }
         },
         "props": {
-          "style": { "fontSize": "12px", "color": "#1d4ed8" }
+          "style": { "fontSize": "12px", "color": "var(--callToAction, #1d4ed8)" }
         }
       }
     ]

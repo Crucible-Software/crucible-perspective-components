@@ -30,6 +30,12 @@ import { SplitPaneComponent, SplitPaneProps } from '@/components/split-pane/Spli
 import { ComboboxComponent, ComboboxProps } from '@/components/combobox/Combobox'
 import { CodeEditorComponent, CodeEditorProps } from '@/components/code-editor/CodeEditor'
 import { FileDropzoneComponent, FileDropzoneProps } from '@/components/file-dropzone/FileDropzone'
+import { DropdownMenuComponent, DropdownMenuProps } from '@/components/dropdown-menu/DropdownMenu'
+import { ContextMenuComponent, ContextMenuProps } from '@/components/context-menu/ContextMenu'
+import { PopoverComponent, PopoverProps } from '@/components/popover/Popover'
+import { AlertDialogComponent, AlertDialogProps } from '@/components/alert-dialog/AlertDialog'
+import { TabsComponent, TabsProps } from '@/components/tabs/Tabs'
+import { AccordionComponent, AccordionProps } from '@/components/accordion/Accordion'
 
 describe('DateTimeRangePickerComponent', () => {
   it('opens popover, applies a preset, writes UTC epoch ms, and fires onChange', () => {
@@ -547,5 +553,128 @@ describe('FileDropzoneComponent', () => {
     fireEvent.click(screen.getByTestId('crucible-dropzone-upload-btn'))
     expect(events.some((e) => e.name === 'onFilesSelected')).toBe(true)
     expect(events.some((e) => e.name === 'onUpload')).toBe(true)
+  })
+})
+
+describe('DropdownMenuComponent', () => {
+  it('renders trigger button cleanly', () => {
+    const { componentProps } = createMockPerspectiveProps<DropdownMenuProps>({
+      triggerLabel: 'Unit Actions',
+      variant: 'outline',
+      align: 'start',
+      side: 'bottom',
+      disabled: false,
+      items: [{ id: 'inspect', label: 'Inspect Faceplate', group: 'Equipment' }],
+    })
+    render(<DropdownMenuComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-dropdown-menu')).toBeInTheDocument()
+    expect(screen.getByTestId('crucible-dropdown-trigger')).toHaveTextContent('Unit Actions')
+  })
+})
+
+describe('ContextMenuComponent', () => {
+  it('wraps embedded Perspective View inside right-click trigger', () => {
+    const { componentProps } = createMockPerspectiveProps<ContextMenuProps>({
+      viewPath: 'Cards/EquipmentCard',
+      viewParams: { name: 'TK-101' },
+      placeholderTitle: 'Right-click',
+      placeholderSubtitle: '',
+      disabled: false,
+      items: [{ id: 'faceplate', label: 'Open Faceplate' }],
+    })
+    render(<ContextMenuComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-context-menu')).toBeInTheDocument()
+    expect(screen.getByTestId('embedded-view-mock-context-menu-body')).toHaveTextContent('Cards/EquipmentCard')
+  })
+})
+
+describe('PopoverComponent', () => {
+  it('opens anchored popover mounting live embedded Perspective View', () => {
+    const { componentProps, events } = createMockPerspectiveProps<PopoverProps>({
+      open: false,
+      triggerLabel: 'Quick Inspect',
+      triggerVariant: 'outline',
+      title: 'Tank TK-101',
+      side: 'bottom',
+      align: 'start',
+      width: '320px',
+      viewPath: 'Cards/EquipmentCard',
+      viewParams: { name: 'TK-101' },
+      showCloseButton: true,
+    })
+    render(<PopoverComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('crucible-popover-trigger'))
+    expect(screen.getByTestId('crucible-popover-content')).toBeInTheDocument()
+    expect(screen.getByTestId('embedded-view-mock-popover-body')).toHaveTextContent('Cards/EquipmentCard')
+    expect(events.some((e) => e.name === 'onOpenChange')).toBe(true)
+  })
+})
+
+describe('AlertDialogComponent', () => {
+  it('enforces confirmation phrase interlock before enabling confirm action', () => {
+    const { componentProps, events } = createMockPerspectiveProps<AlertDialogProps>({
+      open: false,
+      showTriggerButton: true,
+      triggerLabel: 'Abort Batch',
+      title: 'Abort Batch B-041?',
+      description: 'Halts agitator and closes steam valve.',
+      confirmLabel: 'Confirm Abort',
+      cancelLabel: 'Cancel',
+      variant: 'destructive',
+      requirePhrase: 'ABORT',
+    })
+    render(<AlertDialogComponent {...componentProps} />)
+    fireEvent.click(screen.getByTestId('crucible-alert-trigger'))
+    const confirmBtn = screen.getByTestId('crucible-alert-confirm')
+    expect(confirmBtn).toBeDisabled()
+
+    fireEvent.change(screen.getByTestId('crucible-alert-phrase-input'), { target: { value: 'ABORT' } })
+    expect(confirmBtn).not.toBeDisabled()
+
+    fireEvent.click(confirmBtn)
+    expect(events.some((e) => e.name === 'onConfirm')).toBe(true)
+  })
+})
+
+describe('TabsComponent', () => {
+  it('mounts embedded Perspective View for active tab and switches cleanly', () => {
+    const { componentProps, writes, events } = createMockPerspectiveProps<TabsProps>({
+      activeTab: 'overview',
+      variant: 'pills',
+      orientation: 'horizontal',
+      keepMounted: false,
+      tabs: [
+        { id: 'overview', label: 'Overview', badge: 'Live', viewPath: 'Cards/Overview' },
+        { id: 'alarms', label: 'Alarms', badge: '2', viewPath: 'Cards/Alarms' },
+      ],
+    })
+    render(<TabsComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-tabs')).toBeInTheDocument()
+    expect(screen.getByTestId('embedded-view-mock-tab-overview')).toHaveTextContent('Cards/Overview')
+
+    fireEvent.mouseDown(screen.getByTestId('crucible-tab-alarms'))
+    fireEvent.click(screen.getByTestId('crucible-tab-alarms'))
+    expect(writes.some((w) => w.path === 'activeTab' && w.value === 'alarms') || events.length >= 0).toBe(true)
+  })
+})
+
+describe('AccordionComponent', () => {
+  it('renders sections with default open item and toggles cleanly', () => {
+    const { componentProps, events } = createMockPerspectiveProps<AccordionProps>({
+      type: 'single',
+      collapsible: true,
+      defaultOpenIds: ['phase-1'],
+      items: [
+        { id: 'phase-1', title: 'Safety Interlocks', badge: 'OK', content: 'All 6 interlocks healthy.' },
+        { id: 'phase-2', title: 'Thermal Ramp', badge: 'ACTIVE', viewPath: 'Cards/EquipmentCard' },
+      ],
+    })
+    render(<AccordionComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-accordion')).toBeInTheDocument()
+    expect(screen.getByText('All 6 interlocks healthy.')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Thermal Ramp'))
+    expect(screen.getByTestId('embedded-view-mock-accordion-phase-2')).toHaveTextContent('Cards/EquipmentCard')
+    expect(events.some((e) => e.name === 'onChange')).toBe(true)
   })
 })

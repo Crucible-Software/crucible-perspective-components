@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "triggerLabel": { "type": "string", "default": "Actions" },
+    "variant": { "type": "string", "enum": ["default", "primary", "outline", "ghost"], "default": "outline" },
+    "align": { "type": "string", "enum": ["start", "center", "end"], "default": "start" },
+    "side": { "type": "string", "enum": ["bottom", "top", "right", "left"], "default": "bottom" },
+    "disabled": { "type": "boolean", "default": false },
+    "items": {
+      "type": "array",
+      "default": [
+        { "id": "inspect", "label": "Inspect Faceplate", "group": "Equipment", "shortcut": "⌘I" },
+        { "id": "trend", "label": "Open Historian Trend", "group": "Equipment", "shortcut": "⌘T" },
+        { "id": "ack", "label": "Acknowledge Alarms", "group": "Operations", "shortcut": "A" },
+        { "id": "abort", "label": "Abort Sequence", "group": "Operations", "destructive": true }
+      ]
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

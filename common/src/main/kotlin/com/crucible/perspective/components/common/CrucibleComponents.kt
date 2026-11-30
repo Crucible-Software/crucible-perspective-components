@@ -316,6 +316,77 @@ object CrucibleComponents {
         ),
     )
 
+    // ===== v0.3 shadcn Pack 2 (Menus, Overlays, Containers) =====
+    val DROPDOWN_MENU = CrucibleComponentSpec(
+        id = "crucible.ui.dropdown-menu",
+        bundleKey = "dropdown-menu",
+        name = "Dropdown Menu",
+        defaultMetaName = "DropdownMenu",
+        description = "Accessible shadcn/Radix action dropdown menu with grouped items, keyboard shortcuts, and destructive actions.",
+        events = listOf(
+            CrucibleEventSpec("onSelect", "Fired when a menu item is selected."),
+            CrucibleEventSpec("onOpenChange", "Fired when the menu opens or closes."),
+        ),
+    )
+
+    val CONTEXT_MENU = CrucibleComponentSpec(
+        id = "crucible.ui.context-menu",
+        bundleKey = "context-menu",
+        name = "Context Menu",
+        defaultMetaName = "ContextMenu",
+        description = "Right-click shadcn/Radix context menu wrapping any live embedded Perspective View with grouped operator actions.",
+        events = listOf(
+            CrucibleEventSpec("onSelect", "Fired when a context menu item is selected."),
+            CrucibleEventSpec("onOpenChange", "Fired when the context menu opens or closes."),
+        ),
+    )
+
+    val POPOVER = CrucibleComponentSpec(
+        id = "crucible.ui.popover",
+        bundleKey = "popover",
+        name = "Popover",
+        defaultMetaName = "Popover",
+        description = "Anchored shadcn/Radix floating popover mounting any live embedded Perspective View with parameters.",
+        events = listOf(
+            CrucibleEventSpec("onOpenChange", "Fired when the popover opens or closes."),
+        ),
+    )
+
+    val ALERT_DIALOG = CrucibleComponentSpec(
+        id = "crucible.ui.alert-dialog",
+        bundleKey = "alert-dialog",
+        name = "Alert Dialog",
+        defaultMetaName = "AlertDialog",
+        description = "Focus-trapped shadcn/Radix confirmation dialog for critical plant actions with optional phrase interlock.",
+        events = listOf(
+            CrucibleEventSpec("onConfirm", "Fired when the operator confirms the dialog."),
+            CrucibleEventSpec("onCancel", "Fired when the operator cancels or dismisses the dialog."),
+            CrucibleEventSpec("onOpenChange", "Fired when dialog open state changes."),
+        ),
+    )
+
+    val TABS = CrucibleComponentSpec(
+        id = "crucible.ui.tabs",
+        bundleKey = "tabs",
+        name = "Tabs",
+        defaultMetaName = "Tabs",
+        description = "Accessible shadcn/Radix tab container (pills or underline) mounting a live embedded Perspective View per tab.",
+        events = listOf(
+            CrucibleEventSpec("onTabChange", "Fired when the active tab changes."),
+        ),
+    )
+
+    val ACCORDION = CrucibleComponentSpec(
+        id = "crucible.ui.accordion",
+        bundleKey = "accordion",
+        name = "Accordion",
+        defaultMetaName = "Accordion",
+        description = "Accessible shadcn/Radix collapsible accordion for SOP checklists, batch phases, or embedded Perspective Views.",
+        events = listOf(
+            CrucibleEventSpec("onChange", "Fired when expanded accordion sections change."),
+        ),
+    )
+
     val ALL: List<CrucibleComponentSpec> = listOf(
         DATE_TIME_RANGE_PICKER,
         FLOW_DIAGRAM,
@@ -335,5 +406,11 @@ object CrucibleComponents {
         COMBOBOX,
         CODE_EDITOR,
         FILE_DROPZONE,
+        DROPDOWN_MENU,
+        CONTEXT_MENU,
+        POPOVER,
+        ALERT_DIALOG,
+        TABS,
+        ACCORDION,
     )
 }

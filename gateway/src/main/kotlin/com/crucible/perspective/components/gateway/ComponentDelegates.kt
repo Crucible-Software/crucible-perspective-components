@@ -408,6 +408,86 @@ class FileDropzoneModelDelegate(component: Component) : CrucibleComponentModelDe
     @ScriptCallable fun getFiles(): PyObject = queryClient("getFiles")
 }
 
+// ===== v0.3 shadcn Pack 2 Delegates =====
+
+class DropdownMenuModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable fun open() = invokeClient("open")
+    @ScriptCallable fun close() = invokeClient("close")
+    @ScriptCallable fun isOpen(): PyObject = queryClient("isOpen")
+}
+
+class ContextMenuModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable fun getLastAction(): PyObject = queryClient("getLastAction")
+}
+
+class PopoverModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable
+    @KeywordArgs(names = ["viewPath", "viewParams", "title"], types = [String::class, PyObject::class, String::class])
+    fun open(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient(
+            "open",
+            JsonObject().apply {
+                p.stringOrNull("viewPath", 0)?.let { addProperty("viewPath", it) }
+                p.gsonOrNull("viewParams", 1)?.let { add("viewParams", it) }
+                p.stringOrNull("title", 2)?.let { addProperty("title", it) }
+            },
+        )
+    }
+
+    @ScriptCallable fun close() = invokeClient("close")
+    @ScriptCallable fun toggle() = invokeClient("toggle")
+    @ScriptCallable fun isOpen(): PyObject = queryClient("isOpen")
+}
+
+class AlertDialogModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable
+    @KeywordArgs(
+        names = ["title", "description", "confirmLabel", "variant", "requirePhrase"],
+        types = [String::class, String::class, String::class, String::class, String::class],
+    )
+    fun open(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient(
+            "open",
+            JsonObject().apply {
+                p.stringOrNull("title", 0)?.let { addProperty("title", it) }
+                p.stringOrNull("description", 1)?.let { addProperty("description", it) }
+                p.stringOrNull("confirmLabel", 2)?.let { addProperty("confirmLabel", it) }
+                p.stringOrNull("variant", 3)?.let { addProperty("variant", it) }
+                p.stringOrNull("requirePhrase", 4)?.let { addProperty("requirePhrase", it) }
+            },
+        )
+    }
+
+    @ScriptCallable fun close() = invokeClient("close")
+    @ScriptCallable fun isOpen(): PyObject = queryClient("isOpen")
+}
+
+class TabsModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable
+    @KeywordArgs(names = ["id"], types = [String::class])
+    fun setActiveTab(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setActiveTab", JsonObject().apply { addProperty("id", p.requireString("id", 0)) })
+    }
+
+    @ScriptCallable fun getActiveTab(): PyObject = queryClient("getActiveTab")
+}
+
+class AccordionModelDelegate(component: Component) : CrucibleComponentModelDelegate(component) {
+    @ScriptCallable
+    @KeywordArgs(names = ["ids"], types = [PyList::class])
+    fun setOpenIds(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setOpenIds", JsonObject().apply { add("ids", p.gsonOrNull("ids", 0) ?: JsonArray()) })
+    }
+
+    @ScriptCallable fun getOpenIds(): PyObject = queryClient("getOpenIds")
+    @ScriptCallable fun expandAll() = invokeClient("expandAll")
+    @ScriptCallable fun collapseAll() = invokeClient("collapseAll")
+}
+
 object CrucibleDelegateRegistry {
     fun factoryFor(componentId: String): ComponentModelDelegateFactory =
         when (componentId) {
@@ -429,6 +509,12 @@ object CrucibleDelegateRegistry {
             CrucibleComponents.COMBOBOX.id -> ComponentModelDelegateFactory(::ComboboxModelDelegate)
             CrucibleComponents.CODE_EDITOR.id -> ComponentModelDelegateFactory(::CodeEditorModelDelegate)
             CrucibleComponents.FILE_DROPZONE.id -> ComponentModelDelegateFactory(::FileDropzoneModelDelegate)
+            CrucibleComponents.DROPDOWN_MENU.id -> ComponentModelDelegateFactory(::DropdownMenuModelDelegate)
+            CrucibleComponents.CONTEXT_MENU.id -> ComponentModelDelegateFactory(::ContextMenuModelDelegate)
+            CrucibleComponents.POPOVER.id -> ComponentModelDelegateFactory(::PopoverModelDelegate)
+            CrucibleComponents.ALERT_DIALOG.id -> ComponentModelDelegateFactory(::AlertDialogModelDelegate)
+            CrucibleComponents.TABS.id -> ComponentModelDelegateFactory(::TabsModelDelegate)
+            CrucibleComponents.ACCORDION.id -> ComponentModelDelegateFactory(::AccordionModelDelegate)
             else -> ComponentModelDelegateFactory(::CrucibleComponentModelDelegate)
         }
 }

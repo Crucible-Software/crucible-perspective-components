@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "activeTab": { "type": "string", "default": "overview" },
+    "variant": { "type": "string", "enum": ["pills", "underline"], "default": "pills" },
+    "orientation": { "type": "string", "enum": ["horizontal", "vertical"], "default": "horizontal" },
+    "keepMounted": { "type": "boolean", "default": false },
+    "tabs": {
+      "type": "array",
+      "default": [
+        { "id": "overview", "label": "Overview", "badge": "Live", "viewPath": "", "viewParams": {} },
+        { "id": "alarms", "label": "Active Alarms", "badge": "2", "viewPath": "", "viewParams": {} },
+        { "id": "params", "label": "Parameters", "viewPath": "", "viewParams": {} }
+      ]
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

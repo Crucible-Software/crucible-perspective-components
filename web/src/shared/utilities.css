@@ -1,43 +1,260 @@
-/* Crucible Prefixed Utility Classes (cr-*) — Safe for Ignition Perspective
- * Zero global CSS reset (no Preflight) so native Perspective views are never affected.
- * Usable both internally and in Perspective component `style.classes` (e.g. "cr-card cr-p-4 cr-gap-3").
+/* Crucible Zero-Preflight Utility CSS & shadcn Perspective Style Kit (cr-*)
+ *
+ * Served automatically by the Ignition module at:
+ *   /res/crucible-ui/crucible-ui-utilities.css
+ *
+ * Every utility targets BOTH `.psc-cr-*` (Perspective's automatic `style.classes`
+ * prefix) and `.cr-*` (direct HTML/Markdown/SVG usage).
+ *
+ * ZERO global resets (no Tailwind Preflight) so native Perspective components
+ * are never disrupted.
  */
-.cr-flex { display: flex; }
-.cr-flex-col { display: flex; flex-direction: column; }
-.cr-flex-row { display: flex; flex-direction: row; }
-.cr-items-center { align-items: center; }
-.cr-justify-between { justify-content: space-between; }
-.cr-justify-center { justify-content: center; }
-.cr-gap-1 { gap: 4px; }
-.cr-gap-2 { gap: 8px; }
-.cr-gap-3 { gap: 12px; }
-.cr-gap-4 { gap: 16px; }
-.cr-gap-6 { gap: 24px; }
-.cr-p-2 { padding: 8px; }
-.cr-p-3 { padding: 12px; }
-.cr-p-4 { padding: 16px; }
-.cr-p-6 { padding: 24px; }
-.cr-px-3 { padding-left: 12px; padding-right: 12px; }
-.cr-py-2 { padding-top: 8px; padding-bottom: 8px; }
-.cr-rounded { border-radius: var(--crucible-radius, 6px); }
-.cr-rounded-lg { border-radius: var(--crucible-radius-lg, 10px); }
-.cr-border { border: 1px solid var(--crucible-border, #cbd5e1); }
-.cr-bg-surface { background: var(--crucible-surface, #f8fafc); }
-.cr-bg-card { background: var(--crucible-surface-elevated, #ffffff); }
-.cr-shadow { box-shadow: var(--crucible-shadow, 0 4px 16px rgba(15, 23, 42, 0.14)); }
-.cr-card {
-  background: var(--crucible-surface-elevated, #ffffff);
-  border: 1px solid var(--crucible-border-subtle, #e2e8f0);
-  border-radius: var(--crucible-radius, 6px);
+
+/* ===== Layout & Flex / Grid ===== */
+.psc-cr-flex, .cr-flex { display: flex; }
+.psc-cr-inline-flex, .cr-inline-flex { display: inline-flex; }
+.psc-cr-grid, .cr-grid { display: grid; }
+.psc-cr-grid-cols-2, .cr-grid-cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.psc-cr-grid-cols-3, .cr-grid-cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.psc-cr-grid-cols-4, .cr-grid-cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.psc-cr-hidden, .cr-hidden { display: none; }
+
+.psc-cr-flex-col, .cr-flex-col { flex-direction: column; }
+.psc-cr-flex-row, .cr-flex-row { flex-direction: row; }
+.psc-cr-flex-wrap, .cr-flex-wrap { flex-wrap: wrap; }
+.psc-cr-flex-1, .cr-flex-1 { flex: 1 1 0%; min-width: 0; min-height: 0; }
+
+.psc-cr-items-start, .cr-items-start { align-items: flex-start; }
+.psc-cr-items-center, .cr-items-center { align-items: center; }
+.psc-cr-items-end, .cr-items-end { align-items: flex-end; }
+.psc-cr-justify-start, .cr-justify-start { justify-content: flex-start; }
+.psc-cr-justify-center, .cr-justify-center { justify-content: center; }
+.psc-cr-justify-between, .cr-justify-between { justify-content: space-between; }
+.psc-cr-justify-end, .cr-justify-end { justify-content: flex-end; }
+
+.psc-cr-w-full, .cr-w-full { width: 100%; }
+.psc-cr-h-full, .cr-h-full { height: 100%; }
+.psc-cr-overflow-auto, .cr-overflow-auto { overflow: auto; }
+.psc-cr-overflow-hidden, .cr-overflow-hidden { overflow: hidden; }
+
+/* ===== Spacing (4px scale) ===== */
+.psc-cr-gap-1, .cr-gap-1 { gap: 4px; }
+.psc-cr-gap-2, .cr-gap-2 { gap: 8px; }
+.psc-cr-gap-3, .cr-gap-3 { gap: 12px; }
+.psc-cr-gap-4, .cr-gap-4 { gap: 16px; }
+.psc-cr-gap-5, .cr-gap-5 { gap: 20px; }
+.psc-cr-gap-6, .cr-gap-6 { gap: 24px; }
+
+.psc-cr-p-0, .cr-p-0 { padding: 0; }
+.psc-cr-p-1, .cr-p-1 { padding: 4px; }
+.psc-cr-p-2, .cr-p-2 { padding: 8px; }
+.psc-cr-p-3, .cr-p-3 { padding: 12px; }
+.psc-cr-p-4, .cr-p-4 { padding: 16px; }
+.psc-cr-p-5, .cr-p-5 { padding: 20px; }
+.psc-cr-p-6, .cr-p-6 { padding: 24px; }
+
+.psc-cr-px-2, .cr-px-2 { padding-left: 8px; padding-right: 8px; }
+.psc-cr-px-3, .cr-px-3 { padding-left: 12px; padding-right: 12px; }
+.psc-cr-px-4, .cr-px-4 { padding-left: 16px; padding-right: 16px; }
+.psc-cr-py-1, .cr-py-1 { padding-top: 4px; padding-bottom: 4px; }
+.psc-cr-py-2, .cr-py-2 { padding-top: 8px; padding-bottom: 8px; }
+.psc-cr-py-3, .cr-py-3 { padding-top: 12px; padding-bottom: 12px; }
+
+.psc-cr-m-0, .cr-m-0 { margin: 0; }
+.psc-cr-mt-2, .cr-mt-2 { margin-top: 8px; }
+.psc-cr-mt-4, .cr-mt-4 { margin-top: 16px; }
+.psc-cr-mb-2, .cr-mb-2 { margin-bottom: 8px; }
+.psc-cr-mb-4, .cr-mb-4 { margin-bottom: 16px; }
+
+/* ===== Borders, Radii & Elevation ===== */
+.psc-cr-rounded-sm, .cr-rounded-sm { border-radius: 4px; }
+.psc-cr-rounded, .cr-rounded { border-radius: 6px; }
+.psc-cr-rounded-lg, .cr-rounded-lg { border-radius: 10px; }
+.psc-cr-rounded-full, .cr-rounded-full { border-radius: 9999px; }
+
+.psc-cr-border, .cr-border { border: 1px solid var(--border, var(--neutral-30, #e2e8f0)); }
+.psc-cr-border-b, .cr-border-b { border-bottom: 1px solid var(--border, var(--neutral-30, #e2e8f0)); }
+.psc-cr-border-t, .cr-border-t { border-top: 1px solid var(--border, var(--neutral-30, #e2e8f0)); }
+
+.psc-cr-shadow-sm, .cr-shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+.psc-cr-shadow, .cr-shadow { box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12); }
+
+.psc-cr-bg-surface, .cr-bg-surface { background: var(--neutral-20, #f8fafc); }
+.psc-cr-bg-card, .cr-bg-card { background: var(--neutral-10, #ffffff); }
+
+/* ===== Typography ===== */
+.psc-cr-text-xs, .cr-text-xs { font-size: 11px; line-height: 1.4; }
+.psc-cr-text-sm, .cr-text-sm { font-size: 13px; line-height: 1.45; }
+.psc-cr-text-base, .cr-text-base { font-size: 14px; line-height: 1.5; }
+.psc-cr-text-lg, .cr-text-lg { font-size: 18px; line-height: 1.35; }
+.psc-cr-text-xl, .cr-text-xl { font-size: 22px; line-height: 1.25; }
+.psc-cr-text-2xl, .cr-text-2xl { font-size: 28px; line-height: 1.15; letter-spacing: -0.02em; }
+
+.psc-cr-font-medium, .cr-font-medium { font-weight: 500; }
+.psc-cr-font-semibold, .cr-font-semibold { font-weight: 600; }
+.psc-cr-font-bold, .cr-font-bold { font-weight: 700; }
+.psc-cr-font-mono, .cr-font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+.psc-cr-tabular-nums, .cr-tabular-nums { font-variant-numeric: tabular-nums; }
+.psc-cr-uppercase, .cr-uppercase { text-transform: uppercase; letter-spacing: 0.05em; }
+.psc-cr-truncate, .cr-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.psc-cr-text-muted, .cr-text-muted { color: var(--neutral-60, #64748b); }
+.psc-cr-text-accent, .cr-text-accent { color: var(--callToAction, #2563eb); }
+.psc-cr-text-success, .cr-text-success { color: var(--qual-good, #15803d); }
+.psc-cr-text-warning, .cr-text-warning { color: var(--warning, #b45309); }
+.psc-cr-text-danger, .cr-text-danger { color: var(--error, #b91c1c); }
+
+/* ===== shadcn Style Kit for Native Perspective Components ===== */
+.psc-cr-card, .cr-card {
+  background: var(--neutral-10, #ffffff);
+  color: var(--neutral-90, #0f172a);
+  border: 1px solid var(--border, var(--neutral-30, #e2e8f0));
+  border-radius: 8px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
 }
-.cr-text-xs { font-size: 11px; line-height: 1.4; }
-.cr-text-sm { font-size: 13px; line-height: 1.45; }
-.cr-text-base { font-size: 14px; line-height: 1.5; }
-.cr-text-lg { font-size: 18px; line-height: 1.35; }
-.cr-font-medium { font-weight: 500; }
-.cr-font-semibold { font-weight: 600; }
-.cr-font-bold { font-weight: 700; }
-.cr-font-mono { font-family: var(--crucible-font-mono, monospace); }
-.cr-text-muted { color: var(--crucible-text-muted, #64748b); }
-.cr-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.psc-cr-card-hover, .cr-card-hover {
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.psc-cr-card-hover:hover, .cr-card-hover:hover {
+  border-color: var(--callToAction, #2563eb);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+}
+
+.psc-cr-badge, .cr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--neutral-20, #f1f5f9);
+  color: var(--neutral-80, #334155);
+  border: 1px solid var(--neutral-30, #e2e8f0);
+  width: fit-content;
+}
+
+.psc-cr-badge-primary, .cr-badge-primary {
+  background: color-mix(in srgb, var(--callToAction, #2563eb) 14%, transparent);
+  color: var(--callToAction, #1d4ed8);
+  border-color: color-mix(in srgb, var(--callToAction, #2563eb) 32%, transparent);
+}
+
+.psc-cr-badge-success, .cr-badge-success {
+  background: color-mix(in srgb, var(--qual-good, #16a34a) 16%, transparent);
+  color: var(--qual-good, #15803d);
+  border-color: color-mix(in srgb, var(--qual-good, #16a34a) 35%, transparent);
+}
+
+.psc-cr-badge-warning, .cr-badge-warning {
+  background: color-mix(in srgb, var(--warning, #d97706) 16%, transparent);
+  color: var(--warning, #b45309);
+  border-color: color-mix(in srgb, var(--warning, #d97706) 35%, transparent);
+}
+
+.psc-cr-badge-danger, .cr-badge-danger {
+  background: color-mix(in srgb, var(--error, #dc2626) 16%, transparent);
+  color: var(--error, #b91c1c);
+  border-color: color-mix(in srgb, var(--error, #dc2626) 35%, transparent);
+}
+
+/* Native Perspective Button shadcn variants (apply to ia.input.button style.classes) */
+.psc-cr-btn, .cr-btn {
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1px solid var(--border, var(--neutral-40, #cbd5e1));
+  background: var(--neutral-10, #ffffff);
+  color: var(--neutral-90, #0f172a);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.psc-cr-btn:hover, .cr-btn:hover {
+  background: var(--neutral-20, #f1f5f9);
+}
+
+.psc-cr-btn-primary, .cr-btn-primary {
+  background: var(--callToAction, #2563eb);
+  border-color: var(--callToAction, #2563eb);
+  color: #ffffff;
+}
+
+.psc-cr-btn-primary:hover, .cr-btn-primary:hover {
+  filter: brightness(0.93);
+}
+
+.psc-cr-btn-destructive, .cr-btn-destructive {
+  background: var(--error, #dc2626);
+  border-color: var(--error, #dc2626);
+  color: #ffffff;
+}
+
+.psc-cr-btn-destructive:hover, .cr-btn-destructive:hover {
+  filter: brightness(0.9);
+}
+
+.psc-cr-btn-ghost, .cr-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--neutral-90, #0f172a);
+  box-shadow: none;
+}
+
+/* shadcn Alert / Callout banners (theme-safe in both light & dark Ignition themes) */
+.psc-cr-alert, .cr-alert {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border, var(--neutral-40, #cbd5e1));
+  background: var(--neutral-20, #f8fafc);
+  color: var(--neutral-90, #0f172a);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.psc-cr-alert-info, .cr-alert-info {
+  background: color-mix(in srgb, var(--info, var(--callToAction, #2563eb)) 12%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--info, var(--callToAction, #2563eb)) 40%, transparent);
+  color: var(--neutral-90, #0f172a);
+}
+
+.psc-cr-alert-success, .cr-alert-success {
+  background: color-mix(in srgb, var(--qual-good, #16a34a) 12%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--qual-good, #16a34a) 40%, transparent);
+  color: var(--neutral-90, #0f172a);
+}
+
+.psc-cr-alert-warning, .cr-alert-warning {
+  background: color-mix(in srgb, var(--warning, #d97706) 14%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--warning, #d97706) 45%, transparent);
+  color: var(--neutral-90, #0f172a);
+}
+
+.psc-cr-alert-danger, .cr-alert-danger {
+  background: color-mix(in srgb, var(--error, #dc2626) 13%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--error, #dc2626) 42%, transparent);
+  color: var(--neutral-90, #0f172a);
+}
+
+.psc-cr-divider, .cr-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--border, var(--neutral-30, #e2e8f0));
+}
+
+@keyframes crucible-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.psc-cr-skeleton, .cr-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.16) 25%, rgba(148, 163, 184, 0.32) 50%, rgba(148, 163, 184, 0.16) 75%);
+  background-size: 200% 100%;
+  animation: crucible-shimmer 1.5s infinite linear;
+}
