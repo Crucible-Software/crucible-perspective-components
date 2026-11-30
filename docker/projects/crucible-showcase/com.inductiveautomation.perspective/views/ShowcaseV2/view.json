@@ -17,12 +17,66 @@
     },
     "children": [
       {
-        "type": "ia.display.label",
-        "meta": { "name": "Header" },
+        "type": "ia.container.flex",
+        "meta": { "name": "TopBar" },
         "props": {
-          "text": "Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn Overlays & Ops)",
-          "style": { "fontSize": "20px", "fontWeight": "700" }
-        }
+          "direction": "row",
+          "justify": "space-between",
+          "alignItems": "center",
+          "style": { "gap": "12px", "flexWrap": "wrap" }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": { "name": "Header" },
+            "props": {
+              "text": "Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn Overlays & Ops)",
+              "style": { "fontSize": "20px", "fontWeight": "700" }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "NavLinks" },
+            "props": { "direction": "row", "style": { "gap": "8px" } },
+            "children": [
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "CoreLink" },
+                "props": {
+                  "text": "← Core 8 Components",
+                  "url": "/",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#0f172a",
+                    "border": "1px solid #cbd5e1",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              },
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "V2Link" },
+                "props": {
+                  "text": "v0.2 Suite (10 Components)",
+                  "url": "/v2",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#2563eb",
+                    "color": "#ffffff",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "type": "ia.container.flex",

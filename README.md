@@ -33,7 +33,13 @@ Interactive recording captured live against **Ignition 8.3.3** exercising all 10
 
 ## Screenshots
 
-### SFC Monitor & Virtualized Data Grid (with live expanded Perspective View)
+### shadcn Overlays — Combobox, Radix Sheet (with live embedded Perspective View) & Sonner Toaster
+![Combobox, Radix Sheet Drawer with live Perspective View, and Toaster](docs/media/showcase-v2-overlays.png)
+
+### Keyboard-First Command Palette (`⌘K` / `Ctrl+K`)
+![Command Palette dialog](docs/media/showcase-v2-cmdk.png)
+
+### Batch SFC Monitor & Virtualized Data Grid (with live expanded Perspective View)
 ![SFC Monitor and Data Grid](docs/media/showcase-v2-sfc-grid.png)
 
 ### Gantt Scheduler, Resizable Split Pane (dual live Perspective Views), CodeMirror 6 & File Dropzone

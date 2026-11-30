@@ -53,6 +53,7 @@ try {
   // 2. Command Palette (Cmd+K)
   await page.getByTestId('crucible-cmdk-trigger').click()
   await pause(750)
+  await page.screenshot({ path: resolve(mediaDir, 'showcase-v2-cmdk.png') })
   await page.keyboard.type('Tank', { delay: 60 })
   await pause(650)
   await page.keyboard.press('Escape')
@@ -61,7 +62,9 @@ try {
   // 3. Sheet slide-over drawer with live embedded Perspective View
   await page.getByTestId('crucible-sheet-trigger').click()
   await page.getByRole('dialog').getByText('RUNNING · 84.2 F').waitFor({ state: 'visible', timeout: 15_000 })
-  await pause(1100)
+  await pause(900)
+  await page.screenshot({ path: resolve(mediaDir, 'showcase-v2-overlays.png') })
+  await pause(400)
   await page.keyboard.press('Escape')
   await pause(400)
 
