@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug in a Crucible Perspective component, gateway delegate, or build
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Scope
+      options:
+        - crucible.ui.datetime-range-picker
+        - crucible.ui.flow-diagram
+        - crucible.ui.zoom-pan
+        - crucible.ui.calendar
+        - crucible.ui.cascader
+        - crucible.ui.echarts
+        - crucible.ui.rich-text-editor
+        - crucible.ui.map
+        - Gateway JS Bridge
+        - Designer / Schemas
+        - Build / Packaging
+    validations:
+      required: true
+  - type: input
+    id: ignition_version
+    attributes:
+      label: Ignition Version
+      placeholder: "e.g., 8.3.3"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug, expected behavior, and any browser console or gateway log errors.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal View JSON or reproduction steps
+      render: json

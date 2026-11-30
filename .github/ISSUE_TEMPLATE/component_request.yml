@@ -1,0 +1,16 @@
+name: Component / Feature Request
+description: Propose a new Perspective component or enhancement to an existing component
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Industrial / HMI Use Case
+      description: What operational workflow or Perspective gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Proposed Props, Events, or JS Bridge Methods
+      description: Outline expected properties, event payloads (UTC epoch ms for timestamps), and any embedded Perspective View needs.

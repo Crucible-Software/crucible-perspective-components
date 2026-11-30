@@ -1,10 +1,35 @@
 # Crucible Perspective Components (Ignition 8.3)
 
+[![Build](https://github.com/Crucible-Software/crucible-perspective-components/actions/workflows/build.yml/badge.svg)](https://github.com/Crucible-Software/crucible-perspective-components/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Ignition](https://img.shields.io/badge/Ignition-8.3%2B-orange.svg)](https://inductiveautomation.com/)
+
 Open-source (MIT) industrial UI component suite for **Ignition 8.3 Perspective**.
+
+## UI Walkthrough
+
+Interactive recording captured live against an **Ignition 8.3.3** Perspective session exercising all 8 components—including nested live Perspective Views inside Flow Diagram nodes, Zoom & Pan, and Map marker popups:
+
+![Crucible Perspective Components UI Walkthrough](docs/media/walkthrough.gif)
+
+> Full-resolution recording: [docs/media/walkthrough.mp4](docs/media/walkthrough.mp4)
+
+## Screenshots
+
+### Pickers, ECharts 6 & Flow Diagram (with live embedded Perspective View)
+![DateTime Range Picker, Cascader, ECharts 6, and Flow Diagram](docs/media/showcase-top.png)
+
+### Flow Diagram (ELK Auto Layout) & Zoom & Pan Container
+![Flow Diagram and Zoom & Pan](docs/media/showcase-flow-zoom.png)
+
+### Calendar (RRULE Recurrence), TipTap Rich Text Editor & MapLibre GL Map (with live View Popup)
+![Calendar, Rich Text Editor, and MapLibre GL Map](docs/media/showcase-bottom.png)
+
+---
 
 ## Components (`crucible.ui.*`)
 
-Each component is bundled as its own per-component UMD asset (`/res/crucible-ui/crucible-ui-<key>.{js,css}`) so Perspective only loads the JavaScript and CSS for components actually used on a View.
+Each component compiles to its own per-component UMD asset (`/res/crucible-ui/crucible-ui-<key>.{js,css}`) so Perspective lazy-loads **only** the JavaScript and CSS for components actually present on a View.
 
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
@@ -19,7 +44,7 @@ Each component is bundled as its own per-component UMD asset (`/res/crucible-ui/
 
 ## Return-Value JavaScript Bridge
 
-Every Crucible component registers `JavaScriptBridgeModelDelegate` on the Gateway:
+Every Crucible component registers `JavaScriptBridgeModelDelegate` on the Gateway so Perspective Python scripts can invoke browser methods and receive real serialized return values:
 
 ```python
 # Blocking call that returns the serialized JavaScript result to Python:
@@ -47,7 +72,9 @@ cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 cd .. && ./gradlew test zipModule
 
 # 3. Live Ignition 8.3 Docker gateway + Playwright E2E showcase
-docker compose -f docker/docker-compose.yml up -d
-cd e2e && npm install && npx playwright test
-docker compose -f docker/docker-compose.yml down -v
+make e2e
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
