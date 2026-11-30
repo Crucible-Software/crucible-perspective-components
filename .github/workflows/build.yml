@@ -70,10 +70,14 @@ jobs:
         run: |
           mkdir -p .signing
           printf '%s' "$CERT_P7B_BASE64" | base64 -d > .signing/cert.p7b
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > .signing/keystore.jks
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > .signing/keystore.pfx
 
       - name: Build signed module
         if: ${{ startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.enabled == 'true' }}
+        env:
+          CERT_ALIAS: ${{ secrets.IGNITION_SIGNING_CERT_ALIAS }}
+          CERT_PASSWORD: ${{ secrets.IGNITION_SIGNING_CERT_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.IGNITION_SIGNING_KEYSTORE_PASSWORD }}
         run: |
           ./gradlew zipModule signModule --console=plain \
             -PsignModule=true \
@@ -81,12 +85,9 @@ jobs:
             -Pignition.signing.certFile=.signing/cert.p7b \
             -Pignition.signing.certAlias="$CERT_ALIAS" \
             -Pignition.signing.certPassword="$CERT_PASSWORD" \
-            -Pignition.signing.keystoreFile=.signing/keystore.jks \
+            -Pignition.signing.keystoreFile=.signing/keystore.pfx \
             -Pignition.signing.keystorePassword="$KEYSTORE_PASSWORD"
-        env:
-          CERT_ALIAS: ${{ secrets.IGNITION_SIGNING_CERT_ALIAS }}
-          CERT_PASSWORD: ${{ secrets.IGNITION_SIGNING_CERT_PASSWORD }}
-          KEYSTORE_PASSWORD: ${{ secrets.IGNITION_SIGNING_KEYSTORE_PASSWORD }}
+          rm -f build/*.unsigned.modl
 
       - name: Scrub signing material
         if: always()

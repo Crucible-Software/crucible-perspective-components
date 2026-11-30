@@ -10,7 +10,7 @@ plugins {
 
 allprojects {
     group = "com.crucible.perspective.components"
-    version = providers.gradleProperty("moduleVersion").getOrElse("0.2.0")
+    version = providers.gradleProperty("moduleVersion").getOrElse("0.2.1")
 }
 
 subprojects {
@@ -47,8 +47,9 @@ ignitionModule {
     id.set("com.crucible.perspective.components")
     moduleVersion.set(project.version.toString())
     moduleDescription.set(
-        "Industrial UI component suite for Ignition 8.3 Perspective: DateTime Range Picker, " +
-            "Flow Diagram, Zoom & Pan, Calendar, Cascader, ECharts 6, Rich Text Editor, and MapLibre Map."
+        "Open-source 18-component UI suite for Ignition 8.3 Perspective: SFC Monitor, Data Grid, " +
+            "Gantt, Command Palette, Toaster, Sheet, Split Pane, Combobox, CodeMirror 6, File Dropzone, " +
+            "Flow Diagram, Zoom & Pan, Calendar, Cascader, DateTime Range Picker, ECharts 6, TipTap, and MapLibre GL."
     )
     requiredIgnitionVersion.set(libs.versions.ignition)
     license.set("license.html")

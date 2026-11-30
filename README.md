@@ -8,7 +8,9 @@ Open-source (MIT) industrial UI component suite (**18 components**) for **Igniti
 
 ## Quick Start
 
-1. Download **`Crucible-Perspective-Components-Ignition83-0.2.0.unsigned.modl`** from [GitHub Releases](https://github.com/Crucible-Software/crucible-perspective-components/releases/latest) and install it on your Ignition 8.3 gateway (with `-Dignition.allowunsignedmodules=true` in `ignition.conf` for unsigned builds).
+1. Download the signed **`Crucible-Perspective-Components-Ignition83-0.2.1.modl`** from [GitHub Releases](https://github.com/Crucible-Software/crucible-perspective-components/releases/latest) and install it via **Gateway → Config → Modules → Install or Upgrade a Module** (accept the **Crucible Software** self-signed module certificate on first install—no `ignition.conf` edits or `allowunsignedmodules` flag required).
+   - Signing certificate: `CN=Crucible Software, O=Crucible Software, C=US` (RSA-4096 / SHA-256)
+   - SHA-256 fingerprint: `00:06:16:67:C9:B5:46:5F:EE:23:67:1E:4A:80:06:E1:39:A4:72:F6:FF:48:27:DE:38:1A:67:2C:69:85:84:E1`
 2. *(Optional)* Download **`crucible-showcase-project.zip`** from the same release and import it via **Gateway → Config → Projects → Import** to explore live interactive showcase views at `/data/perspective/client/crucible-showcase/` and `/v2`.
 
 ---
