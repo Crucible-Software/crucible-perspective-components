@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "open": { "type": "boolean", "default": false },
+    "triggerLabel": { "type": "string", "default": "Quick Inspect" },
+    "triggerVariant": { "type": "string", "enum": ["default", "primary", "outline", "ghost"], "default": "outline" },
+    "title": { "type": "string", "default": "Unit Quick View" },
+    "side": { "type": "string", "enum": ["bottom", "top", "right", "left"], "default": "bottom" },
+    "align": { "type": "string", "enum": ["start", "center", "end"], "default": "start" },
+    "width": { "type": "string", "default": "320px" },
+    "viewPath": { "type": "string", "default": "" },
+    "viewParams": { "type": "object", "default": {} },
+    "showCloseButton": { "type": "boolean", "default": true },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

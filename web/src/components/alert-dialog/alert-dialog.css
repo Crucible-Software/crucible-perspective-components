@@ -1,0 +1,108 @@
+.crucible-alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+.crucible-root.crucible-alert-content,
+.crucible-alert-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1210;
+  width: min(460px, calc(100vw - 32px));
+  height: auto;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 20px;
+  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius-lg);
+  box-shadow: var(--crucible-shadow);
+  font-family: var(--crucible-font);
+  color: var(--crucible-text);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  outline: none;
+}
+
+.crucible-alert-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.crucible-alert-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+}
+
+.crucible-alert-icon.is-destructive {
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+}
+
+.crucible-alert-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--crucible-text);
+}
+
+.crucible-alert-desc {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-alert-phrase {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--crucible-radius);
+  background: var(--crucible-surface-2);
+  border: 1px solid var(--crucible-border-subtle);
+  font-size: 12px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-alert-phrase code {
+  font-family: var(--crucible-font-mono);
+  font-weight: 700;
+  color: var(--crucible-danger);
+}
+
+.crucible-alert-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.crucible-btn-danger {
+  background: var(--crucible-danger);
+  border-color: var(--crucible-danger);
+  color: #ffffff;
+}
+
+.crucible-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.crucible-btn-danger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

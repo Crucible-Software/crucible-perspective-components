@@ -61,13 +61,31 @@
                 "type": "ia.navigation.link",
                 "meta": { "name": "V2Link" },
                 "props": {
-                  "text": "v0.2 Suite (10 Components)",
+                  "text": "v0.2: SFC & Data Grid",
                   "url": "/v2",
                   "style": {
                     "padding": "6px 12px",
                     "borderRadius": "6px",
                     "backgroundColor": "#2563eb",
                     "color": "#ffffff",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              },
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "V3Link" },
+                "props": {
+                  "text": "v0.3: shadcn & cr-* CSS →",
+                  "url": "/v3",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#0f172a",
+                    "border": "1px solid #cbd5e1",
                     "fontWeight": "600",
                     "fontSize": "13px",
                     "textDecoration": "none"

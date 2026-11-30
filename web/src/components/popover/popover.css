@@ -1,0 +1,39 @@
+.crucible-root.crucible-popover-content,
+.crucible-popover-content {
+  z-index: 1080;
+  height: auto;
+  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius-lg);
+  box-shadow: var(--crucible-shadow);
+  color: var(--crucible-text);
+  font-family: var(--crucible-font);
+  overflow: hidden;
+  outline: none;
+}
+
+.crucible-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--crucible-border-subtle);
+  background: var(--crucible-surface-2);
+}
+
+.crucible-popover-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--crucible-text);
+}
+
+.crucible-popover-body {
+  padding: 12px;
+  min-height: 110px;
+}
+
+.crucible-popover-arrow {
+  fill: var(--crucible-surface-elevated);
+  stroke: var(--crucible-border);
+}

@@ -25,6 +25,13 @@ body:
         - crucible.ui.combobox
         - crucible.ui.code-editor
         - crucible.ui.file-dropzone
+        - crucible.ui.dropdown-menu
+        - crucible.ui.context-menu
+        - crucible.ui.popover
+        - crucible.ui.alert-dialog
+        - crucible.ui.tabs
+        - crucible.ui.accordion
+        - Zero-Preflight cr-* CSS / Tailwind v4 / SCSS
         - Gateway Delegates / RPC
         - Designer / Schemas / Icons
         - Build / Packaging

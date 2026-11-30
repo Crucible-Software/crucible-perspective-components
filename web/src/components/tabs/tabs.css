@@ -1,0 +1,112 @@
+.crucible-tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background: var(--crucible-surface);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  overflow: hidden;
+}
+
+.crucible-tabs[data-orientation='vertical'] {
+  flex-direction: row;
+}
+
+.crucible-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--crucible-surface-2);
+  border-bottom: 1px solid var(--crucible-border);
+  flex: 0 0 auto;
+  overflow-x: auto;
+}
+
+.crucible-tabs[data-orientation='vertical'] .crucible-tabs-list {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom: 0;
+  border-right: 1px solid var(--crucible-border);
+  min-width: 160px;
+}
+
+.crucible-tabs-list.is-underline {
+  background: var(--crucible-surface);
+  padding: 0 10px;
+  gap: 14px;
+}
+
+.crucible-tabs-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--crucible-radius-sm);
+  background: transparent;
+  color: var(--crucible-text-muted);
+  font-family: var(--crucible-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.crucible-tabs-trigger:hover:not([data-disabled]) {
+  color: var(--crucible-text);
+}
+
+.crucible-tabs-trigger[data-state='active'] {
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  border-color: var(--crucible-border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  font-weight: 600;
+}
+
+.crucible-tabs-list.is-underline .crucible-tabs-trigger {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 10px 4px;
+  box-shadow: none;
+  background: transparent;
+}
+
+.crucible-tabs-list.is-underline .crucible-tabs-trigger[data-state='active'] {
+  border-bottom-color: var(--crucible-accent);
+  color: var(--crucible-accent);
+}
+
+.crucible-tabs-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+}
+
+.crucible-tabs-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+  outline: none;
+}
+
+.crucible-tabs-panel[hidden] {
+  display: none;
+}
+
+.crucible-tabs-fallback {
+  font-size: 13px;
+  color: var(--crucible-text-muted);
+  line-height: 1.5;
+}

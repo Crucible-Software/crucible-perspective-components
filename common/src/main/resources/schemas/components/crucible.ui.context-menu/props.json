@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "viewPath": { "type": "string", "default": "" },
+    "viewParams": { "type": "object", "default": {} },
+    "placeholderTitle": { "type": "string", "default": "Right-click for equipment actions" },
+    "placeholderSubtitle": { "type": "string", "default": "Configure viewPath to wrap any live Perspective View" },
+    "disabled": { "type": "boolean", "default": false },
+    "items": {
+      "type": "array",
+      "default": [
+        { "id": "open-faceplate", "label": "Open Faceplate", "group": "Unit Actions", "shortcut": "F" },
+        { "id": "force-hand", "label": "Switch to Hand Mode", "group": "Unit Actions" },
+        { "id": "maintenance", "label": "Place Out of Service", "group": "Maintenance", "destructive": true }
+      ]
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

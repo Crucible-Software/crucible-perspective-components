@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "type": { "type": "string", "enum": ["single", "multiple"], "default": "single" },
+    "collapsible": { "type": "boolean", "default": true },
+    "defaultOpenIds": { "type": "array", "default": ["phase-1"] },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "id": "phase-1",
+          "title": "Pre-Start Safety Interlocks",
+          "subtitle": "All 6 interlocks satisfied",
+          "badge": "OK",
+          "content": "Emergency stop circuit healthy, tank level within limits, transfer valve closed.",
+          "viewPath": "",
+          "viewParams": {}
+        },
+        {
+          "id": "phase-2",
+          "title": "Thermal Ramp & Agitation",
+          "subtitle": "Target 150.0 F · 45 RPM",
+          "badge": "ACTIVE",
+          "content": "Steam control valve modulating on PID loop TIC-101.",
+          "viewPath": "",
+          "viewParams": {}
+        }
+      ]
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

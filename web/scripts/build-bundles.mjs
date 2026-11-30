@@ -2,7 +2,7 @@ import { build } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
-import { rmSync, mkdirSync } from 'fs'
+import { rmSync, mkdirSync, copyFileSync } from 'fs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const root = resolve(__dirname, '..')
@@ -34,10 +34,24 @@ const entries = [
   { key: 'combobox', entry: 'src/entries/combobox.ts', globalName: 'CrucibleCombobox' },
   { key: 'code-editor', entry: 'src/entries/code-editor.ts', globalName: 'CrucibleCodeEditor' },
   { key: 'file-dropzone', entry: 'src/entries/file-dropzone.ts', globalName: 'CrucibleFileDropzone' },
+  // v0.3 shadcn Pack 2 (Menus, Overlays, Containers)
+  { key: 'dropdown-menu', entry: 'src/entries/dropdown-menu.ts', globalName: 'CrucibleDropdownMenu' },
+  { key: 'context-menu', entry: 'src/entries/context-menu.ts', globalName: 'CrucibleContextMenu' },
+  { key: 'popover', entry: 'src/entries/popover.ts', globalName: 'CruciblePopover' },
+  { key: 'alert-dialog', entry: 'src/entries/alert-dialog.ts', globalName: 'CrucibleAlertDialog' },
+  { key: 'tabs', entry: 'src/entries/tabs.ts', globalName: 'CrucibleTabs' },
+  { key: 'accordion', entry: 'src/entries/accordion.ts', globalName: 'CrucibleAccordion' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })
 mkdirSync(distDir, { recursive: true })
+
+// Shared zero-preflight utility & shadcn Perspective style class stylesheet
+// served once per session at /res/crucible-ui/crucible-ui-utilities.css
+copyFileSync(
+  resolve(root, 'src/shared/utilities.css'),
+  resolve(distDir, 'crucible-ui-utilities.css'),
+)
 
 for (const item of entries) {
   console.log(`\n[crucible-ui] Building bundle: ${item.key}`)
@@ -85,4 +99,4 @@ for (const item of entries) {
   })
 }
 
-console.log(`\n[crucible-ui] All ${entries.length} component bundles built successfully.`)
+console.log(`\n[crucible-ui] All ${entries.length} component bundles + utilities CSS built successfully.`)

@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "open": { "type": "boolean", "default": false },
+    "showTriggerButton": { "type": "boolean", "default": true },
+    "triggerLabel": { "type": "string", "default": "Abort Batch..." },
+    "title": { "type": "string", "default": "Confirm Critical Action" },
+    "description": { "type": "string", "default": "This will safely halt active equipment and log an operator audit entry." },
+    "confirmLabel": { "type": "string", "default": "Confirm Abort" },
+    "cancelLabel": { "type": "string", "default": "Cancel" },
+    "variant": { "type": "string", "enum": ["default", "destructive"], "default": "destructive" },
+    "requirePhrase": { "type": "string", "default": "" },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

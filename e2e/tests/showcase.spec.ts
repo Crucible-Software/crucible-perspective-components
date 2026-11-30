@@ -201,4 +201,77 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders all 6 v0.3 shadcn components + auto-loaded cr-* CSS utilities on /v3', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text()
+        if (!text.includes('favicon.ico')) {
+          consoleErrors.push(text)
+        }
+      }
+    })
+
+    await page.goto('/data/perspective/client/crucible-showcase/v3', { waitUntil: 'domcontentloaded' })
+
+    await expect(
+      page.getByText('Crucible Perspective Components — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight cr-* CSS)'),
+    ).toBeVisible({ timeout: 30_000 })
+
+    // 1. Dropdown Menu — open and select item
+    await page.getByTestId('crucible-dropdown-trigger').click()
+    await expect(page.getByTestId('crucible-dropdown-content')).toBeVisible()
+    await page.getByRole('menuitem', { name: /Inspect Faceplate/i }).click()
+
+    // 2. Popover — open and verify live embedded Perspective View renders inside
+    await page.getByTestId('crucible-popover-trigger').click()
+    const popover = page.getByTestId('crucible-popover-content')
+    await expect(popover).toBeVisible()
+    await expect(popover.getByText('RUNNING · 84.2 F')).toBeVisible({ timeout: 15_000 })
+    await page.keyboard.press('Escape')
+
+    // 3. Alert Dialog — verify ABORT phrase interlock disables confirm until typed
+    await page.getByTestId('crucible-alert-trigger').click()
+    const confirmBtn = page.getByTestId('crucible-alert-confirm')
+    await expect(confirmBtn).toBeDisabled()
+    await page.getByTestId('crucible-alert-phrase-input').fill('ABORT')
+    await expect(confirmBtn).toBeEnabled()
+    await page.getByTestId('crucible-alert-cancel').click()
+
+    // 4. Context Menu — right-click wrapped live Perspective View
+    const ctxTrigger = page.getByTestId('crucible-context-trigger')
+    await expect(ctxTrigger.getByText('Right-Click Tank TK-101')).toBeVisible({ timeout: 15_000 })
+    await ctxTrigger.click({ button: 'right' })
+    await expect(page.getByTestId('crucible-context-content')).toBeVisible()
+    await page.getByRole('menuitem', { name: /Open Faceplate/i }).click()
+
+    // 5. Tabs — verify embedded View on tab 1 and switch to tab 2 live embedded View
+    const tabsEl = page.getByTestId('crucible-tabs')
+    await expect(tabsEl.getByText('Process Tank TK-101')).toBeVisible({ timeout: 15_000 })
+    await page.getByTestId('crucible-tab-exchanger').click()
+    await expect(tabsEl.getByText('Heat Exchanger HX-201')).toBeVisible({ timeout: 15_000 })
+
+    // 6. Accordion — expand Phase 2 live embedded Perspective View
+    const accEl = page.getByTestId('crucible-accordion')
+    await accEl.getByText('Phase 2 — Live Equipment Card').click()
+    await expect(accEl.getByText('RUNNING · 148.6 F')).toBeVisible({ timeout: 15_000 })
+
+    // 7. Auto-loaded Zero-Preflight cr-* Utility CSS on NATIVE Perspective components (no stylesheet.css!)
+    const badgeEl = page.locator('.psc-cr-badge-success').first()
+    await expect(badgeEl).toBeVisible()
+    const badgeRadius = await badgeEl.evaluate((el) => window.getComputedStyle(el).borderRadius)
+    expect(badgeRadius).toBe('9999px')
+
+    const cardEl = page.locator('.psc-cr-card').first()
+    await expect(cardEl).toBeVisible()
+    const cardRadius = await cardEl.evaluate((el) => window.getComputedStyle(el).borderRadius)
+    expect(cardRadius).toBe('8px')
+
+    expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
+    expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
+  })
 })

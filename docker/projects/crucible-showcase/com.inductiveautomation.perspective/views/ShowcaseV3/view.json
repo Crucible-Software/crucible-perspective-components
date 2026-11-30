@@ -1,0 +1,379 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": { "height": 1500, "width": 1280 }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": { "name": "root" },
+    "props": {
+      "direction": "column",
+      "style": {
+        "padding": "24px",
+        "gap": "20px",
+        "overflow": "auto"
+      }
+    },
+    "children": [
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "TopBar" },
+        "props": {
+          "direction": "row",
+          "justify": "space-between",
+          "alignItems": "center",
+          "style": { "gap": "12px", "flexWrap": "wrap" }
+        },
+        "children": [
+          {
+            "type": "ia.display.label",
+            "meta": { "name": "Header" },
+            "props": {
+              "text": "Crucible Perspective Components — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight cr-* CSS)",
+              "style": { "fontSize": "20px", "fontWeight": "700" }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "NavLinks" },
+            "props": { "direction": "row", "style": { "gap": "8px" } },
+            "children": [
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "CoreLink" },
+                "props": {
+                  "text": "Core 8 Components",
+                  "url": "/",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#0f172a",
+                    "border": "1px solid #cbd5e1",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              },
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "V2Link" },
+                "props": {
+                  "text": "v0.2: SFC & Data Grid",
+                  "url": "/v2",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#0f172a",
+                    "border": "1px solid #cbd5e1",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              },
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "V3Link" },
+                "props": {
+                  "text": "v0.3: shadcn & cr-* CSS",
+                  "url": "/v3",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#2563eb",
+                    "color": "#ffffff",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "MenusAndDialogsRow" },
+        "props": { "direction": "row", "style": { "gap": "12px", "alignItems": "center", "minHeight": "42px" } },
+        "children": [
+          {
+            "type": "crucible.ui.dropdown-menu",
+            "meta": { "name": "EquipmentMenu" },
+            "position": { "basis": "170px", "shrink": 0 },
+            "props": {
+              "triggerLabel": "Unit Actions",
+              "variant": "outline",
+              "items": [
+                { "id": "inspect", "label": "Inspect Faceplate", "group": "Equipment", "shortcut": "⌘I" },
+                { "id": "trend", "label": "Open Historian Trend", "group": "Equipment", "shortcut": "⌘T" },
+                { "id": "ack", "label": "Acknowledge Alarms", "group": "Operations", "shortcut": "A" },
+                { "id": "abort", "label": "Abort Sequence", "group": "Operations", "destructive": true }
+              ]
+            }
+          },
+          {
+            "type": "crucible.ui.popover",
+            "meta": { "name": "QuickUnitPopover" },
+            "position": { "basis": "175px", "shrink": 0 },
+            "props": {
+              "triggerLabel": "Quick Inspect",
+              "title": "Live Tank Faceplate",
+              "width": "320px",
+              "viewPath": "Cards/EquipmentCard",
+              "viewParams": { "name": "Process Tank TK-101", "status": "RUNNING", "temp": "84.2 F" }
+            }
+          },
+          {
+            "type": "crucible.ui.alert-dialog",
+            "meta": { "name": "AbortConfirmDialog" },
+            "position": { "basis": "175px", "shrink": 0 },
+            "props": {
+              "triggerLabel": "Abort Batch...",
+              "title": "Abort Batch B-2026-041?",
+              "description": "Halts agitation on TK-101, closes steam valve TIC-101, and logs an operator audit record.",
+              "confirmLabel": "Confirm Abort",
+              "cancelLabel": "Keep Running",
+              "variant": "destructive",
+              "requirePhrase": "ABORT"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "ContextAndTabsRow" },
+        "props": { "direction": "row", "style": { "gap": "16px", "minHeight": "230px" } },
+        "children": [
+          {
+            "type": "crucible.ui.context-menu",
+            "meta": { "name": "UnitContextMenu" },
+            "position": { "basis": "34%", "shrink": 0 },
+            "props": {
+              "viewPath": "Cards/EquipmentCard",
+              "viewParams": { "name": "Right-Click Tank TK-101", "status": "RUNNING", "temp": "84.2 F" },
+              "items": [
+                { "id": "open-faceplate", "label": "Open Faceplate", "group": "Unit Actions", "shortcut": "F" },
+                { "id": "force-hand", "label": "Switch to Hand Mode", "group": "Unit Actions" },
+                { "id": "out-of-service", "label": "Place Out of Service", "group": "Maintenance", "destructive": true }
+              ]
+            }
+          },
+          {
+            "type": "crucible.ui.tabs",
+            "meta": { "name": "UnitTabs" },
+            "position": { "basis": "66%", "grow": 1 },
+            "props": {
+              "activeTab": "overview",
+              "variant": "pills",
+              "tabs": [
+                {
+                  "id": "overview",
+                  "label": "Overview",
+                  "badge": "Live",
+                  "viewPath": "Cards/EquipmentCard",
+                  "viewParams": { "name": "Process Tank TK-101", "status": "RUNNING", "temp": "84.2 F" }
+                },
+                {
+                  "id": "exchanger",
+                  "label": "Heat Exchanger",
+                  "badge": "198.5 F",
+                  "viewPath": "Cards/EquipmentCard",
+                  "viewParams": { "name": "Heat Exchanger HX-201", "status": "WARNING", "temp": "198.5 F" }
+                },
+                {
+                  "id": "notes",
+                  "label": "Operator SOP",
+                  "content": "Verify transfer manifold alignment before initiating CIP sequence. Minimum flush velocity 5.2 ft/s."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "crucible.ui.accordion",
+        "meta": { "name": "BatchPhaseAccordion" },
+        "position": { "basis": "auto", "shrink": 0 },
+        "props": {
+          "type": "single",
+          "collapsible": true,
+          "defaultOpenIds": ["phase-1"],
+          "items": [
+            {
+              "id": "phase-1",
+              "title": "Phase 1 — Pre-Start Safety Interlocks",
+              "subtitle": "All 6 plant safety permissives verified",
+              "badge": "OK",
+              "content": "E-Stop loop healthy · Tank TK-101 level within range · Transfer header valve XV-104 closed."
+            },
+            {
+              "id": "phase-2",
+              "title": "Phase 2 — Live Equipment Card (Embedded Perspective View)",
+              "subtitle": "Mounts live Perspective View directly inside Radix Accordion",
+              "badge": "ACTIVE",
+              "viewPath": "Cards/EquipmentCard",
+              "viewParams": { "name": "Process Tank TK-101", "status": "RUNNING", "temp": "148.6 F" }
+            },
+            {
+              "id": "phase-3",
+              "title": "Phase 3 — Post-Batch CIP Verification",
+              "subtitle": "Conductivity & return temperature checks",
+              "badge": "HOLD",
+              "content": "Awaiting completion of Phase 2 thermal hold timer."
+            }
+          ]
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "ZeroPreflightCssShowcase" },
+        "position": { "basis": "auto", "shrink": 0 },
+        "props": {
+          "direction": "column",
+          "style": { "classes": "cr-card cr-p-5 cr-gap-4" }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "CssSectionHeader" },
+            "props": {
+              "direction": "row",
+              "style": { "classes": "cr-items-center cr-justify-between cr-gap-3" }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": { "name": "CssTitle" },
+                "props": {
+                  "text": "Auto-Loaded Zero-Preflight Utility CSS & shadcn Kit (Native Perspective Components)",
+                  "style": { "classes": "cr-text-lg cr-font-bold" }
+                }
+              },
+              {
+                "type": "ia.display.label",
+                "meta": { "name": "CssPill" },
+                "props": {
+                  "text": "ZERO stylesheet.css SETUP · .psc-cr-*",
+                  "style": { "classes": "cr-badge cr-badge-primary cr-font-mono" }
+                }
+              }
+            ]
+          },
+          {
+            "type": "ia.display.label",
+            "meta": { "name": "CssAlertBanner" },
+            "props": {
+              "text": "Every card, badge, alert, and button below is a standard native Ignition Perspective component styled purely via style.classes using Crucible's auto-loaded /res/crucible-ui/crucible-ui-utilities.css.",
+              "style": { "classes": "cr-alert cr-alert-info" }
+            }
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "KpiCardsRow" },
+            "props": {
+              "direction": "row",
+              "style": { "classes": "cr-gap-4" }
+            },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "KpiCard1" },
+                "position": { "basis": "33%", "grow": 1 },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "cr-card cr-card-hover cr-p-4 cr-gap-2" }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi1Label" },
+                    "props": { "text": "LINE 1 OEE", "style": { "classes": "cr-text-xs cr-font-bold cr-uppercase cr-text-muted" } }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi1Val" },
+                    "props": { "text": "94.2%", "style": { "classes": "cr-text-2xl cr-font-bold cr-tabular-nums" } }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi1Badge" },
+                    "props": { "text": "RUNNING · +2.4% vs shift target", "style": { "classes": "cr-badge cr-badge-success" } }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "KpiCard2" },
+                "position": { "basis": "33%", "grow": 1 },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "cr-card cr-card-hover cr-p-4 cr-gap-2" }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi2Label" },
+                    "props": { "text": "STEAM HEADER", "style": { "classes": "cr-text-xs cr-font-bold cr-uppercase cr-text-muted" } }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi2Val" },
+                    "props": { "text": "198.5 F", "style": { "classes": "cr-text-2xl cr-font-bold cr-tabular-nums" } }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi2Badge" },
+                    "props": { "text": "HIGH WARNING · HX-201", "style": { "classes": "cr-badge cr-badge-warning" } }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "KpiCard3" },
+                "position": { "basis": "33%", "grow": 1 },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "cr-card cr-card-hover cr-p-4 cr-gap-2" }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi3Label" },
+                    "props": { "text": "ACTIVE BATCH", "style": { "classes": "cr-text-xs cr-font-bold cr-uppercase cr-text-muted" } }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Kpi3Val" },
+                    "props": { "text": "B-2026-041", "style": { "classes": "cr-text-2xl cr-font-bold cr-font-mono" } }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "Kpi3Actions" },
+                    "props": { "direction": "row", "style": { "classes": "cr-gap-2" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "NativeShadcnPrimaryBtn" },
+                        "props": { "text": "Approve Step", "style": { "classes": "cr-btn cr-btn-primary" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "NativeShadcnDangerBtn" },
+                        "props": { "text": "Hold", "style": { "classes": "cr-btn cr-btn-destructive" } }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
