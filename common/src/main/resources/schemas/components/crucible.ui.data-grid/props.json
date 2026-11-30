@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "properties": {
+    "columns": {
+      "type": "array",
+      "description": "Column definitions: [{ id, header, accessorKey?, width?, sortable?, filterable?, editable?, align?, pinned?, type? }].",
+      "default": [
+        { "id": "equipment", "header": "Equipment", "accessorKey": "equipment", "sortable": true, "width": 160 },
+        { "id": "status", "header": "Status", "accessorKey": "status", "sortable": true, "type": "badge", "width": 120 },
+        { "id": "tempF", "header": "Temp (F)", "accessorKey": "tempF", "sortable": true, "editable": true, "type": "number", "align": "right", "width": 110 },
+        { "id": "pressurePsi", "header": "Pressure (psi)", "accessorKey": "pressurePsi", "sortable": true, "type": "number", "align": "right", "width": 130 }
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "default": [
+        { "id": "TK-101", "equipment": "Tank TK-101", "status": "RUNNING", "tempF": 84.2, "pressurePsi": 14.8 },
+        { "id": "TK-102", "equipment": "Tank TK-102", "status": "IDLE", "tempF": 71.5, "pressurePsi": 14.7 },
+        { "id": "HX-201", "equipment": "Heat Exchanger HX-201", "status": "WARNING", "tempF": 198.5, "pressurePsi": 32.1 }
+      ]
+    },
+    "rowIdKey": { "type": "string", "default": "id" },
+    "searchable": { "type": "boolean", "default": true },
+    "selectable": { "type": "boolean", "default": true },
+    "multiSelect": { "type": "boolean", "default": true },
+    "striped": { "type": "boolean", "default": true },
+    "dense": { "type": "boolean", "default": false },
+    "showColumnToggle": { "type": "boolean", "default": true },
+    "showExportCsv": { "type": "boolean", "default": true },
+    "expandableViewPath": { "type": "string", "default": "" },
+    "rowHeight": { "type": "number", "default": 38 },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

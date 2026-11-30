@@ -1,0 +1,118 @@
+.crucible-combobox {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  min-width: 220px;
+}
+
+.crucible-combobox-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: var(--crucible-radius);
+  border: 1px solid var(--crucible-border);
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.crucible-combobox-trigger:hover:not(:disabled) {
+  border-color: var(--crucible-accent);
+}
+
+.crucible-combobox-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.crucible-combobox-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.crucible-combobox-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: var(--crucible-radius-sm);
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.crucible-combobox-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 240px;
+  z-index: 1000;
+  border-radius: var(--crucible-radius);
+  border: 1px solid var(--crucible-border);
+  background: var(--crucible-surface-elevated);
+  box-shadow: var(--crucible-shadow);
+  overflow: hidden;
+}
+
+.crucible-combobox-search {
+  padding: 8px;
+  border-bottom: 1px solid var(--crucible-border-subtle);
+  background: var(--crucible-surface);
+}
+
+.crucible-combobox-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.crucible-combobox-group-label {
+  padding: 6px 8px 3px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-combobox-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--crucible-radius-sm);
+  background: transparent;
+  color: var(--crucible-text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.crucible-combobox-item:hover:not(:disabled) {
+  background: var(--crucible-surface-hover);
+}
+
+.crucible-combobox-item.selected {
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
+  font-weight: 600;
+}
+
+.crucible-combobox-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

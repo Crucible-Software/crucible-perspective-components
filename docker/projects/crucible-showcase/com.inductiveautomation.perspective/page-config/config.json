@@ -1,8 +1,12 @@
 {
   "pages": {
     "/": {
-      "title": "Crucible Perspective Components Showcase",
+      "title": "Crucible Perspective Components — Core 8 Showcase",
       "viewPath": "Showcase"
+    },
+    "/v2": {
+      "title": "Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn & Ops)",
+      "viewPath": "ShowcaseV2"
     }
   },
   "sharedDocks": {

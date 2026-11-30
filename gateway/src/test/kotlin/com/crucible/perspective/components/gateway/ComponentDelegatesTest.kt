@@ -42,7 +42,7 @@ class ComponentDelegatesTest {
         val delegateClasses = CrucibleComponents.ALL.map { spec ->
             CrucibleDelegateRegistry.factoryFor(spec.id).create(stub)::class
         }
-        assertThat(delegateClasses).hasSize(8).doesNotHaveDuplicates()
+        assertThat(delegateClasses).hasSize(18).doesNotHaveDuplicates()
     }
 
     @Test

@@ -3,15 +3,11 @@
 <!-- Describe what changed and why. -->
 
 ## Components / Scopes Touched
-- [ ] `crucible.ui.datetime-range-picker`
-- [ ] `crucible.ui.flow-diagram`
-- [ ] `crucible.ui.zoom-pan`
-- [ ] `crucible.ui.calendar`
-- [ ] `crucible.ui.cascader`
-- [ ] `crucible.ui.echarts`
-- [ ] `crucible.ui.rich-text-editor`
-- [ ] `crucible.ui.map`
-- [ ] Gateway / Designer / Build
+- [ ] Core 8 (`datetime-range-picker`, `flow-diagram`, `zoom-pan`, `calendar`, `cascader`, `echarts`, `rich-text-editor`, `map`)
+- [ ] Industrial (`sfc-monitor`, `data-grid`, `gantt`)
+- [ ] shadcn Overlays & Inputs (`command-palette`, `toaster`, `sheet`, `split-pane`, `combobox`)
+- [ ] Productivity (`code-editor`, `file-dropzone`)
+- [ ] Gateway Delegates / Designer Icons / Build / Styling
 
 ## Verification
 - [ ] `cd web && npm run typecheck && npm test`

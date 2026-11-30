@@ -28,3 +28,5 @@ e2e/.tmp-video/
 .env
 .env.*
 !.env.example
+
+**/.jython_cache/

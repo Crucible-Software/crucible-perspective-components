@@ -15,8 +15,18 @@ body:
         - crucible.ui.echarts
         - crucible.ui.rich-text-editor
         - crucible.ui.map
-        - Gateway JS Bridge
-        - Designer / Schemas
+        - crucible.ui.sfc-monitor
+        - crucible.ui.data-grid
+        - crucible.ui.gantt
+        - crucible.ui.command-palette
+        - crucible.ui.toaster
+        - crucible.ui.sheet
+        - crucible.ui.split-pane
+        - crucible.ui.combobox
+        - crucible.ui.code-editor
+        - crucible.ui.file-dropzone
+        - Gateway Delegates / RPC
+        - Designer / Schemas / Icons
         - Build / Packaging
     validations:
       required: true

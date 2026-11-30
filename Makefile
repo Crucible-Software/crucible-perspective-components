@@ -1,4 +1,4 @@
-.PHONY: web-install web-test web-build modl test e2e-up e2e-test e2e-down e2e
+.PHONY: web-install web-test web-build modl showcase-zip test e2e-up e2e-test e2e-down e2e
 
 GRADLE ?= $(shell command -v gradle 2>/dev/null || echo ./gradlew)
 
@@ -13,6 +13,10 @@ web-build:
 
 modl:
 	$(GRADLE) test zipModule --console=plain
+
+showcase-zip:
+	mkdir -p build
+	cd docker/projects/crucible-showcase && zip -rq ../../../build/crucible-showcase-project.zip .
 
 test: web-test
 	$(GRADLE) test --console=plain

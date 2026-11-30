@@ -1,0 +1,164 @@
+.crucible-dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  padding: 12px;
+  background: var(--crucible-surface);
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.crucible-dropzone-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 14px;
+  border: 2px dashed var(--crucible-border);
+  border-radius: var(--crucible-radius);
+  background: var(--crucible-surface-2);
+  color: var(--crucible-text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.crucible-dropzone-target:hover:not(.is-disabled),
+.crucible-dropzone-target.is-dragging {
+  border-color: var(--crucible-accent);
+  background: var(--crucible-accent-soft);
+}
+
+.crucible-dropzone-target.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.crucible-dropzone-icon {
+  color: var(--crucible-accent);
+}
+
+.crucible-dropzone-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--crucible-text);
+}
+
+.crucible-dropzone-subtitle {
+  font-size: 11.5px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-dropzone-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: var(--crucible-radius-sm);
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+  font-size: 11.5px;
+}
+
+.crucible-dropzone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crucible-dropzone-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid var(--crucible-border);
+  border-radius: var(--crucible-radius-sm);
+  background: var(--crucible-bg);
+}
+
+.crucible-dropzone-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--crucible-border);
+  flex: 0 0 auto;
+}
+
+.crucible-dropzone-file-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--crucible-surface-2);
+  color: var(--crucible-text-muted);
+  flex: 0 0 auto;
+}
+
+.crucible-dropzone-item-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.crucible-dropzone-item-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--crucible-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crucible-dropzone-item-info {
+  font-size: 11px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-dropzone-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--crucible-text-muted);
+  cursor: pointer;
+}
+
+.crucible-dropzone-remove:hover {
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+}
+
+.crucible-dropzone-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.crucible-dropzone-count {
+  font-size: 11.5px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-dropzone-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

@@ -6,8 +6,8 @@ import org.junit.jupiter.api.Test
 class CrucibleComponentsTest {
 
     @Test
-    fun `all 8 components have unique ids, schemas, events, and per-component browser resources`() {
-        assertThat(CrucibleComponents.ALL).hasSize(8)
+    fun `all 18 components have unique ids, schemas, palette icons, events, and per-component browser resources`() {
+        assertThat(CrucibleComponents.ALL).hasSize(18)
 
         val ids = CrucibleComponents.ALL.map { it.id }
         assertThat(ids).doesNotHaveDuplicates()
@@ -17,6 +17,7 @@ class CrucibleComponentsTest {
             assertThat(descriptor.id()).isEqualTo(spec.id)
             assertThat(descriptor.moduleId()).isEqualTo(CrucibleMeta.MODULE_ID)
             assertThat(descriptor.schema()).isNotNull()
+            assertThat(spec.icon).`as`("Designer palette icon for ${spec.id}").isNotNull()
             assertThat(descriptor.events()).hasSize(spec.events.size)
 
             val urls = descriptor.browserResources().map { it.path }

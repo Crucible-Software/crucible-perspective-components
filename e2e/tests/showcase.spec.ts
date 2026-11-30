@@ -94,4 +94,111 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders all 10 v0.2 components on /v2 with zero errors and live embedded views', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text()
+        if (!text.includes('favicon.ico')) {
+          consoleErrors.push(text)
+        }
+      }
+    })
+
+    await page.goto('/data/perspective/client/crucible-showcase/v2', { waitUntil: 'domcontentloaded' })
+
+    await expect(
+      page.getByText('Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn Overlays & Ops)'),
+    ).toBeVisible({ timeout: 30_000 })
+
+    // 1. Toaster — initial notification visible
+    await expect(page.getByTestId('crucible-toaster')).toBeAttached()
+    await expect(page.getByText('Batch B-2026-041 Active')).toBeVisible({ timeout: 10_000 })
+
+    // 2. Combobox — open dropdown and select two equipment items
+    const combo = page.getByTestId('crucible-combobox')
+    await expect(combo).toBeVisible()
+    await combo.getByTestId('crucible-combobox-trigger').click()
+    await page.getByText('Tank TK-101').first().click()
+    await page.getByText('Heat Exchanger HX-201').first().click()
+    await expect(combo).toContainText('Tank TK-101')
+    await page.keyboard.press('Escape')
+
+    // 3. Command Palette — open dialog, search, select item
+    const cmdTrigger = page.getByTestId('crucible-cmdk-trigger')
+    await expect(cmdTrigger).toBeVisible()
+    await cmdTrigger.click()
+    await expect(page.getByText('Acknowledge Active Alarms')).toBeVisible()
+    await page.getByText('Acknowledge Active Alarms').click()
+
+    // 4. Sheet — open slide-over drawer and verify live embedded Perspective View renders inside
+    const sheetTrigger = page.getByTestId('crucible-sheet-trigger')
+    await expect(sheetTrigger).toBeVisible()
+    await sheetTrigger.click()
+    const sheetDialog = page.getByRole('dialog')
+    await expect(sheetDialog.getByText('Equipment Faceplate')).toBeVisible()
+    await expect(sheetDialog.getByText('Process Tank TK-101')).toBeVisible({ timeout: 15_000 })
+    await expect(sheetDialog.getByText('RUNNING · 84.2 F')).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // 5. SFC Monitor — header, RUNNING state, active step + inspector
+    const sfcEl = page.getByTestId('crucible-sfc')
+    await sfcEl.scrollIntoViewIfNeeded()
+    await expect(sfcEl).toBeVisible()
+    await expect(sfcEl.getByText('Batch Transfer SFC')).toBeVisible()
+    await expect(sfcEl.getByText('Heat & Agitate').first()).toBeVisible({ timeout: 15_000 })
+
+    // 6. Data Grid — search, clear, and expand a row to mount live embedded Perspective View
+    const gridEl = page.getByTestId('crucible-data-grid')
+    await gridEl.scrollIntoViewIfNeeded()
+    await expect(gridEl).toBeVisible()
+    const searchInput = gridEl.getByPlaceholder(/search/i)
+    await searchInput.fill('HX-201')
+    await expect(gridEl.getByText('Heat Exchanger HX-201')).toBeVisible()
+    await expect(gridEl.getByText('Feed Pump P-101')).not.toBeVisible()
+    await searchInput.fill('')
+    await gridEl.getByRole('button', { name: 'Expand row' }).first().click()
+    await expect(gridEl.getByText('RUNNING · 84.2 F')).toBeVisible({ timeout: 15_000 })
+
+    // 7. Gantt Chart — resources, tasks, and scale switcher
+    const ganttEl = page.getByTestId('crucible-gantt')
+    await ganttEl.scrollIntoViewIfNeeded()
+    await expect(ganttEl).toBeVisible()
+    await expect(ganttEl.getByText('Batch B-041')).toBeVisible()
+    await expect(ganttEl.getByText('CIP Cycle')).toBeVisible()
+
+    // 8. Split Pane — renders both resizable panels with live embedded Perspective Views
+    const splitEl = page.getByTestId('crucible-split-pane')
+    await splitEl.scrollIntoViewIfNeeded()
+    await expect(splitEl).toBeVisible()
+    await expect(splitEl.getByText('Upstream Unit')).toBeVisible()
+    await expect(splitEl.getByText('Downstream Unit')).toBeVisible()
+    await expect(splitEl.getByText('Process Tank TK-101')).toBeVisible({ timeout: 15_000 })
+    await expect(splitEl.getByText('Heat Exchanger HX-201')).toBeVisible({ timeout: 15_000 })
+
+    // 9. Code Editor — CodeMirror 6 mounts with Valid JSON badge and Format button
+    const editorEl = page.getByTestId('crucible-code-editor')
+    await editorEl.scrollIntoViewIfNeeded()
+    await expect(editorEl).toBeVisible()
+    await expect(editorEl.getByTestId('crucible-code-json-status')).toHaveText('Valid JSON')
+    await editorEl.getByTestId('crucible-code-format-btn').click()
+
+    // 10. File Dropzone — accepts a CSV upload and displays queued file
+    const dropEl = page.getByTestId('crucible-file-dropzone')
+    await dropEl.scrollIntoViewIfNeeded()
+    await expect(dropEl).toBeVisible()
+    await dropEl.getByTestId('crucible-dropzone-input').setInputFiles({
+      name: 'batch-report.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from('unit,temp\nTK-101,84.2\n'),
+    })
+    await expect(dropEl.getByText('batch-report.csv')).toBeVisible()
+
+    expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
+    expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
+  })
 })

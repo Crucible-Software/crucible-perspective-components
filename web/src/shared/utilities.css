@@ -1,0 +1,43 @@
+/* Crucible Prefixed Utility Classes (cr-*) — Safe for Ignition Perspective
+ * Zero global CSS reset (no Preflight) so native Perspective views are never affected.
+ * Usable both internally and in Perspective component `style.classes` (e.g. "cr-card cr-p-4 cr-gap-3").
+ */
+.cr-flex { display: flex; }
+.cr-flex-col { display: flex; flex-direction: column; }
+.cr-flex-row { display: flex; flex-direction: row; }
+.cr-items-center { align-items: center; }
+.cr-justify-between { justify-content: space-between; }
+.cr-justify-center { justify-content: center; }
+.cr-gap-1 { gap: 4px; }
+.cr-gap-2 { gap: 8px; }
+.cr-gap-3 { gap: 12px; }
+.cr-gap-4 { gap: 16px; }
+.cr-gap-6 { gap: 24px; }
+.cr-p-2 { padding: 8px; }
+.cr-p-3 { padding: 12px; }
+.cr-p-4 { padding: 16px; }
+.cr-p-6 { padding: 24px; }
+.cr-px-3 { padding-left: 12px; padding-right: 12px; }
+.cr-py-2 { padding-top: 8px; padding-bottom: 8px; }
+.cr-rounded { border-radius: var(--crucible-radius, 6px); }
+.cr-rounded-lg { border-radius: var(--crucible-radius-lg, 10px); }
+.cr-border { border: 1px solid var(--crucible-border, #cbd5e1); }
+.cr-bg-surface { background: var(--crucible-surface, #f8fafc); }
+.cr-bg-card { background: var(--crucible-surface-elevated, #ffffff); }
+.cr-shadow { box-shadow: var(--crucible-shadow, 0 4px 16px rgba(15, 23, 42, 0.14)); }
+.cr-card {
+  background: var(--crucible-surface-elevated, #ffffff);
+  border: 1px solid var(--crucible-border-subtle, #e2e8f0);
+  border-radius: var(--crucible-radius, 6px);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.cr-text-xs { font-size: 11px; line-height: 1.4; }
+.cr-text-sm { font-size: 13px; line-height: 1.45; }
+.cr-text-base { font-size: 14px; line-height: 1.5; }
+.cr-text-lg { font-size: 18px; line-height: 1.35; }
+.cr-font-medium { font-weight: 500; }
+.cr-font-semibold { font-weight: 600; }
+.cr-font-bold { font-weight: 700; }
+.cr-font-mono { font-family: var(--crucible-font-mono, monospace); }
+.cr-text-muted { color: var(--crucible-text-muted, #64748b); }
+.cr-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

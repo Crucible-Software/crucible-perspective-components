@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "open": { "type": "boolean", "default": false },
+    "items": {
+      "type": "array",
+      "default": [
+        { "id": "nav-overview", "label": "Plant Overview", "group": "Navigation", "shortcut": "G O" },
+        { "id": "eq-tk101", "label": "Tank TK-101 Faceplate", "group": "Equipment", "subtitle": "Process Area 1" },
+        { "id": "act-alarms", "label": "Acknowledge Active Alarms", "group": "Actions", "shortcut": "A" }
+      ]
+    },
+    "placeholder": { "type": "string", "default": "Jump to screen, equipment, or command..." },
+    "emptyText": { "type": "string", "default": "No matching commands." },
+    "hotkey": { "type": "string", "default": "k" },
+    "enableHotkey": { "type": "boolean", "default": true },
+    "showTriggerButton": { "type": "boolean", "default": true },
+    "triggerLabel": { "type": "string", "default": "Command Palette" },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

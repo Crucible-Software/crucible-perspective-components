@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "value": { "type": "string", "default": "{\n  \"batchSize\": 1200,\n  \"targetTempF\": 150.0\n}" },
+    "language": {
+      "type": "string",
+      "enum": ["json", "python", "sql", "javascript", "text"],
+      "default": "json"
+    },
+    "theme": { "type": "string", "enum": ["auto", "light", "dark"], "default": "auto" },
+    "readOnly": { "type": "boolean", "default": false },
+    "lineNumbers": { "type": "boolean", "default": true },
+    "lineWrapping": { "type": "boolean", "default": false },
+    "showToolbar": { "type": "boolean", "default": true },
+    "placeholder": { "type": "string", "default": "Enter code or JSON..." },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

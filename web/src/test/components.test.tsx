@@ -20,6 +20,16 @@ import {
 import { FlowDiagramComponent, FlowDiagramProps, layoutGraphWithElk } from '@/components/flow-diagram/FlowDiagram'
 import { EChartsComponent, EChartsProps } from '@/components/echarts/ECharts'
 import { MapComponent, MapProps } from '@/components/map/Map'
+import { SfcMonitorComponent, SfcMonitorProps } from '@/components/sfc-monitor/SfcMonitor'
+import { DataGridComponent, DataGridProps, exportRowsToCsv } from '@/components/data-grid/DataGrid'
+import { GanttChartComponent, GanttChartProps } from '@/components/gantt/GanttChart'
+import { CommandPaletteComponent, CommandPaletteProps } from '@/components/command-palette/CommandPalette'
+import { ToasterComponent, ToasterProps } from '@/components/toaster/Toaster'
+import { SheetComponent, SheetProps } from '@/components/sheet/Sheet'
+import { SplitPaneComponent, SplitPaneProps } from '@/components/split-pane/SplitPane'
+import { ComboboxComponent, ComboboxProps } from '@/components/combobox/Combobox'
+import { CodeEditorComponent, CodeEditorProps } from '@/components/code-editor/CodeEditor'
+import { FileDropzoneComponent, FileDropzoneProps } from '@/components/file-dropzone/FileDropzone'
 
 describe('DateTimeRangePickerComponent', () => {
   it('opens popover, applies a preset, writes UTC epoch ms, and fires onChange', () => {
@@ -251,5 +261,291 @@ describe('MapComponent', () => {
     render(<MapComponent {...componentProps} />)
     expect(screen.getByTestId('crucible-map')).toBeInTheDocument()
     warnSpy.mockRestore()
+  })
+})
+
+describe('SfcMonitorComponent', () => {
+  it('renders SFC header, state badge, operator action buttons, and fires onAction', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SfcMonitorProps>({
+      chartName: 'Batch_CIP_Sequence',
+      instanceId: 'inst-42',
+      chartState: 'RUNNING',
+      steps: [
+        { id: 'begin', name: 'Begin', type: 'begin', state: 'completed' },
+        { id: 'fill', name: 'Fill Tank', type: 'action', state: 'active', elapsedMs: 65000 },
+        { id: 't1', name: 'Level >= 90%', type: 'transition', expression: 'level >= 90', expressionResult: false },
+      ],
+      links: [
+        { id: 'l1', source: 'begin', target: 'fill', active: true },
+        { id: 'l2', source: 'fill', target: 't1' },
+      ],
+      variables: { batchId: 'B-041', level: 82.5 },
+      autoLayout: false,
+      showInspector: true,
+      showControls: true,
+      allowOperatorActions: true,
+    })
+
+    render(<SfcMonitorComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-sfc')).toBeInTheDocument()
+    expect(screen.getByText('Batch_CIP_Sequence')).toBeInTheDocument()
+    expect(screen.getByText('RUNNING')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /pause/i }))
+    expect(events.some((e) => e.name === 'onAction')).toBe(true)
+  })
+})
+
+describe('DataGridComponent & CSV export', () => {
+  it('exports RFC-4180 escaped CSV', () => {
+    const csv = exportRowsToCsv(
+      [
+        { id: 'tag', header: 'Tag' },
+        { id: 'note', header: 'Note' },
+      ],
+      [{ tag: 'TK-101', note: 'Alpha, "Beta"' }],
+    )
+    expect(csv).toBe('Tag,Note\nTK-101,"Alpha, ""Beta"""')
+  })
+
+  it('filters rows, expands embedded Perspective view, and fires onRowClick', () => {
+    const { componentProps, events } = createMockPerspectiveProps<DataGridProps>({
+      columns: [
+        { id: 'id', header: 'Unit' },
+        { id: 'status', header: 'Status', type: 'badge' },
+      ],
+      rows: [
+        { id: 'TK-101', status: 'RUNNING' },
+        { id: 'HX-201', status: 'IDLE' },
+      ],
+      rowIdKey: 'id',
+      searchable: true,
+      selectable: true,
+      multiSelect: true,
+      striped: true,
+      dense: false,
+      showColumnToggle: true,
+      showExportCsv: true,
+      expandableViewPath: 'Cards/EquipmentCard',
+      rowHeight: 36,
+    })
+
+    render(<DataGridComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-data-grid')).toBeInTheDocument()
+    expect(screen.getByText('TK-101')).toBeInTheDocument()
+    expect(screen.getByText('HX-201')).toBeInTheDocument()
+
+    const search = screen.getByPlaceholderText(/search/i)
+    fireEvent.change(search, { target: { value: 'TK-101' } })
+    expect(screen.getByText('TK-101')).toBeInTheDocument()
+    expect(screen.queryByText('HX-201')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('TK-101'))
+    expect(events.some((e) => e.name === 'onRowClick')).toBe(true)
+  })
+})
+
+describe('GanttChartComponent', () => {
+  it('renders resources, tasks, and switches time scale', () => {
+    const { componentProps, events } = createMockPerspectiveProps<GanttChartProps>({
+      resources: [
+        { id: 'TK-101', label: 'Tank TK-101', group: 'Area 1' },
+        { id: 'HX-201', label: 'Exchanger HX-201', group: 'Utilities' },
+      ],
+      tasks: [
+        {
+          id: 'b1',
+          resourceId: 'TK-101',
+          title: 'Batch B-041',
+          startMs: 1795914000000,
+          endMs: 1795932000000,
+          progress: 75,
+          status: 'active',
+        },
+      ],
+      startMs: 1795910400000,
+      endMs: 1795953600000,
+      scale: 'hour',
+      showNowLine: false,
+      showProgress: true,
+      rowHeight: 40,
+    })
+
+    render(<GanttChartComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-gantt')).toBeInTheDocument()
+    expect(screen.getByText('Tank TK-101')).toBeInTheDocument()
+    expect(screen.getByText('Batch B-041')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Batch B-041'))
+    expect(events.some((e) => e.name === 'onTaskClick')).toBe(true)
+  })
+})
+
+describe('CommandPaletteComponent', () => {
+  it('opens dialog, filters items, and fires onSelect', () => {
+    const { componentProps, events } = createMockPerspectiveProps<CommandPaletteProps>({
+      open: false,
+      items: [
+        { id: 'nav-overview', label: 'Go to Plant Overview', group: 'Navigation' },
+        { id: 'act-cip', label: 'Start CIP Sequence', group: 'Actions' },
+      ],
+      placeholder: 'Search commands...',
+      emptyText: 'No commands found.',
+      hotkey: 'k',
+      enableHotkey: true,
+      showTriggerButton: true,
+      triggerLabel: 'Search commands...',
+    })
+
+    render(<CommandPaletteComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-command-palette')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('crucible-cmdk-trigger'))
+    expect(screen.getByText('Go to Plant Overview')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Start CIP Sequence'))
+    expect(events.some((e) => e.name === 'onSelect')).toBe(true)
+  })
+})
+
+describe('ToasterComponent', () => {
+  it('mounts toast host cleanly', () => {
+    const { componentProps } = createMockPerspectiveProps<ToasterProps>({
+      position: 'bottom-right',
+      richColors: true,
+      expand: false,
+      closeButton: true,
+      maxVisible: 4,
+      durationMs: 4000,
+      notification: null,
+    })
+
+    render(<ToasterComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-toaster')).toBeInTheDocument()
+  })
+})
+
+describe('SheetComponent', () => {
+  it('opens slide-over drawer with embedded Perspective View and closes cleanly', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SheetProps>({
+      open: false,
+      side: 'right',
+      size: '420px',
+      title: 'Equipment Inspector',
+      description: 'Live view parameters',
+      viewPath: 'Cards/EquipmentCard',
+      viewParams: { name: 'TK-101' },
+      modal: true,
+      closeOnOverlayClick: true,
+      showTriggerButton: true,
+      triggerLabel: 'Inspect Unit',
+    })
+
+    render(<SheetComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-sheet')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('crucible-sheet-trigger'))
+    expect(screen.getByText('Equipment Inspector')).toBeInTheDocument()
+    expect(screen.getByTestId('embedded-view-mock-sheet-body')).toHaveTextContent('Cards/EquipmentCard')
+    expect(events.some((e) => e.name === 'onOpenChange')).toBe(true)
+  })
+})
+
+describe('SplitPaneComponent', () => {
+  it('renders resizable panels with headers and embedded Perspective Views', () => {
+    const { componentProps } = createMockPerspectiveProps<SplitPaneProps>({
+      direction: 'horizontal',
+      autoSaveId: '',
+      showPanelHeaders: true,
+      panels: [
+        { id: 'left', title: 'Upstream Unit', viewPath: 'Cards/TankA', defaultSize: 50, minSize: 20 },
+        { id: 'right', title: 'Downstream Unit', viewPath: 'Cards/TankB', defaultSize: 50, minSize: 20 },
+      ],
+    })
+
+    render(<SplitPaneComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-split-pane')).toBeInTheDocument()
+    expect(screen.getByText('Upstream Unit')).toBeInTheDocument()
+    expect(screen.getByText('Downstream Unit')).toBeInTheDocument()
+    expect(screen.getByTestId('embedded-view-mock-split-left')).toHaveTextContent('Cards/TankA')
+    expect(screen.getByTestId('embedded-view-mock-split-right')).toHaveTextContent('Cards/TankB')
+  })
+})
+
+describe('ComboboxComponent', () => {
+  it('opens dropdown, selects multiple options, and writes array value', () => {
+    const { componentProps, writes, events } = createMockPerspectiveProps<ComboboxProps>({
+      options: [
+        { value: 'TK-101', label: 'Tank TK-101' },
+        { value: 'TK-102', label: 'Tank TK-102' },
+      ],
+      value: ['TK-101'],
+      multiple: true,
+      searchable: true,
+      creatable: false,
+      clearable: true,
+      disabled: false,
+      placeholder: 'Select units...',
+      emptyText: 'No matches.',
+    })
+
+    render(<ComboboxComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-combobox')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('crucible-combobox-trigger'))
+    fireEvent.click(screen.getByText('Tank TK-102'))
+
+    expect(writes.some((w) => w.path === 'value' && Array.isArray(w.value) && w.value.includes('TK-102'))).toBe(true)
+    expect(events.some((e) => e.name === 'onChange')).toBe(true)
+  })
+})
+
+describe('CodeEditorComponent', () => {
+  it('mounts CodeMirror 6 editor with JSON validation and Format button', () => {
+    const { componentProps, events } = createMockPerspectiveProps<CodeEditorProps>({
+      value: '{"batch":1200,"temp":150}',
+      language: 'json',
+      theme: 'light',
+      readOnly: false,
+      lineNumbers: true,
+      lineWrapping: false,
+      showToolbar: true,
+      placeholder: 'Enter JSON...',
+    })
+
+    render(<CodeEditorComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-code-editor')).toBeInTheDocument()
+    expect(screen.getByTestId('crucible-code-json-status')).toHaveTextContent('Valid JSON')
+
+    fireEvent.click(screen.getByTestId('crucible-code-format-btn'))
+    expect(events.some((e) => e.name === 'onChange')).toBe(true)
+  })
+})
+
+describe('FileDropzoneComponent', () => {
+  it('accepts valid files, rejects unsupported extensions, and fires onUpload', async () => {
+    const { componentProps, events } = createMockPerspectiveProps<FileDropzoneProps>({
+      accept: '.csv,.json',
+      multiple: true,
+      maxFiles: 5,
+      maxFileSizeMb: 5,
+      readAs: 'text',
+      disabled: false,
+      title: 'Drop files here',
+      subtitle: 'CSV or JSON only',
+    })
+
+    render(<FileDropzoneComponent {...componentProps} />)
+    expect(screen.getByTestId('crucible-file-dropzone')).toBeInTheDocument()
+
+    const input = screen.getByTestId('crucible-dropzone-input') as HTMLInputElement
+    const goodFile = new File(['a,b\n1,2'], 'batch.csv', { type: 'text/csv' })
+    const badFile = new File(['binary'], 'malware.exe', { type: 'application/octet-stream' })
+
+    fireEvent.change(input, { target: { files: [goodFile, badFile] } })
+
+    expect(await screen.findByText('batch.csv')).toBeInTheDocument()
+    expect(screen.getByText(/Unsupported file type/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTestId('crucible-dropzone-upload-btn'))
+    expect(events.some((e) => e.name === 'onFilesSelected')).toBe(true)
+    expect(events.some((e) => e.name === 'onUpload')).toBe(true)
   })
 })

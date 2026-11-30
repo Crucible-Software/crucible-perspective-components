@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "accept": { "type": "string", "default": ".csv,.json,.png,.jpg,.pdf" },
+    "multiple": { "type": "boolean", "default": true },
+    "maxFiles": { "type": "number", "default": 10 },
+    "maxFileSizeMb": { "type": "number", "default": 10 },
+    "readAs": { "type": "string", "enum": ["base64", "text", "metadata"], "default": "base64" },
+    "disabled": { "type": "boolean", "default": false },
+    "title": { "type": "string", "default": "Drop files here or click to browse" },
+    "subtitle": { "type": "string", "default": "Supports CSV, JSON, PNG, JPG, PDF up to 10 MB" },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "direction": { "type": "string", "enum": ["horizontal", "vertical"], "default": "horizontal" },
+    "panels": {
+      "type": "array",
+      "default": [
+        { "id": "left", "title": "Primary View", "viewPath": "", "defaultSize": 50, "minSize": 20 },
+        { "id": "right", "title": "Detail View", "viewPath": "", "defaultSize": 50, "minSize": 20 }
+      ]
+    },
+    "autoSaveId": { "type": "string", "default": "" },
+    "showPanelHeaders": { "type": "boolean", "default": true },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

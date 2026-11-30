@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "open": { "type": "boolean", "default": false },
+    "side": { "type": "string", "enum": ["right", "left", "top", "bottom"], "default": "right" },
+    "size": { "type": "string", "default": "420px" },
+    "title": { "type": "string", "default": "Equipment Detail" },
+    "description": { "type": "string", "default": "" },
+    "viewPath": { "type": "string", "default": "" },
+    "viewParams": { "type": "object", "default": {} },
+    "modal": { "type": "boolean", "default": true },
+    "closeOnOverlayClick": { "type": "boolean", "default": true },
+    "showTriggerButton": { "type": "boolean", "default": true },
+    "triggerLabel": { "type": "string", "default": "Open Drawer" },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

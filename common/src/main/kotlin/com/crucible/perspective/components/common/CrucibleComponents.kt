@@ -6,6 +6,9 @@ import com.inductiveautomation.perspective.common.api.ComponentDescriptor
 import com.inductiveautomation.perspective.common.api.ComponentDescriptorImpl
 import com.inductiveautomation.perspective.common.api.ComponentEventDescriptor
 import java.io.InputStream
+import javax.imageio.ImageIO
+import javax.swing.Icon
+import javax.swing.ImageIcon
 
 data class CrucibleEventSpec(
     val name: String,
@@ -23,9 +26,14 @@ data class CrucibleComponentSpec(
     val hasCss: Boolean = true,
 ) {
     val schemaPath: String = "/schemas/components/$id/props.json"
+    val iconPath: String = "/icons/$bundleKey.png"
 
     val schema: JsonSchema by lazy {
         loadSchema(schemaPath)
+    }
+
+    val icon: Icon? by lazy {
+        loadIcon(iconPath)
     }
 
     val descriptor: ComponentDescriptor by lazy {
@@ -38,6 +46,8 @@ data class CrucibleComponentSpec(
             .setDefaultMetaName(defaultMetaName)
             .setResources(CrucibleMeta.browserResources(bundleKey, hasCss))
             .addPaletteEntry("", name, description, null, JsonObject())
+
+        icon?.let { builder.setIcon(it) }
 
         if (events.isNotEmpty()) {
             builder.setEvents(
@@ -64,10 +74,17 @@ data class CrucibleComponentSpec(
                 Thread.currentThread().contextClassLoader = previous
             }
         }
+
+        fun loadIcon(resourcePath: String): Icon? {
+            val cl = CrucibleComponentSpec::class.java.classLoader
+            val stream = cl.getResourceAsStream(resourcePath.removePrefix("/")) ?: return null
+            return stream.use { ImageIO.read(it)?.let(::ImageIcon) }
+        }
     }
 }
 
 object CrucibleComponents {
+    // ===== v0.1 Core 8 =====
     val DATE_TIME_RANGE_PICKER = CrucibleComponentSpec(
         id = "crucible.ui.datetime-range-picker",
         bundleKey = "datetime-range",
@@ -140,7 +157,7 @@ object CrucibleComponents {
         bundleKey = "echarts",
         name = "ECharts 6",
         defaultMetaName = "ECharts",
-        description = "Apache ECharts 6 visualization component with Canvas/SVG rendering, auto Perspective theme, and return-value JS bridge.",
+        description = "Apache ECharts 6 visualization component with Canvas/SVG rendering, auto Perspective theme, and typed Python delegate.",
         events = listOf(
             CrucibleEventSpec("onChartClick", "Fired when a chart data element is clicked (flat payload)."),
             CrucibleEventSpec("onDataZoom", "Fired when a dataZoom slider or inside zoom changes."),
@@ -175,6 +192,130 @@ object CrucibleComponents {
         ),
     )
 
+    // ===== v0.2 Industrial + shadcn Overlay Pack + Productivity =====
+    val SFC_MONITOR = CrucibleComponentSpec(
+        id = "crucible.ui.sfc-monitor",
+        bundleKey = "sfc-monitor",
+        name = "SFC Monitor",
+        defaultMetaName = "SfcMonitor",
+        description = "Live IEC 61131-3 / Ignition SFC & ISA-88 phase state-machine monitor with ELK layout, variable inspector, and operator controls.",
+        events = listOf(
+            CrucibleEventSpec("onStepSelect", "Fired when an SFC step or transition is selected."),
+            CrucibleEventSpec("onAction", "Fired when an operator triggers start, pause, resume, cancel, or forceTransition."),
+            CrucibleEventSpec("onSubChartDrill", "Fired when an operator drills into an enclosing step sub-chart."),
+        ),
+    )
+
+    val DATA_GRID = CrucibleComponentSpec(
+        id = "crucible.ui.data-grid",
+        bundleKey = "data-grid",
+        name = "Data Grid",
+        defaultMetaName = "DataGrid",
+        description = "Virtualized TanStack Table industrial data grid with multi-sort, search, column visibility, inline editing, CSV export, and embedded View row expansion.",
+        events = listOf(
+            CrucibleEventSpec("onRowClick", "Fired when a data grid row is clicked."),
+            CrucibleEventSpec("onSelectionChange", "Fired when row selection changes."),
+            CrucibleEventSpec("onCellEdit", "Fired when an editable cell value is committed."),
+            CrucibleEventSpec("onSortChange", "Fired when column sort state changes."),
+        ),
+    )
+
+    val GANTT = CrucibleComponentSpec(
+        id = "crucible.ui.gantt",
+        bundleKey = "gantt",
+        name = "Gantt / Resource Timeline",
+        defaultMetaName = "GanttChart",
+        description = "Resource-occupancy production and batch timeline with hour/day/week scales, progress overlays, and current-time marker.",
+        events = listOf(
+            CrucibleEventSpec("onTaskClick", "Fired when a timeline task bar is clicked."),
+            CrucibleEventSpec("onSlotClick", "Fired when an empty resource time lane is clicked."),
+            CrucibleEventSpec("onScaleChange", "Fired when the timeline zoom scale changes."),
+        ),
+    )
+
+    val COMMAND_PALETTE = CrucibleComponentSpec(
+        id = "crucible.ui.command-palette",
+        bundleKey = "command-palette",
+        name = "Command Palette",
+        defaultMetaName = "CommandPalette",
+        description = "Keyboard-first Cmd/Ctrl+K command palette (cmdk) for fast navigation across screens, equipment, and operator actions.",
+        events = listOf(
+            CrucibleEventSpec("onSelect", "Fired when a command item is chosen."),
+            CrucibleEventSpec("onOpenChange", "Fired when the palette opens or closes."),
+        ),
+    )
+
+    val TOASTER = CrucibleComponentSpec(
+        id = "crucible.ui.toaster",
+        bundleKey = "toaster",
+        name = "Toaster",
+        defaultMetaName = "Toaster",
+        description = "Stacked non-blocking operator toast notifications powered by Sonner with typed Python notify() and dismiss() methods.",
+        events = listOf(
+            CrucibleEventSpec("onDismiss", "Fired when a toast notification is dismissed."),
+        ),
+    )
+
+    val SHEET = CrucibleComponentSpec(
+        id = "crucible.ui.sheet",
+        bundleKey = "sheet",
+        name = "Sheet / Drawer",
+        defaultMetaName = "Sheet",
+        description = "Slide-over Radix drawer mounting any live Perspective View from left, right, top, or bottom.",
+        events = listOf(
+            CrucibleEventSpec("onOpenChange", "Fired when the drawer open state changes."),
+            CrucibleEventSpec("onClose", "Fired when the drawer closes with the close reason."),
+        ),
+    )
+
+    val SPLIT_PANE = CrucibleComponentSpec(
+        id = "crucible.ui.split-pane",
+        bundleKey = "split-pane",
+        name = "Resizable Split Pane",
+        defaultMetaName = "SplitPane",
+        description = "Draggable horizontal or vertical split panels mounting live Perspective Views with collapsible panes and saved layouts.",
+        events = listOf(
+            CrucibleEventSpec("onLayout", "Fired when panel percentage sizes change."),
+        ),
+    )
+
+    val COMBOBOX = CrucibleComponentSpec(
+        id = "crucible.ui.combobox",
+        bundleKey = "combobox",
+        name = "Combobox / Multi-Select",
+        defaultMetaName = "Combobox",
+        description = "Searchable single or multi-select combobox with option groups, tag pills, and optional creatable values.",
+        events = listOf(
+            CrucibleEventSpec("onChange", "Fired when selected value(s) change or are cleared."),
+            CrucibleEventSpec("onCreateOption", "Fired when a user creates a new custom option."),
+        ),
+    )
+
+    val CODE_EDITOR = CrucibleComponentSpec(
+        id = "crucible.ui.code-editor",
+        bundleKey = "code-editor",
+        name = "Code Editor",
+        defaultMetaName = "CodeEditor",
+        description = "CodeMirror 6 syntax-highlighted JSON, Python, SQL, and JavaScript editor with live JSON validation and formatting.",
+        events = listOf(
+            CrucibleEventSpec("onChange", "Fired when editor content changes."),
+            CrucibleEventSpec("onBlur", "Fired when the editor loses focus."),
+        ),
+    )
+
+    val FILE_DROPZONE = CrucibleComponentSpec(
+        id = "crucible.ui.file-dropzone",
+        bundleKey = "file-dropzone",
+        name = "File Dropzone",
+        defaultMetaName = "FileDropzone",
+        description = "Multi-file drag-and-drop uploader with type/size validation, image previews, and base64/text payload emission.",
+        events = listOf(
+            CrucibleEventSpec("onFilesSelected", "Fired when files are selected or dropped."),
+            CrucibleEventSpec("onUpload", "Fired when the operator confirms uploading queued files."),
+            CrucibleEventSpec("onFileRemove", "Fired when a queued file is removed."),
+        ),
+    )
+
     val ALL: List<CrucibleComponentSpec> = listOf(
         DATE_TIME_RANGE_PICKER,
         FLOW_DIAGRAM,
@@ -184,5 +325,15 @@ object CrucibleComponents {
         ECHARTS,
         RICH_TEXT_EDITOR,
         MAP,
+        SFC_MONITOR,
+        DATA_GRID,
+        GANTT,
+        COMMAND_PALETTE,
+        TOASTER,
+        SHEET,
+        SPLIT_PANE,
+        COMBOBOX,
+        CODE_EDITOR,
+        FILE_DROPZONE,
     )
 }

@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "resources": {
+      "type": "array",
+      "default": [
+        { "id": "TK-101", "label": "Tank TK-101", "group": "Process Area 1" },
+        { "id": "TK-102", "label": "Tank TK-102", "group": "Process Area 1" },
+        { "id": "HX-201", "label": "Heat Exchanger HX-201", "group": "Utilities" }
+      ]
+    },
+    "tasks": { "type": "array", "default": [] },
+    "startMs": { "type": ["number", "null"], "default": null },
+    "endMs": { "type": ["number", "null"], "default": null },
+    "scale": { "type": "string", "enum": ["hour", "day", "week"], "default": "day" },
+    "showNowLine": { "type": "boolean", "default": true },
+    "showProgress": { "type": "boolean", "default": true },
+    "rowHeight": { "type": "number", "default": 44 },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

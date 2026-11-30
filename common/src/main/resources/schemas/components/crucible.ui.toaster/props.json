@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "position": {
+      "type": "string",
+      "enum": ["top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right"],
+      "default": "bottom-right"
+    },
+    "richColors": { "type": "boolean", "default": true },
+    "expand": { "type": "boolean", "default": false },
+    "closeButton": { "type": "boolean", "default": true },
+    "maxVisible": { "type": "number", "default": 4 },
+    "durationMs": { "type": "number", "default": 4000 },
+    "notification": {
+      "type": ["object", "null"],
+      "description": "Write { id, title, description?, variant?, durationMs? } to trigger a toast reactively, or call self.notify(...) from Python.",
+      "default": null
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

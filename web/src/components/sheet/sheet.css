@@ -1,0 +1,75 @@
+.crucible-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.crucible-sheet-content {
+  position: fixed;
+  z-index: 1101;
+  background: var(--crucible-surface-elevated);
+  color: var(--crucible-text);
+  font-family: var(--crucible-font);
+  box-shadow: var(--crucible-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.crucible-sheet-content.side-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-left: 1px solid var(--crucible-border);
+}
+
+.crucible-sheet-content.side-left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-right: 1px solid var(--crucible-border);
+}
+
+.crucible-sheet-content.side-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--crucible-border);
+}
+
+.crucible-sheet-content.side-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--crucible-border);
+}
+
+.crucible-sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--crucible-border-subtle);
+  background: var(--crucible-surface);
+}
+
+.crucible-sheet-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.crucible-sheet-desc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--crucible-text-muted);
+}
+
+.crucible-sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+}

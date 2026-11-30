@@ -14,6 +14,7 @@ const distDir = resolve(root, 'dist')
  * Each bundle externalizes React, ReactDOM, and PerspectiveClient to window globals.
  */
 const entries = [
+  // v0.1 Core 8
   { key: 'datetime-range', entry: 'src/entries/datetime-range.ts', globalName: 'CrucibleDateTimeRange' },
   { key: 'flow-diagram', entry: 'src/entries/flow-diagram.ts', globalName: 'CrucibleFlowDiagram' },
   { key: 'zoom-pan', entry: 'src/entries/zoom-pan.ts', globalName: 'CrucibleZoomPan' },
@@ -22,6 +23,17 @@ const entries = [
   { key: 'echarts', entry: 'src/entries/echarts.ts', globalName: 'CrucibleECharts' },
   { key: 'rich-text', entry: 'src/entries/rich-text.ts', globalName: 'CrucibleRichText' },
   { key: 'map', entry: 'src/entries/map.ts', globalName: 'CrucibleMap' },
+  // v0.2 Industrial + shadcn Overlay Pack + Productivity
+  { key: 'sfc-monitor', entry: 'src/entries/sfc-monitor.ts', globalName: 'CrucibleSfcMonitor' },
+  { key: 'data-grid', entry: 'src/entries/data-grid.ts', globalName: 'CrucibleDataGrid' },
+  { key: 'gantt', entry: 'src/entries/gantt.ts', globalName: 'CrucibleGantt' },
+  { key: 'command-palette', entry: 'src/entries/command-palette.ts', globalName: 'CrucibleCommandPalette' },
+  { key: 'toaster', entry: 'src/entries/toaster.ts', globalName: 'CrucibleToaster' },
+  { key: 'sheet', entry: 'src/entries/sheet.ts', globalName: 'CrucibleSheet' },
+  { key: 'split-pane', entry: 'src/entries/split-pane.ts', globalName: 'CrucibleSplitPane' },
+  { key: 'combobox', entry: 'src/entries/combobox.ts', globalName: 'CrucibleCombobox' },
+  { key: 'code-editor', entry: 'src/entries/code-editor.ts', globalName: 'CrucibleCodeEditor' },
+  { key: 'file-dropzone', entry: 'src/entries/file-dropzone.ts', globalName: 'CrucibleFileDropzone' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })
@@ -73,4 +85,4 @@ for (const item of entries) {
   })
 }
 
-console.log('\n[crucible-ui] All 8 component bundles built successfully.')
+console.log(`\n[crucible-ui] All ${entries.length} component bundles built successfully.`)

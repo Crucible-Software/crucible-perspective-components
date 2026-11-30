@@ -1,5 +1,6 @@
-/* Crucible Perspective Components — Unified Theme Tokens
+/* Crucible Perspective Components — Unified shadcn-aligned Design Tokens
  * Maps cleanly to Ignition Perspective's built-in CSS variables with crisp light/dark fallbacks.
+ * Zero global CSS reset (no Tailwind Preflight) so native Perspective components stay untouched.
  */
 :root {
   --crucible-bg: var(--containerRoot, var(--neutral-10, #ffffff));
@@ -14,10 +15,17 @@
   --crucible-accent-hover: var(--callToAction--hover, #1d4ed8);
   --crucible-accent-soft: color-mix(in srgb, var(--crucible-accent) 14%, transparent);
   --crucible-danger: var(--error, #dc2626);
+  --crucible-danger-soft: color-mix(in srgb, var(--crucible-danger) 14%, transparent);
+  --crucible-warning: var(--warning, #d97706);
+  --crucible-warning-soft: color-mix(in srgb, var(--crucible-warning) 16%, transparent);
   --crucible-success: var(--qual-good, #16a34a);
+  --crucible-success-soft: color-mix(in srgb, var(--crucible-success) 14%, transparent);
   --crucible-radius: 6px;
   --crucible-radius-sm: 4px;
+  --crucible-radius-lg: 10px;
   --crucible-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+  --crucible-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
+  --crucible-ring: 0 0 0 2px var(--crucible-accent-soft);
   --crucible-font: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   --crucible-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -51,7 +59,7 @@
   font-weight: 500;
   line-height: 1.3;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .crucible-btn:hover:not(:disabled) {
@@ -75,6 +83,12 @@
   border-color: var(--crucible-accent-hover);
 }
 
+.crucible-btn-danger {
+  background: var(--crucible-danger);
+  border-color: var(--crucible-danger);
+  color: #ffffff;
+}
+
 .crucible-btn-icon {
   padding: 5px;
   width: 28px;
@@ -95,5 +109,38 @@
 
 .crucible-input:focus {
   border-color: var(--crucible-accent);
-  box-shadow: 0 0 0 2px var(--crucible-accent-soft);
+  box-shadow: var(--crucible-ring);
+}
+
+.crucible-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: var(--crucible-surface-hover);
+  color: var(--crucible-text);
+}
+
+.crucible-badge-success {
+  background: var(--crucible-success-soft);
+  color: var(--crucible-success);
+}
+
+.crucible-badge-warning {
+  background: var(--crucible-warning-soft);
+  color: var(--crucible-warning);
+}
+
+.crucible-badge-danger {
+  background: var(--crucible-danger-soft);
+  color: var(--crucible-danger);
+}
+
+.crucible-badge-accent {
+  background: var(--crucible-accent-soft);
+  color: var(--crucible-accent);
 }

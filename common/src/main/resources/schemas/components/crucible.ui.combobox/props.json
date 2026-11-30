@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "options": {
+      "type": "array",
+      "default": [
+        { "value": "TK-101", "label": "Tank TK-101", "group": "Process Area 1" },
+        { "value": "TK-102", "label": "Tank TK-102", "group": "Process Area 1" },
+        { "value": "HX-201", "label": "Heat Exchanger HX-201", "group": "Utilities" }
+      ]
+    },
+    "value": { "type": ["string", "array", "null"], "default": null },
+    "multiple": { "type": "boolean", "default": false },
+    "searchable": { "type": "boolean", "default": true },
+    "creatable": { "type": "boolean", "default": false },
+    "clearable": { "type": "boolean", "default": true },
+    "disabled": { "type": "boolean", "default": false },
+    "placeholder": { "type": "string", "default": "Select option..." },
+    "emptyText": { "type": "string", "default": "No results found." },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}
