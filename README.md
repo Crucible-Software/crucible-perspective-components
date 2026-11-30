@@ -42,6 +42,9 @@ Interactive recording captured live against **Ignition 8.3.3** exercising all 6 
 ### shadcn Tabs, Accordion (live embedded View) & Auto-Loaded Zero-Preflight `cr-*` Utility CSS on Native Perspective Components
 ![shadcn Tabs, Accordion, and Auto-Loaded Zero-Preflight cr-* Utility CSS](docs/media/showcase-v3-shadcn-css.png)
 
+### Native Ignition Dark Theme (`session.props.theme = "dark"`) — Automatic Theme Sync
+![Ignition Dark Theme automatic sync across shadcn components, embedded Views, and cr-* utilities](docs/media/showcase-v3-dark-theme.png)
+
 ### Anchored Radix Popover (live embedded View), Dropdown Menu & Right-Click Context Menu
 ![Anchored Popover with live Perspective View](docs/media/showcase-v3-popover.png)
 
@@ -115,6 +118,20 @@ Each component compiles to its own per-component UMD asset (`/res/crucible-ui/cr
 | **File Dropzone** | `crucible.ui.file-dropzone` | Native HTML5 Drag & Drop | Multi-file dropzone with extension/size validation, image thumbnails, and `base64` / `text` / `metadata` payloads into Perspective events |
 
 ---
+
+## Ignition Themes, Style Classes & `stylesheet.css`
+
+All 24 components and all `cr-*` utilities are built to plug directly into Ignition Perspective's native styling architecture with **zero CSS reset (no Tailwind Preflight)**—full details in [docs/theming-and-styles.md](docs/theming-and-styles.md):
+
+- **Ignition Themes (`light`, `dark`, `light-cool`, `dark-warm`, or custom Gateway themes):** Every `--crucible-*` token and `.psc-cr-*` utility maps directly onto Perspective's native CSS variables (`--containerRoot`, `--neutral-10..90`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`) plus `color-mix()` tints—so toggling `session.props.theme` flips all 24 components, badges, alerts, and cards seamlessly in both light and dark modes. Canvas/editor components (**ECharts 6**, **CodeMirror 6**) watch `<html data-theme>` via `MutationObserver` when `theme: "auto"` to flip palettes automatically.
+- **Designer Style Classes & Inline `props.style`:** Every Crucible component applies Perspective's `emit(...)` to its root element, so built-in Designer Style Classes (`Styles/`), inline `props.style`, and `cr-*` utility classes mix freely (e.g. `style.classes: "Plant/HeaderPanel cr-p-4 cr-gap-3"`). Native `.ia_*` components are never modified.
+- **Perspective Advanced Stylesheet (`stylesheet.css`):** Because `stylesheet.css` loads *after* module CSS in the cascade, you can globally re-skin all 24 components in a few lines by overriding `--crucible-*` tokens on `:root` or `[data-theme="dark"]`:
+  ```css
+  :root {
+    --crucible-radius: 4px;
+    --crucible-accent: #0ea5e9;
+  }
+  ```
 
 ## Zero-Preflight Utility CSS (`cr-*`), Tailwind v4 & SCSS
 

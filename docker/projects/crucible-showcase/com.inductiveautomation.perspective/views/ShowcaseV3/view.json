@@ -141,6 +141,26 @@
               "variant": "destructive",
               "requirePhrase": "ABORT"
             }
+          },
+          {
+            "type": "ia.input.button",
+            "meta": { "name": "ToggleThemeBtn" },
+            "position": { "basis": "185px", "shrink": 0 },
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "type": "script",
+                  "scope": "G",
+                  "config": {
+                    "script": "\tself.session.props.theme = 'light' if self.session.props.theme == 'dark' else 'dark'"
+                  }
+                }
+              }
+            },
+            "props": {
+              "text": "Toggle Ignition Theme",
+              "style": { "classes": "cr-btn" }
+            }
           }
         ]
       },

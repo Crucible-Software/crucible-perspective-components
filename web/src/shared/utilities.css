@@ -139,27 +139,27 @@
 }
 
 .psc-cr-badge-primary, .cr-badge-primary {
-  background: rgba(37, 99, 235, 0.12);
+  background: color-mix(in srgb, var(--callToAction, #2563eb) 14%, transparent);
   color: var(--callToAction, #1d4ed8);
-  border-color: rgba(37, 99, 235, 0.25);
+  border-color: color-mix(in srgb, var(--callToAction, #2563eb) 32%, transparent);
 }
 
 .psc-cr-badge-success, .cr-badge-success {
-  background: rgba(22, 163, 74, 0.14);
-  color: #15803d;
-  border-color: rgba(22, 163, 74, 0.3);
+  background: color-mix(in srgb, var(--qual-good, #16a34a) 16%, transparent);
+  color: var(--qual-good, #15803d);
+  border-color: color-mix(in srgb, var(--qual-good, #16a34a) 35%, transparent);
 }
 
 .psc-cr-badge-warning, .cr-badge-warning {
-  background: rgba(217, 119, 6, 0.14);
-  color: #b45309;
-  border-color: rgba(217, 119, 6, 0.3);
+  background: color-mix(in srgb, var(--warning, #d97706) 16%, transparent);
+  color: var(--warning, #b45309);
+  border-color: color-mix(in srgb, var(--warning, #d97706) 35%, transparent);
 }
 
 .psc-cr-badge-danger, .cr-badge-danger {
-  background: rgba(220, 38, 38, 0.14);
-  color: #b91c1c;
-  border-color: rgba(220, 38, 38, 0.3);
+  background: color-mix(in srgb, var(--error, #dc2626) 16%, transparent);
+  color: var(--error, #b91c1c);
+  border-color: color-mix(in srgb, var(--error, #dc2626) 35%, transparent);
 }
 
 /* Native Perspective Button shadcn variants (apply to ia.input.button style.classes) */
@@ -168,10 +168,10 @@
   font-size: 13px;
   font-weight: 500;
   padding: 6px 14px;
-  border: 1px solid var(--neutral-30, #cbd5e1);
+  border: 1px solid var(--border, var(--neutral-40, #cbd5e1));
   background: var(--neutral-10, #ffffff);
   color: var(--neutral-90, #0f172a);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
@@ -190,54 +190,55 @@
 }
 
 .psc-cr-btn-destructive, .cr-btn-destructive {
-  background: #dc2626;
-  border-color: #dc2626;
+  background: var(--error, #dc2626);
+  border-color: var(--error, #dc2626);
   color: #ffffff;
 }
 
 .psc-cr-btn-destructive:hover, .cr-btn-destructive:hover {
-  background: #b91c1c;
+  filter: brightness(0.9);
 }
 
 .psc-cr-btn-ghost, .cr-btn-ghost {
   background: transparent;
   border-color: transparent;
+  color: var(--neutral-90, #0f172a);
   box-shadow: none;
 }
 
-/* shadcn Alert / Callout banners */
+/* shadcn Alert / Callout banners (theme-safe in both light & dark Ignition themes) */
 .psc-cr-alert, .cr-alert {
   padding: 10px 14px;
   border-radius: 8px;
-  border: 1px solid var(--neutral-30, #cbd5e1);
-  background: var(--neutral-10, #f8fafc);
+  border: 1px solid var(--border, var(--neutral-40, #cbd5e1));
+  background: var(--neutral-20, #f8fafc);
   color: var(--neutral-90, #0f172a);
   font-size: 13px;
   box-sizing: border-box;
 }
 
 .psc-cr-alert-info, .cr-alert-info {
-  background: rgba(37, 99, 235, 0.08);
-  border-color: rgba(37, 99, 235, 0.35);
-  color: #1e3a8a;
+  background: color-mix(in srgb, var(--info, var(--callToAction, #2563eb)) 12%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--info, var(--callToAction, #2563eb)) 40%, transparent);
+  color: var(--neutral-90, #0f172a);
 }
 
 .psc-cr-alert-success, .cr-alert-success {
-  background: rgba(22, 163, 74, 0.09);
-  border-color: rgba(22, 163, 74, 0.35);
-  color: #14532d;
+  background: color-mix(in srgb, var(--qual-good, #16a34a) 12%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--qual-good, #16a34a) 40%, transparent);
+  color: var(--neutral-90, #0f172a);
 }
 
 .psc-cr-alert-warning, .cr-alert-warning {
-  background: rgba(217, 119, 6, 0.1);
-  border-color: rgba(217, 119, 6, 0.4);
-  color: #78350f;
+  background: color-mix(in srgb, var(--warning, #d97706) 14%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--warning, #d97706) 45%, transparent);
+  color: var(--neutral-90, #0f172a);
 }
 
 .psc-cr-alert-danger, .cr-alert-danger {
-  background: rgba(220, 38, 38, 0.09);
-  border-color: rgba(220, 38, 38, 0.38);
-  color: #7f1d1d;
+  background: color-mix(in srgb, var(--error, #dc2626) 13%, var(--neutral-10, #ffffff));
+  border-color: color-mix(in srgb, var(--error, #dc2626) 42%, transparent);
+  color: var(--neutral-90, #0f172a);
 }
 
 .psc-cr-divider, .cr-divider {

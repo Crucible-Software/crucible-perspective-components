@@ -271,6 +271,13 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     const cardRadius = await cardEl.evaluate((el) => window.getComputedStyle(el).borderRadius)
     expect(cardRadius).toBe('8px')
 
+    // 8. Live Ignition Perspective dark theme switch — verify .psc-cr-card follows Ignition's --neutral-10 dark var
+    const lightBg = await cardEl.evaluate((el) => window.getComputedStyle(el).backgroundColor)
+    await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
+    await expect
+      .poll(async () => cardEl.evaluate((el) => window.getComputedStyle(el).backgroundColor), { timeout: 10_000 })
+      .not.toBe(lightBg)
+
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })

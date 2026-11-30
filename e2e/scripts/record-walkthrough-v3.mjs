@@ -79,11 +79,22 @@ try {
   await page.getByTestId('crucible-accordion').getByText('RUNNING · 148.6 F').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(600)
 
-  // 6. Scroll to show Accordion + Auto-Loaded Zero-Preflight cr-* Utility CSS & shadcn Kit on Native Perspective Components
+  // 6. Scroll to show Accordion + Auto-Loaded Zero-Preflight cr-* Utility CSS & shadcn Kit on Native Perspective Components (Light)
   await page.getByRole('button', { name: 'Approve Step' }).scrollIntoViewIfNeeded()
   await pause(800)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-v3-shadcn-css.png') })
-  await pause(800)
+  await pause(600)
+
+  // 7. Toggle live Ignition Perspective Dark Theme and capture dark-mode screenshot
+  const toggleBtn = page.getByRole('button', { name: 'Toggle Ignition Theme' })
+  await toggleBtn.scrollIntoViewIfNeeded()
+  await pause(300)
+  await toggleBtn.click()
+  await pause(1200)
+  await page.getByRole('button', { name: 'Approve Step' }).scrollIntoViewIfNeeded()
+  await pause(700)
+  await page.screenshot({ path: resolve(mediaDir, 'showcase-v3-dark-theme.png') })
+  await pause(900)
 
   const videoPath = await page.video()?.path()
   await context.close()
