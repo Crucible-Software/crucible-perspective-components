@@ -23,9 +23,7 @@ class CrucibleGatewayHook : AbstractGatewayModuleHook() {
         // cleanly without startup warnings before module startup() fires.
         CrucibleComponents.ALL.forEach { spec ->
             pc.componentRegistry.registerComponent(spec.descriptor)
-            pc.componentModelDelegateRegistry.register(spec.id) { component ->
-                JavaScriptBridgeModelDelegate(component)
-            }
+            pc.componentModelDelegateRegistry.register(spec.id, CrucibleDelegateRegistry.factoryFor(spec.id))
             logger.debug("Registered Crucible Perspective component: {}", spec.id)
         }
     }

@@ -98,11 +98,11 @@ export function ZoomPanComponent({
 
   useCrucibleBridge(store, () => ({
     getViewport: () => viewport,
-    setViewport: (next: Partial<ViewportState>) =>
+    setViewport: (a: Partial<ViewportState> = {}) =>
       updateViewport({
-        x: next.x ?? viewport.x,
-        y: next.y ?? viewport.y,
-        zoom: clamp(next.zoom ?? viewport.zoom, props.minZoom, props.maxZoom),
+        x: typeof a.x === 'number' ? a.x : viewport.x,
+        y: typeof a.y === 'number' ? a.y : viewport.y,
+        zoom: clamp(typeof a.zoom === 'number' ? a.zoom : viewport.zoom, props.minZoom, props.maxZoom),
       }),
     zoomIn: () => zoomBy(props.zoomStep),
     zoomOut: () => zoomBy(-props.zoomStep),

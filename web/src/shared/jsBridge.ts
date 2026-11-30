@@ -6,6 +6,7 @@ import {
   JsObject,
 } from '@inductiveautomation/perspective-client'
 
+export const MSG_CALL = 'crucible-call'
 export const MSG_JS_RUN = 'crucible-js-run'
 export const MSG_JS_RESOLVE = 'crucible-js-resolve'
 export const MSG_JS_ERROR = 'crucible-js-error'
@@ -43,8 +44,10 @@ function sanitizeForJson(value: unknown, seen = new WeakSet<object>()): unknown 
 }
 
 /**
- * Browser-side ComponentStoreDelegate that handles Gateway `runJavaScriptBlocking`
- * and `runJavaScriptAsync` calls and returns serialized results (or errors) back to Python.
+ * Browser-side ComponentStoreDelegate handling both:
+ *   1. Typed method RPC (`crucible-call`) invoked by idiomatic Python component methods
+ *      like `flow.fitView()`, `chart.getDataURL()`, `map.flyTo(...)` — zero eval.
+ *   2. Advanced raw JS escape hatch (`crucible-js-run`) for `runJavaScriptAsync/Blocking`.
  */
 export class CrucibleBridgeDelegate extends ComponentStoreDelegate {
   private contextProvider: BridgeContextProvider = () => ({})
@@ -58,20 +61,48 @@ export class CrucibleBridgeDelegate extends ComponentStoreDelegate {
   }
 
   handleEvent(eventName: string, eventObject: JsObject): void {
-    if (eventName !== MSG_JS_RUN) return
     const id = typeof eventObject?.id === 'string' ? eventObject.id : ''
-    const code = typeof eventObject?.code === 'string' ? eventObject.code : ''
+    if (!id) return
+
     const args =
       eventObject?.args && typeof eventObject.args === 'object'
         ? (eventObject.args as Record<string, unknown>)
         : {}
 
-    if (!id) return
+    if (eventName === MSG_CALL) {
+      const method = typeof eventObject?.method === 'string' ? eventObject.method : ''
+      void this.invokeMethodAndReply(id, method, args)
+      return
+    }
 
-    void this.executeAndReply(id, code, args)
+    if (eventName === MSG_JS_RUN) {
+      const code = typeof eventObject?.code === 'string' ? eventObject.code : ''
+      void this.executeJsAndReply(id, code, args)
+    }
   }
 
-  private async executeAndReply(
+  private async invokeMethodAndReply(
+    id: string,
+    method: string,
+    args: Record<string, unknown>,
+  ): Promise<void> {
+    try {
+      const ctx = this.contextProvider()
+      const fn = ctx[method]
+      if (typeof fn !== 'function') {
+        throw new Error(`Method '${method}' is not available on this component`)
+      }
+      const raw = await (fn as (a: Record<string, unknown>) => unknown)(args)
+      this.fireEvent(MSG_JS_RESOLVE, {
+        id,
+        value: sanitizeForJson(raw),
+      } as JsObject)
+    } catch (err) {
+      this.replyError(id, err)
+    }
+  }
+
+  private async executeJsAndReply(
     id: string,
     code: string,
     args: Record<string, unknown>,
@@ -85,21 +116,21 @@ export class CrucibleBridgeDelegate extends ComponentStoreDelegate {
         value: sanitizeForJson(raw),
       } as JsObject)
     } catch (err) {
-      const error = err instanceof Error ? err : new Error(String(err))
-      this.fireEvent(MSG_JS_ERROR, {
-        id,
-        name: error.name || 'Error',
-        message: error.message || String(err),
-        stack: error.stack || '',
-      } as JsObject)
+      this.replyError(id, err)
     }
+  }
+
+  private replyError(id: string, err: unknown): void {
+    const error = err instanceof Error ? err : new Error(String(err))
+    this.fireEvent(MSG_JS_ERROR, {
+      id,
+      name: error.name || 'Error',
+      message: error.message || String(err),
+      stack: error.stack || '',
+    } as JsObject)
   }
 }
 
-/**
- * Connects a mounted React component instance to its Perspective CrucibleBridgeDelegate
- * so Gateway scripts can invoke `self.runJavaScriptBlocking("return ctx.foo()", {})`.
- */
 export function useCrucibleBridge(
   store: ComponentStore | undefined,
   getContext: BridgeContextProvider,

@@ -241,14 +241,16 @@ export function CalendarComponent({
   )
 
   useCrucibleBridge(store, () => ({
-    navigate: (dateMs: number) => {
-      const d = new Date(dateMs)
+    navigate: (a: { dateMs?: number } = {}) => {
+      if (typeof a.dateMs !== 'number') return
+      const d = new Date(a.dateMs)
       setCurrentDate(d)
       fireRange(d, currentView)
     },
-    setView: (view: CalendarView) => {
-      setCurrentView(view)
-      fireRange(currentDate, view)
+    setView: (a: { view?: CalendarView } = {}) => {
+      if (!a.view) return
+      setCurrentView(a.view)
+      fireRange(currentDate, a.view)
     },
     getVisibleWindow: () => ({
       view: currentView,

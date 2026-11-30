@@ -126,7 +126,12 @@ export function DateTimeRangePickerComponent({
   useCrucibleBridge(store, () => ({
     open: () => setOpen(true),
     close: () => setOpen(false),
-    setRange: (startMs: number | null, endMs: number | null) => commitRange(startMs, endMs, null),
+    setRange: (a: { startMs?: number | null; endMs?: number | null } = {}) =>
+      commitRange(
+        typeof a.startMs === 'number' ? a.startMs : null,
+        typeof a.endMs === 'number' ? a.endMs : null,
+        null,
+      ),
     getRange: () => ({ startMs: props.startMs, endMs: props.endMs }),
   }))
 

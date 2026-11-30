@@ -221,9 +221,34 @@ export function MapComponent({
 
   useCrucibleBridge(store, () => ({
     map: mapRef.current,
-    flyTo: (opts: maplibregl.FlyToOptions) => mapRef.current?.flyTo(opts),
-    fitBounds: (bounds: [[number, number], [number, number]], opts?: maplibregl.FitBoundsOptions) =>
-      mapRef.current?.fitBounds(bounds, opts),
+    flyTo: (a: { lng?: number; lat?: number; zoom?: number; pitch?: number; bearing?: number; duration?: number } = {}) => {
+      const m = mapRef.current
+      if (!m) return
+      const opts: maplibregl.FlyToOptions = { duration: a.duration ?? 800 }
+      if (typeof a.lng === 'number' && typeof a.lat === 'number') opts.center = [a.lng, a.lat]
+      if (typeof a.zoom === 'number') opts.zoom = a.zoom
+      if (typeof a.pitch === 'number') opts.pitch = a.pitch
+      if (typeof a.bearing === 'number') opts.bearing = a.bearing
+      m.flyTo(opts)
+    },
+    fitBounds: (a: { west?: number; south?: number; east?: number; north?: number; padding?: number; duration?: number } = {}) => {
+      const m = mapRef.current
+      if (!m) return
+      if (
+        typeof a.west === 'number' &&
+        typeof a.south === 'number' &&
+        typeof a.east === 'number' &&
+        typeof a.north === 'number'
+      ) {
+        m.fitBounds(
+          [
+            [a.west, a.south],
+            [a.east, a.north],
+          ],
+          { padding: a.padding ?? 40, duration: a.duration ?? 800 },
+        )
+      }
+    },
     getCamera: () => {
       const m = mapRef.current
       if (!m) return null

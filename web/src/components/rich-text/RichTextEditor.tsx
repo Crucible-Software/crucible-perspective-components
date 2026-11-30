@@ -109,8 +109,8 @@ export function RichTextEditorComponent({
     editor,
     getHTML: () => editor?.getHTML() ?? '',
     getText: () => editor?.getText() ?? '',
-    setContent: (html: string) => {
-      editor?.commands.setContent(html, true)
+    setContent: (a: { html?: string } = {}) => {
+      editor?.commands.setContent(a.html ?? '', true)
     },
     clear: () => {
       editor?.commands.clearContent(true)

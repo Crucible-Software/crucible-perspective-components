@@ -297,20 +297,51 @@ function FlowDiagramInner({
     instance: rfInstance,
     getNodes: () => nodes,
     getEdges: () => edges,
-    loadGraph: (nextNodes: Node[], nextEdges: Edge[]) => {
+    loadGraph: (a: { nodes?: Node[]; edges?: Edge[]; fitView?: boolean; duration?: number } = {}) => {
+      const nextNodes = Array.isArray(a.nodes) ? a.nodes : []
+      const nextEdges = Array.isArray(a.edges) ? a.edges : []
       setNodes(nextNodes)
       setEdges(nextEdges)
       syncPropsIfNeeded(nextNodes, nextEdges)
+      if (a.fitView !== false) {
+        requestAnimationFrame(() => {
+          rfInstance?.fitView({ padding: 0.15, duration: a.duration ?? 250 })
+        })
+      }
     },
-    addNodes: (extra: Node[]) => {
-      setNodes((prev) => [...prev, ...extra])
+    addNodes: (a: { nodes?: Node[] } = {}) => {
+      const extra = Array.isArray(a.nodes) ? a.nodes : []
+      setNodes((prev) => {
+        const next = [...prev, ...extra]
+        if (props.dataMode === 'props') store?.props.write('nodes', next)
+        return next
+      })
     },
-    addEdges: (extra: Edge[]) => {
-      setEdges((prev) => [...prev, ...extra])
+    addEdges: (a: { edges?: Edge[] } = {}) => {
+      const extra = Array.isArray(a.edges) ? a.edges : []
+      setEdges((prev) => {
+        const next = [...prev, ...extra]
+        if (props.dataMode === 'props') store?.props.write('edges', next)
+        return next
+      })
     },
-    fitView: (opts?: { padding?: number; duration?: number }) => rfInstance?.fitView(opts),
-    runAutoLayout,
+    clearGraph: () => {
+      setNodes([])
+      setEdges([])
+      syncPropsIfNeeded([], [])
+    },
+    fitView: (a: { padding?: number; duration?: number } = {}) =>
+      rfInstance?.fitView({ padding: a.padding ?? 0.15, duration: a.duration ?? 250 }),
+    runAutoLayout: (a: FlowLayoutConfig = {}) =>
+      runAutoLayout(Object.keys(a).length > 0 ? { ...props.layout, ...a } : undefined),
     getViewport: () => rfInstance?.getViewport() ?? { x: 0, y: 0, zoom: 1 },
+    setViewport: (a: { x?: number; y?: number; zoom?: number; duration?: number } = {}) => {
+      const current = rfInstance?.getViewport() ?? { x: 0, y: 0, zoom: 1 }
+      rfInstance?.setViewport(
+        { x: a.x ?? current.x, y: a.y ?? current.y, zoom: a.zoom ?? current.zoom },
+        { duration: a.duration ?? 250 },
+      )
+    },
   }))
 
   const nodeCtx = useMemo<PerspectiveNodeRuntimeContext>(

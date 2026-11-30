@@ -113,10 +113,19 @@ export function EChartsComponent({
     chart: chartRef.current,
     echarts,
     getOption: () => chartRef.current?.getOption() ?? null,
-    setOption: (opt: echarts.EChartsCoreOption, opts?: echarts.SetOptionOpts) =>
-      chartRef.current?.setOption(opt, opts),
-    getDataURL: (opts?: Parameters<echarts.ECharts['getDataURL']>[0]) =>
-      chartRef.current?.getDataURL(opts) ?? null,
+    setOption: (a: { option?: echarts.EChartsCoreOption; notMerge?: boolean; lazyUpdate?: boolean } = {}) => {
+      if (!a.option) return
+      chartRef.current?.setOption(a.option, {
+        notMerge: a.notMerge ?? true,
+        lazyUpdate: a.lazyUpdate ?? false,
+      })
+    },
+    getDataURL: (a: { type?: 'png' | 'svg'; pixelRatio?: number; backgroundColor?: string } = {}) =>
+      chartRef.current?.getDataURL({
+        type: a.type ?? 'png',
+        pixelRatio: a.pixelRatio ?? 2,
+        backgroundColor: a.backgroundColor ?? '#ffffff',
+      }) ?? null,
     resize: () => chartRef.current?.resize(),
   }))
 
