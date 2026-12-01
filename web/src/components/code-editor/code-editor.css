@@ -1,42 +1,42 @@
-.crucible-code-editor {
+.forge-code-editor {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   min-height: 160px;
-  background: var(--crucible-surface);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-surface);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   overflow: hidden;
 }
 
-.crucible-code-toolbar {
+.forge-code-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  border-bottom: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-2);
+  border-bottom: 1px solid var(--forge-border);
+  background: var(--forge-surface-2);
   flex: 0 0 auto;
 }
 
-.crucible-code-meta {
+.forge-code-meta {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
 
-.crucible-code-lang {
+.forge-code-lang {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-code-status {
+.forge-code-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -46,23 +46,23 @@
   border-radius: 999px;
 }
 
-.crucible-code-status-valid {
-  background: var(--crucible-success-soft);
-  color: var(--crucible-success);
+.forge-code-status-valid {
+  background: var(--forge-success-soft);
+  color: var(--forge-success);
 }
 
-.crucible-code-status-invalid {
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+.forge-code-status-invalid {
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
 }
 
-.crucible-code-actions {
+.forge-code-actions {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.crucible-code-host {
+.forge-code-host {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
@@ -70,23 +70,23 @@
   font-size: 12.5px;
 }
 
-.crucible-code-host .cm-editor {
+.forge-code-host .cm-editor {
   height: 100%;
   min-height: 120px;
   outline: none;
 }
 
-.crucible-code-host .cm-scroller {
+.forge-code-host .cm-scroller {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   line-height: 1.5;
 }
 
-.crucible-code-error-bar {
+.forge-code-error-bar {
   padding: 4px 10px;
   font-size: 11px;
-  color: var(--crucible-danger);
-  background: var(--crucible-danger-soft);
-  border-top: 1px solid var(--crucible-border);
+  color: var(--forge-danger);
+  background: var(--forge-danger-soft);
+  border-top: 1px solid var(--forge-border);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

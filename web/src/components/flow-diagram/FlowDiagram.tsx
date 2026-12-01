@@ -33,9 +33,9 @@ import { LayoutGrid } from 'lucide-react'
 import '@/shared/theme.css'
 import './flow-diagram.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const FLOW_DIAGRAM_COMPONENT_TYPE = 'crucible.ui.flow-diagram'
+export const FLOW_DIAGRAM_COMPONENT_TYPE = 'forge.ui.flow-diagram'
 
 export interface FlowHandleSpec {
   id: string
@@ -158,7 +158,7 @@ const PerspectiveViewNode: React.FC<NodeProps> = ({ id, data }) => {
   const isLowZoom = zoom < lodZoomThreshold
 
   return (
-    <div className="crucible-flow-perspective-node" data-testid={`crucible-flow-pnode-${id}`}>
+    <div className="forge-flow-perspective-node" data-testid={`forge-flow-pnode-${id}`}>
       {handles.map((h) => (
         <Handle
           key={`${h.type}-${h.id}`}
@@ -169,7 +169,7 @@ const PerspectiveViewNode: React.FC<NodeProps> = ({ id, data }) => {
         />
       ))}
       {isLowZoom ? (
-        <div className="crucible-flow-lod-placeholder">{label}</div>
+        <div className="forge-flow-lod-placeholder">{label}</div>
       ) : (
         <EmbeddedPerspectiveView
           store={store}
@@ -293,7 +293,7 @@ function FlowDiagramInner({
     [props.dataMode, store, componentEvents],
   )
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     instance: rfInstance,
     getNodes: () => nodes,
     getEdges: () => edges,
@@ -353,7 +353,7 @@ function FlowDiagramInner({
   )
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-flow'] })} data-testid="crucible-flow">
+    <div {...emit({ classes: ['forge-root', 'forge-flow'] })} data-testid="forge-flow">
       <PerspectiveNodeContext.Provider value={nodeCtx}>
         <ReactFlow
           nodes={nodes}
@@ -406,12 +406,12 @@ function FlowDiagramInner({
         </ReactFlow>
       </PerspectiveNodeContext.Provider>
 
-      <div className="crucible-flow-toolbar">
+      <div className="forge-flow-toolbar">
         <button
           type="button"
-          className="crucible-btn"
+          className="forge-btn"
           title="Auto-layout with ELK"
-          data-testid="crucible-flow-autolayout"
+          data-testid="forge-flow-autolayout"
           onClick={() => void runAutoLayout()}
         >
           <LayoutGrid size={13} />
@@ -444,7 +444,7 @@ export class FlowDiagramMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): FlowDiagramProps {

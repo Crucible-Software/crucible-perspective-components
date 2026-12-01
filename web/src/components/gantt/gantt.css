@@ -1,64 +1,64 @@
-.crucible-gantt {
+.forge-gantt {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   min-height: 220px;
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
-  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-surface-elevated);
   overflow: hidden;
 }
 
-.crucible-gantt-toolbar {
+.forge-gantt-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--crucible-border-subtle);
-  background: var(--crucible-surface);
+  border-bottom: 1px solid var(--forge-border-subtle);
+  background: var(--forge-surface);
   font-size: 12px;
 }
 
-.crucible-gantt-scales {
+.forge-gantt-scales {
   display: inline-flex;
   gap: 4px;
 }
 
-.crucible-gantt-scroll {
+.forge-gantt-scroll {
   flex: 1;
   overflow: auto;
   position: relative;
 }
 
-.crucible-gantt-grid {
+.forge-gantt-grid {
   display: flex;
   flex-direction: column;
   min-width: 100%;
 }
 
-.crucible-gantt-header,
-.crucible-gantt-row {
+.forge-gantt-header,
+.forge-gantt-row {
   display: flex;
-  border-bottom: 1px solid var(--crucible-border-subtle);
+  border-bottom: 1px solid var(--forge-border-subtle);
 }
 
-.crucible-gantt-header {
+.forge-gantt-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--crucible-surface);
+  background: var(--forge-surface);
   height: 32px;
 }
 
-.crucible-gantt-res-col {
+.forge-gantt-res-col {
   width: 170px;
   min-width: 170px;
   position: sticky;
   left: 0;
   z-index: 5;
-  background: var(--crucible-surface);
-  border-right: 1px solid var(--crucible-border);
+  background: var(--forge-surface);
+  border-right: 1px solid var(--forge-border);
   padding: 6px 10px;
   display: flex;
   flex-direction: column;
@@ -67,37 +67,37 @@
   font-weight: 600;
 }
 
-.crucible-gantt-timeline {
+.forge-gantt-timeline {
   flex: 1;
   position: relative;
   min-width: 640px;
 }
 
-.crucible-gantt-tick {
+.forge-gantt-tick {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-left: 1px solid var(--crucible-border-subtle);
+  border-left: 1px solid var(--forge-border-subtle);
   padding: 6px 4px;
   font-size: 10px;
-  font-family: var(--crucible-font-mono);
-  color: var(--crucible-text-muted);
+  font-family: var(--forge-font-mono);
+  color: var(--forge-text-muted);
   white-space: nowrap;
 }
 
-.crucible-gantt-lane {
+.forge-gantt-lane {
   flex: 1;
   position: relative;
   min-width: 640px;
   cursor: pointer;
 }
 
-.crucible-gantt-bar {
+.forge-gantt-bar {
   position: absolute;
   top: 7px;
   bottom: 7px;
-  border-radius: var(--crucible-radius-sm);
-  background: var(--crucible-accent);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-accent);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
@@ -111,23 +111,23 @@
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
 }
 
-.crucible-gantt-bar.status-completed {
-  background: var(--crucible-success);
+.forge-gantt-bar.status-completed {
+  background: var(--forge-success);
 }
 
-.crucible-gantt-bar.status-delayed {
-  background: var(--crucible-warning);
+.forge-gantt-bar.status-delayed {
+  background: var(--forge-warning);
 }
 
-.crucible-gantt-bar.status-faulted {
-  background: var(--crucible-danger);
+.forge-gantt-bar.status-faulted {
+  background: var(--forge-danger);
 }
 
-.crucible-gantt-bar.status-planned {
-  background: var(--crucible-text-muted);
+.forge-gantt-bar.status-planned {
+  background: var(--forge-text-muted);
 }
 
-.crucible-gantt-progress {
+.forge-gantt-progress {
   position: absolute;
   left: 0;
   top: 0;
@@ -136,12 +136,12 @@
   pointer-events: none;
 }
 
-.crucible-gantt-now {
+.forge-gantt-now {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--crucible-danger);
+  background: var(--forge-danger);
   z-index: 8;
   pointer-events: none;
 }

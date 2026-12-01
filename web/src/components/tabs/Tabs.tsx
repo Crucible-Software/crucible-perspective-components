@@ -11,9 +11,9 @@ import * as Tabs from '@radix-ui/react-tabs'
 import '@/shared/theme.css'
 import './tabs.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const TABS_COMPONENT_TYPE = 'crucible.ui.tabs'
+export const TABS_COMPONENT_TYPE = 'forge.ui.tabs'
 
 export interface TabItemSpec {
   id: string
@@ -68,7 +68,7 @@ export function TabsComponent({
     })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     setActiveTab: (args: Record<string, unknown>) => {
       const id = String(args.id ?? '')
       if (id) handleChange(id)
@@ -79,25 +79,25 @@ export function TabsComponent({
 
   return (
     <Tabs.Root
-      {...emit({ classes: ['crucible-root', 'crucible-tabs'] })}
+      {...emit({ classes: ['forge-root', 'forge-tabs'] })}
       value={activeTab}
       onValueChange={handleChange}
       orientation={props.orientation === 'vertical' ? 'vertical' : 'horizontal'}
-      data-testid="crucible-tabs"
+      data-testid="forge-tabs"
     >
       <Tabs.List
-        className={`crucible-tabs-list ${props.variant === 'underline' ? 'is-underline' : ''}`}
+        className={`forge-tabs-list ${props.variant === 'underline' ? 'is-underline' : ''}`}
       >
         {tabs.map((tab) => (
           <Tabs.Trigger
             key={tab.id}
             value={tab.id}
             disabled={Boolean(tab.disabled)}
-            className="crucible-tabs-trigger"
-            data-testid={`crucible-tab-${tab.id}`}
+            className="forge-tabs-trigger"
+            data-testid={`forge-tab-${tab.id}`}
           >
             <span>{tab.label}</span>
-            {tab.badge && <span className="crucible-tabs-badge">{tab.badge}</span>}
+            {tab.badge && <span className="forge-tabs-badge">{tab.badge}</span>}
           </Tabs.Trigger>
         ))}
       </Tabs.List>
@@ -108,8 +108,8 @@ export function TabsComponent({
           value={tab.id}
           forceMount={props.keepMounted ? true : undefined}
           hidden={props.keepMounted && activeTab !== tab.id}
-          className="crucible-tabs-panel"
-          data-testid={`crucible-tab-panel-${tab.id}`}
+          className="forge-tabs-panel"
+          data-testid={`forge-tab-panel-${tab.id}`}
         >
           {tab.viewPath ? (
             <EmbeddedPerspectiveView
@@ -119,7 +119,7 @@ export function TabsComponent({
               slotId={`tab-${tab.id}`}
             />
           ) : (
-            <div className="crucible-tabs-fallback">
+            <div className="forge-tabs-fallback">
               {tab.content || `Configure viewPath or content for "${tab.label}".`}
             </div>
           )}
@@ -143,7 +143,7 @@ export class TabsMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): TabsProps {

@@ -1,4 +1,4 @@
-.crucible-dtr {
+.forge-dtr {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -6,7 +6,7 @@
   min-width: 240px;
 }
 
-.crucible-dtr-trigger {
+.forge-dtr-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,114 +14,114 @@
   width: 100%;
   min-height: 36px;
   padding: 6px 10px;
-  border-radius: var(--crucible-radius);
-  border: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  color: var(--crucible-text);
+  border-radius: var(--forge-radius);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  color: var(--forge-text);
   font-size: 13px;
   cursor: pointer;
   text-align: left;
 }
 
-.crucible-dtr-trigger:hover:not(:disabled) {
-  border-color: var(--crucible-accent);
+.forge-dtr-trigger:hover:not(:disabled) {
+  border-color: var(--forge-accent);
 }
 
-.crucible-dtr-trigger:disabled {
+.forge-dtr-trigger:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-.crucible-dtr-placeholder {
-  color: var(--crucible-text-muted);
+.forge-dtr-placeholder {
+  color: var(--forge-text-muted);
 }
 
-.crucible-dtr-clear {
+.forge-dtr-clear {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: none;
   background: transparent;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   cursor: pointer;
   padding: 2px;
   border-radius: 3px;
 }
 
-.crucible-dtr-clear:hover {
-  color: var(--crucible-text);
-  background: var(--crucible-surface-hover);
+.forge-dtr-clear:hover {
+  color: var(--forge-text);
+  background: var(--forge-surface-hover);
 }
 
-.crucible-dtr-popover {
+.forge-dtr-popover {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   z-index: 1000;
   display: flex;
   flex-direction: row;
-  border-radius: var(--crucible-radius);
-  border: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  box-shadow: var(--crucible-shadow);
+  border-radius: var(--forge-radius);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  box-shadow: var(--forge-shadow);
   overflow: hidden;
   min-width: 620px;
 }
 
-.crucible-dtr-presets {
+.forge-dtr-presets {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 12px;
   min-width: 160px;
-  border-right: 1px solid var(--crucible-border-subtle);
-  background: var(--crucible-surface);
+  border-right: 1px solid var(--forge-border-subtle);
+  background: var(--forge-surface);
 }
 
-.crucible-dtr-preset-title {
+.forge-dtr-preset-title {
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   margin-bottom: 4px;
 }
 
-.crucible-dtr-preset-btn {
+.forge-dtr-preset-btn {
   text-align: left;
   padding: 6px 8px;
   border: none;
-  border-radius: var(--crucible-radius-sm);
+  border-radius: var(--forge-radius-sm);
   background: transparent;
-  color: var(--crucible-text);
+  color: var(--forge-text);
   font-size: 12px;
   cursor: pointer;
 }
 
-.crucible-dtr-preset-btn:hover,
-.crucible-dtr-preset-btn.active {
-  background: var(--crucible-accent-soft);
-  color: var(--crucible-accent);
+.forge-dtr-preset-btn:hover,
+.forge-dtr-preset-btn.active {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
   font-weight: 500;
 }
 
-.crucible-dtr-body {
+.forge-dtr-body {
   display: flex;
   flex-direction: column;
   padding: 12px;
   gap: 10px;
 }
 
-.crucible-dtr-calendars {
+.forge-dtr-calendars {
   display: flex;
   gap: 16px;
 }
 
-.crucible-dtr-month {
+.forge-dtr-month {
   width: 224px;
 }
 
-.crucible-dtr-month-header {
+.forge-dtr-month-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -130,77 +130,77 @@
   font-weight: 600;
 }
 
-.crucible-dtr-weekdays,
-.crucible-dtr-days {
+.forge-dtr-weekdays,
+.forge-dtr-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
   text-align: center;
 }
 
-.crucible-dtr-weekday {
+.forge-dtr-weekday {
   font-size: 11px;
   font-weight: 600;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   padding: 4px 0;
 }
 
-.crucible-dtr-day {
+.forge-dtr-day {
   height: 28px;
   border: none;
-  border-radius: var(--crucible-radius-sm);
+  border-radius: var(--forge-radius-sm);
   background: transparent;
-  color: var(--crucible-text);
+  color: var(--forge-text);
   font-size: 12px;
   cursor: pointer;
 }
 
-.crucible-dtr-day:hover:not(:disabled) {
-  background: var(--crucible-surface-hover);
+.forge-dtr-day:hover:not(:disabled) {
+  background: var(--forge-surface-hover);
 }
 
-.crucible-dtr-day.outside {
-  color: var(--crucible-text-muted);
+.forge-dtr-day.outside {
+  color: var(--forge-text-muted);
   opacity: 0.45;
 }
 
-.crucible-dtr-day.in-range {
-  background: var(--crucible-accent-soft);
+.forge-dtr-day.in-range {
+  background: var(--forge-accent-soft);
   border-radius: 0;
 }
 
-.crucible-dtr-day.selected {
-  background: var(--crucible-accent);
+.forge-dtr-day.selected {
+  background: var(--forge-accent);
   color: #ffffff;
   font-weight: 600;
 }
 
-.crucible-dtr-day:disabled {
+.forge-dtr-day:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
 
-.crucible-dtr-time-row {
+.forge-dtr-time-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding-top: 8px;
-  border-top: 1px solid var(--crucible-border-subtle);
+  border-top: 1px solid var(--forge-border-subtle);
   font-size: 12px;
 }
 
-.crucible-dtr-time-group {
+.forge-dtr-time-group {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.crucible-dtr-footer {
+.forge-dtr-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--crucible-border-subtle);
+  border-top: 1px solid var(--forge-border-subtle);
 }

@@ -25,9 +25,9 @@ import {
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './datetime-range.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const DATETIME_RANGE_COMPONENT_TYPE = 'crucible.ui.datetime-range-picker'
+export const DATETIME_RANGE_COMPONENT_TYPE = 'forge.ui.datetime-range-picker'
 
 export interface DateRangePreset {
   id: string
@@ -123,7 +123,7 @@ export function DateTimeRangePickerComponent({
     setOpen(false)
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: () => setOpen(true),
     close: () => setOpen(false),
     setRange: (a: { startMs?: number | null; endMs?: number | null } = {}) =>
@@ -201,12 +201,12 @@ export function DateTimeRangePickerComponent({
     })
 
     return (
-      <div className="crucible-dtr-month">
-        <div className="crucible-dtr-month-header">
+      <div className="forge-dtr-month">
+        <div className="forge-dtr-month-header">
           {isLeft ? (
             <button
               type="button"
-              className="crucible-btn crucible-btn-icon"
+              className="forge-btn forge-btn-icon"
               aria-label="Previous month"
               onClick={() => setLeftMonth((m) => subMonths(m, 1))}
             >
@@ -219,7 +219,7 @@ export function DateTimeRangePickerComponent({
           {!isLeft ? (
             <button
               type="button"
-              className="crucible-btn crucible-btn-icon"
+              className="forge-btn forge-btn-icon"
               aria-label="Next month"
               onClick={() => setLeftMonth((m) => addMonths(m, 1))}
             >
@@ -229,14 +229,14 @@ export function DateTimeRangePickerComponent({
             <span style={{ width: 28 }} />
           )}
         </div>
-        <div className="crucible-dtr-weekdays">
+        <div className="forge-dtr-weekdays">
           {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w) => (
-            <div key={w} className="crucible-dtr-weekday">
+            <div key={w} className="forge-dtr-weekday">
               {w}
             </div>
           ))}
         </div>
-        <div className="crucible-dtr-days">
+        <div className="forge-dtr-days">
           {days.map((day) => {
             const outside = !isSameMonth(day, monthDate)
             const isStart = draftStart !== null && isSameDay(day, new Date(draftStart))
@@ -251,7 +251,7 @@ export function DateTimeRangePickerComponent({
               (props.maxMs !== null && day.getTime() > new Date(props.maxMs).getTime())
 
             const cls = [
-              'crucible-dtr-day',
+              'forge-dtr-day',
               outside ? 'outside' : '',
               inRange ? 'in-range' : '',
               isStart || isEnd ? 'selected' : '',
@@ -277,13 +277,13 @@ export function DateTimeRangePickerComponent({
   }
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-dtr'] })} ref={rootRef}>
+    <div {...emit({ classes: ['forge-root', 'forge-dtr'] })} ref={rootRef}>
       <button
         type="button"
-        className="crucible-dtr-trigger"
+        className="forge-dtr-trigger"
         disabled={props.disabled}
         aria-expanded={open}
-        data-testid="crucible-dtr-trigger"
+        data-testid="forge-dtr-trigger"
         onClick={() => setOpen((o) => !o)}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, overflow: 'hidden' }}>
@@ -291,7 +291,7 @@ export function DateTimeRangePickerComponent({
           {displayLabel ? (
             <span>{displayLabel}</span>
           ) : (
-            <span className="crucible-dtr-placeholder">{props.placeholder}</span>
+            <span className="forge-dtr-placeholder">{props.placeholder}</span>
           )}
         </span>
         {props.clearable && displayLabel && !props.disabled && (
@@ -299,7 +299,7 @@ export function DateTimeRangePickerComponent({
             role="button"
             tabIndex={0}
             aria-label="Clear date range"
-            className="crucible-dtr-clear"
+            className="forge-dtr-clear"
             onClick={(e) => {
               e.stopPropagation()
               commitRange(null, null, null)
@@ -317,42 +317,42 @@ export function DateTimeRangePickerComponent({
       </button>
 
       {open && (
-        <div className="crucible-dtr-popover" role="dialog" aria-label="Date range picker">
-          <div className="crucible-dtr-presets">
-            <div className="crucible-dtr-preset-title">Quick Ranges</div>
+        <div className="forge-dtr-popover" role="dialog" aria-label="Date range picker">
+          <div className="forge-dtr-presets">
+            <div className="forge-dtr-preset-title">Quick Ranges</div>
             {presets.map((preset) => (
               <button
                 key={preset.id}
                 type="button"
-                className={`crucible-dtr-preset-btn ${activePreset === preset.id ? 'active' : ''}`}
+                className={`forge-dtr-preset-btn ${activePreset === preset.id ? 'active' : ''}`}
                 onClick={() => handlePresetClick(preset)}
               >
                 {preset.label}
               </button>
             ))}
           </div>
-          <div className="crucible-dtr-body">
-            <div className="crucible-dtr-calendars">
+          <div className="forge-dtr-body">
+            <div className="forge-dtr-calendars">
               {renderMonth(leftMonth, true)}
               {renderMonth(rightMonth, false)}
             </div>
             {props.showTime && (
-              <div className="crucible-dtr-time-row">
-                <label className="crucible-dtr-time-group">
+              <div className="forge-dtr-time-row">
+                <label className="forge-dtr-time-group">
                   <span>Start:</span>
                   <input
                     type="time"
-                    className="crucible-input"
+                    className="forge-input"
                     style={{ width: 105, padding: '3px 6px' }}
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
                   />
                 </label>
-                <label className="crucible-dtr-time-group">
+                <label className="forge-dtr-time-group">
                   <span>End:</span>
                   <input
                     type="time"
-                    className="crucible-input"
+                    className="forge-input"
                     style={{ width: 105, padding: '3px 6px' }}
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
@@ -360,13 +360,13 @@ export function DateTimeRangePickerComponent({
                 </label>
               </div>
             )}
-            <div className="crucible-dtr-footer">
-              <button type="button" className="crucible-btn" onClick={() => setOpen(false)}>
+            <div className="forge-dtr-footer">
+              <button type="button" className="forge-btn" onClick={() => setOpen(false)}>
                 Cancel
               </button>
               <button
                 type="button"
-                className="crucible-btn crucible-btn-primary"
+                className="forge-btn forge-btn-primary"
                 disabled={draftStart === null}
                 onClick={handleApply}
               >
@@ -394,7 +394,7 @@ export class DateTimeRangePickerMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): DateTimeRangePickerProps {

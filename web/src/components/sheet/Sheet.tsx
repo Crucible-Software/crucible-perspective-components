@@ -12,9 +12,9 @@ import { PanelRightOpen, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './sheet.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const SHEET_COMPONENT_TYPE = 'crucible.ui.sheet'
+export const SHEET_COMPONENT_TYPE = 'forge.ui.sheet'
 
 export type SheetSide = 'right' | 'left' | 'top' | 'bottom'
 
@@ -60,7 +60,7 @@ export function SheetComponent({
     componentEvents.fireComponentEvent('onOpenChange', { open: true })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: (a: { viewPath?: string; viewParams?: Record<string, unknown>; title?: string } = {}) => {
       if (typeof a.viewPath === 'string') setOverrideViewPath(a.viewPath)
       if (a.viewParams && typeof a.viewParams === 'object') setOverrideViewParams(a.viewParams)
@@ -82,12 +82,12 @@ export function SheetComponent({
   const activeTitle = overrideTitle ?? props.title
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-sheet">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-sheet">
       {props.showTriggerButton && (
         <button
           type="button"
-          className="crucible-btn"
-          data-testid="crucible-sheet-trigger"
+          className="forge-btn"
+          data-testid="forge-sheet-trigger"
           onClick={openSheet}
         >
           <PanelRightOpen size={13} />
@@ -104,36 +104,36 @@ export function SheetComponent({
         }}
       >
         <Dialog.Portal>
-          <Dialog.Overlay className="crucible-sheet-overlay" />
+          <Dialog.Overlay className="forge-sheet-overlay" />
           <Dialog.Content
-            className={`crucible-sheet-content side-${side}`}
+            className={`forge-sheet-content side-${side}`}
             style={sizeStyle}
-            data-testid="crucible-sheet-content"
+            data-testid="forge-sheet-content"
             onPointerDownOutside={(e) => {
               if (!props.closeOnOverlayClick) e.preventDefault()
               else closeWithReason('overlay')
             }}
             onEscapeKeyDown={() => closeWithReason('escape')}
           >
-            <div className="crucible-sheet-header">
+            <div className="forge-sheet-header">
               <div>
-                <Dialog.Title className="crucible-sheet-title">{activeTitle || 'Details'}</Dialog.Title>
+                <Dialog.Title className="forge-sheet-title">{activeTitle || 'Details'}</Dialog.Title>
                 {props.description && (
-                  <Dialog.Description className="crucible-sheet-desc">
+                  <Dialog.Description className="forge-sheet-desc">
                     {props.description}
                   </Dialog.Description>
                 )}
               </div>
               <button
                 type="button"
-                className="crucible-btn crucible-btn-icon"
+                className="forge-btn forge-btn-icon"
                 aria-label="Close drawer"
                 onClick={() => closeWithReason('button')}
               >
                 <X size={14} />
               </button>
             </div>
-            <div className="crucible-sheet-body">
+            <div className="forge-sheet-body">
               <EmbeddedPerspectiveView
                 store={store}
                 viewPath={activeViewPath}
@@ -162,7 +162,7 @@ export class SheetMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): SheetProps {

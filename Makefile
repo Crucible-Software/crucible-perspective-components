@@ -16,7 +16,7 @@ modl:
 
 showcase-zip:
 	mkdir -p build
-	cd docker/projects/crucible-showcase && zip -rq ../../../build/crucible-showcase-project.zip .
+	cd docker/projects/forge-ui-showcase && zip -rq ../../../build/forge-ui-showcase-project.zip .
 
 test: web-test
 	$(GRADLE) test --console=plain

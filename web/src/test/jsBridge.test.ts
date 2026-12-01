@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  CrucibleBridgeDelegate,
+  ForgeBridgeDelegate,
   MSG_CALL,
   MSG_JS_ERROR,
   MSG_JS_RESOLVE,
@@ -8,9 +8,9 @@ import {
 } from '@/shared/jsBridge'
 import type { AbstractUIElementStore } from '@inductiveautomation/perspective-client'
 
-describe('CrucibleBridgeDelegate', () => {
-  it('invokes typed crucible-call methods without eval and returns serialized results', async () => {
-    const delegate = new CrucibleBridgeDelegate({} as AbstractUIElementStore)
+describe('ForgeBridgeDelegate', () => {
+  it('invokes typed forge-call methods without eval and returns serialized results', async () => {
+    const delegate = new ForgeBridgeDelegate({} as AbstractUIElementStore)
     const fired: Array<{ eventName: string; payload: unknown }> = []
     delegate.fireEvent = vi.fn((eventName: string, payload: unknown) => {
       fired.push({ eventName, payload })
@@ -36,8 +36,8 @@ describe('CrucibleBridgeDelegate', () => {
     })
   })
 
-  it('reports unknown crucible-call methods cleanly', async () => {
-    const delegate = new CrucibleBridgeDelegate({} as AbstractUIElementStore)
+  it('reports unknown forge-call methods cleanly', async () => {
+    const delegate = new ForgeBridgeDelegate({} as AbstractUIElementStore)
     const fired: Array<{ eventName: string; payload: unknown }> = []
     delegate.fireEvent = vi.fn((eventName: string, payload: unknown) => {
       fired.push({ eventName, payload })
@@ -55,7 +55,7 @@ describe('CrucibleBridgeDelegate', () => {
   })
 
   it('executes async JS with ctx + args and resolves serialized return value', async () => {
-    const delegate = new CrucibleBridgeDelegate({} as AbstractUIElementStore)
+    const delegate = new ForgeBridgeDelegate({} as AbstractUIElementStore)
     const fired: Array<{ eventName: string; payload: unknown }> = []
     delegate.fireEvent = vi.fn((eventName: string, payload: unknown) => {
       fired.push({ eventName, payload })
@@ -77,8 +77,8 @@ describe('CrucibleBridgeDelegate', () => {
     })
   })
 
-  it('captures thrown errors and emits crucible-js-error', async () => {
-    const delegate = new CrucibleBridgeDelegate({} as AbstractUIElementStore)
+  it('captures thrown errors and emits forge-js-error', async () => {
+    const delegate = new ForgeBridgeDelegate({} as AbstractUIElementStore)
     const fired: Array<{ eventName: string; payload: unknown }> = []
     delegate.fireEvent = vi.fn((eventName: string, payload: unknown) => {
       fired.push({ eventName, payload })

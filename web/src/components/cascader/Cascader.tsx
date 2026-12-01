@@ -10,9 +10,9 @@ import {
 import { Check, ChevronDown, ChevronRight, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './cascader.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const CASCADER_COMPONENT_TYPE = 'crucible.ui.cascader'
+export const CASCADER_COMPONENT_TYPE = 'forge.ui.cascader'
 
 export interface CascaderOption {
   value: string
@@ -150,7 +150,7 @@ export function CascaderComponent({
     }
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: () => setOpen(true),
     close: () => setOpen(false),
     clear: () => commitSelection([]),
@@ -210,21 +210,21 @@ export function CascaderComponent({
   }
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-cascader'] })} ref={rootRef}>
+    <div {...emit({ classes: ['forge-root', 'forge-cascader'] })} ref={rootRef}>
       <button
         type="button"
-        className="crucible-cascader-trigger"
+        className="forge-cascader-trigger"
         disabled={props.disabled}
         aria-expanded={open}
-        data-testid="crucible-cascader-trigger"
+        data-testid="forge-cascader-trigger"
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="crucible-cascader-tags">
+        <span className="forge-cascader-tags">
           {selectedPaths.length === 0 ? (
-            <span style={{ color: 'var(--crucible-text-muted)' }}>{props.placeholder}</span>
+            <span style={{ color: 'var(--forge-text-muted)' }}>{props.placeholder}</span>
           ) : props.multiple ? (
             selectedPaths.map((p) => (
-              <span key={pathKey(p)} className="crucible-cascader-tag">
+              <span key={pathKey(p)} className="forge-cascader-tag">
                 {resolveLabels(props.options, p).join(props.separator)}
                 <X size={12} onClick={(e) => removeTag(p, e)} />
               </span>
@@ -258,12 +258,12 @@ export function CascaderComponent({
       </button>
 
       {open && (
-        <div className="crucible-cascader-popover" role="listbox">
+        <div className="forge-cascader-popover" role="listbox">
           {props.searchable && (
-            <div className="crucible-cascader-search">
+            <div className="forge-cascader-search">
               <input
                 type="text"
-                className="crucible-input"
+                className="forge-input"
                 placeholder="Filter hierarchy..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -273,9 +273,9 @@ export function CascaderComponent({
           )}
 
           {query.trim() ? (
-            <div className="crucible-cascader-search-results">
+            <div className="forge-cascader-search-results">
               {flatMatches.length === 0 ? (
-                <div style={{ padding: 12, fontSize: 12, color: 'var(--crucible-text-muted)' }}>
+                <div style={{ padding: 12, fontSize: 12, color: 'var(--forge-text-muted)' }}>
                   No matching items
                 </div>
               ) : (
@@ -286,7 +286,7 @@ export function CascaderComponent({
                       key={pathKey(m.values)}
                       type="button"
                       disabled={m.disabled}
-                      className={`crucible-cascader-item ${isSel ? 'active' : ''}`}
+                      className={`forge-cascader-item ${isSel ? 'active' : ''}`}
                       onClick={() => handleSelectPath(m.values, m.isLeaf)}
                     >
                       <span>{m.labels.join(props.separator)}</span>
@@ -297,9 +297,9 @@ export function CascaderComponent({
               )}
             </div>
           ) : (
-            <div className="crucible-cascader-columns">
+            <div className="forge-cascader-columns">
               {columns.map((col, depth) => (
-                <div key={depth} className="crucible-cascader-col">
+                <div key={depth} className="forge-cascader-col">
                   {col.map((opt) => {
                     const hasChildren = Boolean(opt.children && opt.children.length > 0)
                     const candidatePath = [...activePath.slice(0, depth), opt.value]
@@ -310,7 +310,7 @@ export function CascaderComponent({
                         key={opt.value}
                         type="button"
                         disabled={Boolean(opt.disabled)}
-                        className={`crucible-cascader-item ${isActive || isSelected ? 'active' : ''}`}
+                        className={`forge-cascader-item ${isActive || isSelected ? 'active' : ''}`}
                         onClick={() => handleSelectPath(candidatePath, !hasChildren)}
                       >
                         <span>{opt.label}</span>
@@ -346,7 +346,7 @@ export class CascaderMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): CascaderProps {

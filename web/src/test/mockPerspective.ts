@@ -34,7 +34,7 @@ export function createMockPerspectiveProps<P extends PlainObject>(
 
   const emit = vi.fn((config?: { classes?: string[] }) => ({
     className: (config?.classes ?? []).join(' '),
-    'data-component': 'crucible-mock',
+    'data-component': 'forge-mock',
   }))
 
   const store = {

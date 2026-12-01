@@ -1,29 +1,29 @@
-.crucible-root.crucible-accordion,
-.crucible-accordion {
+.forge-root.forge-accordion,
+.forge-accordion {
   width: 100%;
   height: auto;
-  background: var(--crucible-surface);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-surface);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-.crucible-accordion-item {
-  border-bottom: 1px solid var(--crucible-border-subtle);
+.forge-accordion-item {
+  border-bottom: 1px solid var(--forge-border-subtle);
 }
 
-.crucible-accordion-item:last-child {
+.forge-accordion-item:last-child {
   border-bottom: 0;
 }
 
-.crucible-accordion-header {
+.forge-accordion-header {
   margin: 0;
   display: flex;
 }
 
-.crucible-accordion-trigger {
+.forge-accordion-trigger {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
@@ -32,8 +32,8 @@
   padding: 11px 14px;
   border: 0;
   background: transparent;
-  color: var(--crucible-text);
-  font-family: var(--crucible-font);
+  color: var(--forge-text);
+  font-family: var(--forge-font);
   font-size: 13.5px;
   font-weight: 600;
   text-align: left;
@@ -41,47 +41,47 @@
   transition: background-color 120ms ease;
 }
 
-.crucible-accordion-trigger:hover {
-  background: var(--crucible-surface-2);
+.forge-accordion-trigger:hover {
+  background: var(--forge-surface-2);
 }
 
-.crucible-accordion-title-group {
+.forge-accordion-title-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
 
-.crucible-accordion-subtitle {
+.forge-accordion-subtitle {
   font-size: 11.5px;
   font-weight: 400;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-accordion-right {
+.forge-accordion-right {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   flex: 0 0 auto;
 }
 
-.crucible-accordion-chevron {
-  color: var(--crucible-text-muted);
+.forge-accordion-chevron {
+  color: var(--forge-text-muted);
   transition: transform 160ms ease;
 }
 
-.crucible-accordion-trigger[data-state='open'] .crucible-accordion-chevron {
+.forge-accordion-trigger[data-state='open'] .forge-accordion-chevron {
   transform: rotate(180deg);
 }
 
-.crucible-accordion-content {
+.forge-accordion-content {
   padding: 0 14px 12px;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-accordion-view {
+.forge-accordion-view {
   margin-top: 8px;
   min-height: 110px;
 }

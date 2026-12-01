@@ -11,9 +11,9 @@ import * as AlertDialog from '@radix-ui/react-alert-dialog'
 import { AlertTriangle, ShieldAlert } from 'lucide-react'
 import '@/shared/theme.css'
 import './alert-dialog.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const ALERT_DIALOG_COMPONENT_TYPE = 'crucible.ui.alert-dialog'
+export const ALERT_DIALOG_COMPONENT_TYPE = 'forge.ui.alert-dialog'
 
 export interface AlertDialogProps {
   open: boolean
@@ -58,7 +58,7 @@ export function AlertDialogComponent({
     componentEvents.fireComponentEvent('onOpenChange', { open: next })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: (args: Record<string, unknown>) => {
       setOverrides({
         title: typeof args.title === 'string' ? args.title : undefined,
@@ -88,14 +88,14 @@ export function AlertDialogComponent({
   const confirmDisabled = Boolean(requiredPhrase) && phraseInput.trim() !== requiredPhrase
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-alert-dialog">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-alert-dialog">
       <AlertDialog.Root open={open} onOpenChange={handleOpenChange}>
         {props.showTriggerButton !== false && (
           <AlertDialog.Trigger asChild>
             <button
               type="button"
-              className={`crucible-btn ${isDestructive ? 'crucible-btn-danger' : 'crucible-btn-primary'}`}
-              data-testid="crucible-alert-trigger"
+              className={`forge-btn ${isDestructive ? 'forge-btn-danger' : 'forge-btn-primary'}`}
+              data-testid="forge-alert-trigger"
             >
               <ShieldAlert size={14} />
               <span>{props.triggerLabel || 'Abort Batch...'}</span>
@@ -104,19 +104,19 @@ export function AlertDialogComponent({
         )}
 
         <AlertDialog.Portal>
-          <AlertDialog.Overlay className="crucible-alert-overlay" />
+          <AlertDialog.Overlay className="forge-alert-overlay" />
           <AlertDialog.Content
-            className="crucible-root crucible-alert-content"
-            data-testid="crucible-alert-content"
+            className="forge-root forge-alert-content"
+            data-testid="forge-alert-content"
           >
-            <div className="crucible-alert-head">
-              <div className={`crucible-alert-icon ${isDestructive ? 'is-destructive' : ''}`}>
+            <div className="forge-alert-head">
+              <div className={`forge-alert-icon ${isDestructive ? 'is-destructive' : ''}`}>
                 <AlertTriangle size={18} />
               </div>
               <div>
-                <AlertDialog.Title className="crucible-alert-title">{activeTitle}</AlertDialog.Title>
+                <AlertDialog.Title className="forge-alert-title">{activeTitle}</AlertDialog.Title>
                 {activeDesc && (
-                  <AlertDialog.Description className="crucible-alert-desc">
+                  <AlertDialog.Description className="forge-alert-desc">
                     {activeDesc}
                   </AlertDialog.Description>
                 )}
@@ -124,27 +124,27 @@ export function AlertDialogComponent({
             </div>
 
             {requiredPhrase && (
-              <div className="crucible-alert-phrase">
+              <div className="forge-alert-phrase">
                 <span>
                   Type <code>{requiredPhrase}</code> to unlock confirmation:
                 </span>
                 <input
                   type="text"
-                  className="crucible-input"
+                  className="forge-input"
                   value={phraseInput}
                   onChange={(e) => setPhraseInput(e.target.value)}
                   placeholder={requiredPhrase}
-                  data-testid="crucible-alert-phrase-input"
+                  data-testid="forge-alert-phrase-input"
                 />
               </div>
             )}
 
-            <div className="crucible-alert-footer">
+            <div className="forge-alert-footer">
               <AlertDialog.Cancel asChild>
                 <button
                   type="button"
-                  className="crucible-btn"
-                  data-testid="crucible-alert-cancel"
+                  className="forge-btn"
+                  data-testid="forge-alert-cancel"
                   onClick={() => {
                     componentEvents.fireComponentEvent('onCancel', { title: activeTitle })
                   }}
@@ -156,8 +156,8 @@ export function AlertDialogComponent({
                 <button
                   type="button"
                   disabled={confirmDisabled}
-                  className={`crucible-btn ${isDestructive ? 'crucible-btn-danger' : 'crucible-btn-primary'}`}
-                  data-testid="crucible-alert-confirm"
+                  className={`forge-btn ${isDestructive ? 'forge-btn-danger' : 'forge-btn-primary'}`}
+                  data-testid="forge-alert-confirm"
                   onClick={(e) => {
                     if (confirmDisabled) {
                       e.preventDefault()
@@ -194,7 +194,7 @@ export class AlertDialogMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): AlertDialogProps {

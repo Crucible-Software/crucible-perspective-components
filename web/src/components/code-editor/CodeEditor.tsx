@@ -32,9 +32,9 @@ import { Check, Copy, Sparkles } from 'lucide-react'
 import '@/shared/theme.css'
 import './code-editor.css'
 import { usePerspectiveThemeMode } from '@/shared/perspectiveTheme'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const CODE_EDITOR_COMPONENT_TYPE = 'crucible.ui.code-editor'
+export const CODE_EDITOR_COMPONENT_TYPE = 'forge.ui.code-editor'
 
 export type CodeLanguage = 'json' | 'python' | 'sql' | 'javascript' | 'text'
 
@@ -229,7 +229,7 @@ export function CodeEditorComponent({
     }
   }, [applyValueToView, props.value])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     getValue: () => viewRef.current?.state.doc.toString() ?? latestValueRef.current,
     setValue: (args: Record<string, unknown>) => {
       const next = String(args.value ?? '')
@@ -243,33 +243,33 @@ export function CodeEditorComponent({
   return (
     <div
       ref={rootRef}
-      {...emit({ classes: ['crucible-root', 'crucible-code-editor'] })}
-      data-testid="crucible-code-editor"
+      {...emit({ classes: ['forge-root', 'forge-code-editor'] })}
+      data-testid="forge-code-editor"
       data-language={language}
     >
       {props.showToolbar !== false && (
-        <div className="crucible-code-toolbar">
-          <div className="crucible-code-meta">
-            <span className="crucible-code-lang">{language}</span>
+        <div className="forge-code-toolbar">
+          <div className="forge-code-meta">
+            <span className="forge-code-lang">{language}</span>
             {language === 'json' && (
               <span
-                className={`crucible-code-status ${
-                  validation.valid ? 'crucible-code-status-valid' : 'crucible-code-status-invalid'
+                className={`forge-code-status ${
+                  validation.valid ? 'forge-code-status-valid' : 'forge-code-status-invalid'
                 }`}
-                data-testid="crucible-code-json-status"
+                data-testid="forge-code-json-status"
               >
                 {validation.valid ? 'Valid JSON' : 'Invalid JSON'}
               </span>
             )}
           </div>
-          <div className="crucible-code-actions">
+          <div className="forge-code-actions">
             {language === 'json' && !props.readOnly && (
               <button
                 type="button"
-                className="crucible-btn"
+                className="forge-btn"
                 onClick={formatCode}
                 disabled={!validation.valid}
-                data-testid="crucible-code-format-btn"
+                data-testid="forge-code-format-btn"
               >
                 <Sparkles size={13} />
                 Format
@@ -277,9 +277,9 @@ export function CodeEditorComponent({
             )}
             <button
               type="button"
-              className="crucible-btn"
+              className="forge-btn"
               onClick={copyCode}
-              data-testid="crucible-code-copy-btn"
+              data-testid="forge-code-copy-btn"
             >
               {copied ? <Check size={13} /> : <Copy size={13} />}
               {copied ? 'Copied' : 'Copy'}
@@ -288,10 +288,10 @@ export function CodeEditorComponent({
         </div>
       )}
 
-      <div ref={hostRef} className="crucible-code-host" />
+      <div ref={hostRef} className="forge-code-host" />
 
       {!validation.valid && validation.error && (
-        <div className="crucible-code-error-bar" role="alert">
+        <div className="forge-code-error-bar" role="alert">
           {validation.error}
         </div>
       )}
@@ -313,7 +313,7 @@ export class CodeEditorMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): CodeEditorProps {

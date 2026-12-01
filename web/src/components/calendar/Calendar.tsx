@@ -33,9 +33,9 @@ import { enUS } from 'date-fns/locale'
 import { rrulestr } from 'rrule'
 import '@/shared/theme.css'
 import './calendar.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const CALENDAR_COMPONENT_TYPE = 'crucible.ui.calendar'
+export const CALENDAR_COMPONENT_TYPE = 'forge.ui.calendar'
 
 export interface CalendarEventInput {
   id: string
@@ -240,7 +240,7 @@ export function CalendarComponent({
     [store, componentEvents],
   )
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     navigate: (a: { dateMs?: number } = {}) => {
       if (typeof a.dateMs !== 'number') return
       const d = new Date(a.dateMs)
@@ -290,7 +290,7 @@ export function CalendarComponent({
   const resources = Array.isArray(props.resources) && props.resources.length > 0 ? props.resources : undefined
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-calendar'] })} data-testid="crucible-calendar">
+    <div {...emit({ classes: ['forge-root', 'forge-calendar'] })} data-testid="forge-calendar">
       <DndProvider backend={HTML5Backend}>
         <DnDCalendar
           localizer={localizer}
@@ -352,7 +352,7 @@ export class CalendarMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): CalendarProps {

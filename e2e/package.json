@@ -1,5 +1,5 @@
 {
-  "name": "@crucible/perspective-components-e2e",
+  "name": "@forge-ui/perspective-e2e",
   "version": "0.1.0",
   "private": true,
   "type": "module",

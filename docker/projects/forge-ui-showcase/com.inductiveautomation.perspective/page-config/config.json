@@ -1,0 +1,19 @@
+{
+  "pages": {
+    "/": {
+      "title": "Forge UI Kit — Core 8 Showcase",
+      "viewPath": "Showcase"
+    },
+    "/v2": {
+      "title": "Forge UI Kit — v0.2 Showcase (SFC, Data Grid, shadcn & Ops)",
+      "viewPath": "ShowcaseV2"
+    },
+    "/v3": {
+      "title": "Forge UI Kit — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight fg-* CSS)",
+      "viewPath": "ShowcaseV3"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom"
+  }
+}

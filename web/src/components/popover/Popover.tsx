@@ -12,9 +12,9 @@ import { Info, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './popover.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const POPOVER_COMPONENT_TYPE = 'crucible.ui.popover'
+export const POPOVER_COMPONENT_TYPE = 'forge.ui.popover'
 
 export interface PopoverProps {
   open: boolean
@@ -52,7 +52,7 @@ export function PopoverComponent({
     componentEvents.fireComponentEvent('onOpenChange', { open: next })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: (args: Record<string, unknown>) => {
       if (typeof args.viewPath === 'string') setOverrideViewPath(args.viewPath)
       if (args.viewParams && typeof args.viewParams === 'object') {
@@ -78,13 +78,13 @@ export function PopoverComponent({
   const activeViewParams = overrideParams ?? props.viewParams
 
   const btnClass =
-    props.triggerVariant === 'primary' ? 'crucible-btn crucible-btn-primary' : 'crucible-btn'
+    props.triggerVariant === 'primary' ? 'forge-btn forge-btn-primary' : 'forge-btn'
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-popover">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-popover">
       <Popover.Root open={open} onOpenChange={handleOpenChange}>
         <Popover.Trigger asChild>
-          <button type="button" className={btnClass} data-testid="crucible-popover-trigger">
+          <button type="button" className={btnClass} data-testid="forge-popover-trigger">
             <Info size={14} />
             <span>{props.triggerLabel || 'Quick Inspect'}</span>
           </button>
@@ -92,21 +92,21 @@ export function PopoverComponent({
 
         <Popover.Portal>
           <Popover.Content
-            className="crucible-root crucible-popover-content"
+            className="forge-root forge-popover-content"
             side={props.side || 'bottom'}
             align={props.align || 'start'}
             sideOffset={8}
             style={{ width: props.width || '320px' }}
-            data-testid="crucible-popover-content"
+            data-testid="forge-popover-content"
           >
             {(activeTitle || props.showCloseButton) && (
-              <div className="crucible-popover-header">
-                <span className="crucible-popover-title">{activeTitle}</span>
+              <div className="forge-popover-header">
+                <span className="forge-popover-title">{activeTitle}</span>
                 {props.showCloseButton !== false && (
                   <Popover.Close asChild>
                     <button
                       type="button"
-                      className="crucible-btn crucible-btn-icon"
+                      className="forge-btn forge-btn-icon"
                       aria-label="Close popover"
                     >
                       <X size={14} />
@@ -115,7 +115,7 @@ export function PopoverComponent({
                 )}
               </div>
             )}
-            <div className="crucible-popover-body">
+            <div className="forge-popover-body">
               <EmbeddedPerspectiveView
                 store={store}
                 viewPath={activeViewPath}
@@ -123,7 +123,7 @@ export function PopoverComponent({
                 slotId="popover-body"
               />
             </div>
-            <Popover.Arrow className="crucible-popover-arrow" width={12} height={6} />
+            <Popover.Arrow className="forge-popover-arrow" width={12} height={6} />
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
@@ -145,7 +145,7 @@ export class PopoverMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): PopoverProps {

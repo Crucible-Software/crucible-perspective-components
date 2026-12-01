@@ -1,13 +1,13 @@
-.crucible-context-trigger {
+.forge-context-trigger {
   width: 100%;
   height: 100%;
   min-height: 80px;
-  border-radius: var(--crucible-radius);
+  border-radius: var(--forge-radius);
   box-sizing: border-box;
   position: relative;
 }
 
-.crucible-context-placeholder {
+.forge-context-placeholder {
   width: 100%;
   height: 100%;
   min-height: 88px;
@@ -17,90 +17,90 @@
   justify-content: center;
   gap: 4px;
   padding: 14px;
-  border: 1px dashed var(--crucible-border);
-  border-radius: var(--crucible-radius);
-  background: var(--crucible-surface-2);
-  color: var(--crucible-text);
+  border: 1px dashed var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-surface-2);
+  color: var(--forge-text);
   text-align: center;
   box-sizing: border-box;
 }
 
-.crucible-context-placeholder-title {
+.forge-context-placeholder-title {
   font-size: 13px;
   font-weight: 600;
 }
 
-.crucible-context-placeholder-sub {
+.forge-context-placeholder-sub {
   font-size: 11.5px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-root.crucible-context-content,
-.crucible-context-content {
+.forge-root.forge-context-content,
+.forge-context-content {
   z-index: 1100;
   width: auto;
   height: auto;
   min-width: 210px;
   padding: 5px;
-  background: var(--crucible-surface-elevated);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
-  box-shadow: var(--crucible-shadow);
-  font-family: var(--crucible-font);
+  background: var(--forge-surface-elevated);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  box-shadow: var(--forge-shadow);
+  font-family: var(--forge-font);
   font-size: 13px;
-  color: var(--crucible-text);
+  color: var(--forge-text);
   outline: none;
 }
 
-.crucible-context-label {
+.forge-context-label {
   padding: 5px 8px 3px;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-context-separator {
+.forge-context-separator {
   height: 1px;
   margin: 4px -5px;
-  background: var(--crucible-border-subtle);
+  background: var(--forge-border-subtle);
 }
 
-.crucible-context-item {
+.forge-context-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 7px 9px;
-  border-radius: var(--crucible-radius-sm);
+  border-radius: var(--forge-radius-sm);
   cursor: pointer;
   user-select: none;
   outline: none;
-  color: var(--crucible-text);
+  color: var(--forge-text);
 }
 
-.crucible-context-item[data-highlighted] {
-  background: var(--crucible-accent-soft);
-  color: var(--crucible-accent);
+.forge-context-item[data-highlighted] {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
 }
 
-.crucible-context-item[data-disabled] {
+.forge-context-item[data-disabled] {
   opacity: 0.45;
   pointer-events: none;
 }
 
-.crucible-context-item.is-destructive {
-  color: var(--crucible-danger);
+.forge-context-item.is-destructive {
+  color: var(--forge-danger);
 }
 
-.crucible-context-item.is-destructive[data-highlighted] {
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+.forge-context-item.is-destructive[data-highlighted] {
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
 }
 
-.crucible-context-shortcut {
-  font-family: var(--crucible-font-mono);
+.forge-context-shortcut {
+  font-family: var(--forge-font-mono);
   font-size: 11px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }

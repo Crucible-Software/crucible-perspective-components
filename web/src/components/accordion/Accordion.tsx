@@ -12,9 +12,9 @@ import { ChevronDown } from 'lucide-react'
 import '@/shared/theme.css'
 import './accordion.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const ACCORDION_COMPONENT_TYPE = 'crucible.ui.accordion'
+export const ACCORDION_COMPONENT_TYPE = 'forge.ui.accordion'
 
 export interface AccordionItemSpec {
   id: string
@@ -37,15 +37,15 @@ export interface AccordionProps {
 function badgeTone(badge: string): string {
   const b = badge.toUpperCase()
   if (b.includes('OK') || b.includes('PASS') || b.includes('COMPLET') || b.includes('ACTIVE') || b.includes('RUN')) {
-    return 'crucible-badge crucible-badge-success'
+    return 'forge-badge forge-badge-success'
   }
   if (b.includes('WARN') || b.includes('HOLD') || b.includes('PEND')) {
-    return 'crucible-badge crucible-badge-warning'
+    return 'forge-badge forge-badge-warning'
   }
   if (b.includes('FAIL') || b.includes('FAULT') || b.includes('ALARM')) {
-    return 'crucible-badge crucible-badge-danger'
+    return 'forge-badge forge-badge-danger'
   }
-  return 'crucible-badge'
+  return 'forge-badge'
 }
 
 export function AccordionComponent({
@@ -77,7 +77,7 @@ export function AccordionComponent({
     componentEvents.fireComponentEvent('onChange', { openIds: next })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     setOpenIds: (args: Record<string, unknown>) => {
       const ids = Array.isArray(args.ids) ? args.ids.map(String) : []
       updateOpen(isMultiple ? ids : ids.slice(0, 1))
@@ -101,25 +101,25 @@ export function AccordionComponent({
         key={item.id}
         value={item.id}
         disabled={Boolean(item.disabled)}
-        className="crucible-accordion-item"
-        data-testid={`crucible-accordion-item-${item.id}`}
+        className="forge-accordion-item"
+        data-testid={`forge-accordion-item-${item.id}`}
       >
-        <Accordion.Header className="crucible-accordion-header">
-          <Accordion.Trigger className="crucible-accordion-trigger">
-            <div className="crucible-accordion-title-group">
+        <Accordion.Header className="forge-accordion-header">
+          <Accordion.Trigger className="forge-accordion-trigger">
+            <div className="forge-accordion-title-group">
               <span>{item.title}</span>
-              {item.subtitle && <span className="crucible-accordion-subtitle">{item.subtitle}</span>}
+              {item.subtitle && <span className="forge-accordion-subtitle">{item.subtitle}</span>}
             </div>
-            <div className="crucible-accordion-right">
+            <div className="forge-accordion-right">
               {item.badge && <span className={badgeTone(item.badge)}>{item.badge}</span>}
-              <ChevronDown size={15} className="crucible-accordion-chevron" />
+              <ChevronDown size={15} className="forge-accordion-chevron" />
             </div>
           </Accordion.Trigger>
         </Accordion.Header>
-        <Accordion.Content className="crucible-accordion-content">
+        <Accordion.Content className="forge-accordion-content">
           {item.content && <div>{item.content}</div>}
           {item.viewPath && (
-            <div className="crucible-accordion-view">
+            <div className="forge-accordion-view">
               <EmbeddedPerspectiveView
                 store={store}
                 viewPath={item.viewPath}
@@ -133,7 +133,7 @@ export function AccordionComponent({
     ))
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-accordion'] })} data-testid="crucible-accordion">
+    <div {...emit({ classes: ['forge-root', 'forge-accordion'] })} data-testid="forge-accordion">
       {isMultiple ? (
         <Accordion.Root type="multiple" value={openIds} onValueChange={updateOpen}>
           {renderItems()}
@@ -166,7 +166,7 @@ export class AccordionMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): AccordionProps {

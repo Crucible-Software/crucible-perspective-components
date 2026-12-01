@@ -10,10 +10,10 @@ import {
 import * as echarts from 'echarts'
 import '@/shared/theme.css'
 import './echarts.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 import { usePerspectiveThemeMode } from '@/shared/perspectiveTheme'
 
-export const ECHARTS_COMPONENT_TYPE = 'crucible.ui.echarts'
+export const ECHARTS_COMPONENT_TYPE = 'forge.ui.echarts'
 
 export interface EChartsProps {
   option: Record<string, unknown>
@@ -109,7 +109,7 @@ export function EChartsComponent({
     })
   }, [props.option, props.notMerge, props.lazyUpdate, props.renderer, themeKey])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     chart: chartRef.current,
     echarts,
     getOption: () => chartRef.current?.getOption() ?? null,
@@ -130,8 +130,8 @@ export function EChartsComponent({
   }))
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-echarts'] })} data-testid="crucible-echarts">
-      <div ref={hostRef} className="crucible-echarts-canvas" />
+    <div {...emit({ classes: ['forge-root', 'forge-echarts'] })} data-testid="forge-echarts">
+      <div ref={hostRef} className="forge-echarts-canvas" />
     </div>
   )
 }
@@ -150,7 +150,7 @@ export class EChartsMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): EChartsProps {

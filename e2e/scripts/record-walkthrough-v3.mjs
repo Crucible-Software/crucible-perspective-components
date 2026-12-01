@@ -28,26 +28,26 @@ const context = await browser.newContext({
 const page = await context.newPage()
 
 try {
-  await page.goto(`${baseUrl}/data/perspective/client/crucible-showcase/v3`, {
+  await page.goto(`${baseUrl}/data/perspective/client/forge-ui-showcase/v3`, {
     waitUntil: 'domcontentloaded',
   })
 
   await page
-    .getByText('Crucible Perspective Components — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight cr-* CSS)')
+    .getByText('Forge UI Kit — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight fg-* CSS)')
     .waitFor({ state: 'visible', timeout: 30_000 })
 
-  await page.getByTestId('crucible-tabs').getByText('Process Tank TK-101').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-tabs').getByText('Process Tank TK-101').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(700)
 
   // 1. Dropdown Menu
-  await page.getByTestId('crucible-dropdown-trigger').click()
+  await page.getByTestId('forge-dropdown-trigger').click()
   await pause(800)
   await page.keyboard.press('Escape')
   await pause(300)
 
   // 2. Anchored Popover mounting live embedded Perspective View
-  await page.getByTestId('crucible-popover-trigger').click()
-  await page.getByTestId('crucible-popover-content').getByText('RUNNING · 84.2 F').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-popover-trigger').click()
+  await page.getByTestId('forge-popover-content').getByText('RUNNING · 84.2 F').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(700)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-v3-popover.png') })
   await pause(400)
@@ -55,31 +55,31 @@ try {
   await pause(300)
 
   // 3. Context Menu (right-click on live embedded Perspective View)
-  await page.getByTestId('crucible-context-trigger').click({ button: 'right' })
+  await page.getByTestId('forge-context-trigger').click({ button: 'right' })
   await pause(850)
   await page.keyboard.press('Escape')
   await pause(300)
 
   // 4. Alert Dialog with safety interlock phrase
-  await page.getByTestId('crucible-alert-trigger').click()
+  await page.getByTestId('forge-alert-trigger').click()
   await pause(550)
-  await page.getByTestId('crucible-alert-phrase-input').type('ABORT', { delay: 70 })
+  await page.getByTestId('forge-alert-phrase-input').type('ABORT', { delay: 70 })
   await pause(600)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-v3-alert-dialog.png') })
   await pause(350)
-  await page.getByTestId('crucible-alert-cancel').click()
+  await page.getByTestId('forge-alert-cancel').click()
   await pause(350)
 
   // 5. Switch Tabs (live embedded View -> Heat Exchanger) + Expand Accordion Phase 2 (live embedded View)
-  await page.getByTestId('crucible-tab-exchanger').click()
-  await page.getByTestId('crucible-tabs').getByText('Heat Exchanger HX-201').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-tab-exchanger').click()
+  await page.getByTestId('forge-tabs').getByText('Heat Exchanger HX-201').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(600)
 
-  await page.getByTestId('crucible-accordion').getByText('Phase 2 — Live Equipment Card').click()
-  await page.getByTestId('crucible-accordion').getByText('RUNNING · 148.6 F').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-accordion').getByText('Phase 2 — Live Equipment Card').click()
+  await page.getByTestId('forge-accordion').getByText('RUNNING · 148.6 F').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(600)
 
-  // 6. Scroll to show Accordion + Auto-Loaded Zero-Preflight cr-* Utility CSS & shadcn Kit on Native Perspective Components (Light)
+  // 6. Scroll to show Accordion + Auto-Loaded Zero-Preflight fg-* Utility CSS & shadcn Kit on Native Perspective Components (Light)
   await page.getByRole('button', { name: 'Approve Step' }).scrollIntoViewIfNeeded()
   await pause(800)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-v3-shadcn-css.png') })

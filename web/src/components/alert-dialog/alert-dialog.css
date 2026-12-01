@@ -1,4 +1,4 @@
-.crucible-alert-overlay {
+.forge-alert-overlay {
   position: fixed;
   inset: 0;
   z-index: 1200;
@@ -6,8 +6,8 @@
   backdrop-filter: blur(2px);
 }
 
-.crucible-root.crucible-alert-content,
-.crucible-alert-content {
+.forge-root.forge-alert-content,
+.forge-alert-content {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -18,25 +18,25 @@
   max-height: calc(100vh - 48px);
   overflow: auto;
   padding: 20px;
-  background: var(--crucible-surface-elevated);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius-lg);
-  box-shadow: var(--crucible-shadow);
-  font-family: var(--crucible-font);
-  color: var(--crucible-text);
+  background: var(--forge-surface-elevated);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-lg);
+  box-shadow: var(--forge-shadow);
+  font-family: var(--forge-font);
+  color: var(--forge-text);
   display: flex;
   flex-direction: column;
   gap: 12px;
   outline: none;
 }
 
-.crucible-alert-head {
+.forge-alert-head {
   display: flex;
   align-items: flex-start;
   gap: 10px;
 }
 
-.crucible-alert-icon {
+.forge-alert-icon {
   width: 34px;
   height: 34px;
   border-radius: 9999px;
@@ -44,65 +44,65 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  background: var(--crucible-accent-soft);
-  color: var(--crucible-accent);
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
 }
 
-.crucible-alert-icon.is-destructive {
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+.forge-alert-icon.is-destructive {
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
 }
 
-.crucible-alert-title {
+.forge-alert-title {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--crucible-text);
+  color: var(--forge-text);
 }
 
-.crucible-alert-desc {
+.forge-alert-desc {
   margin: 4px 0 0;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-alert-phrase {
+.forge-alert-phrase {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  border-radius: var(--crucible-radius);
-  background: var(--crucible-surface-2);
-  border: 1px solid var(--crucible-border-subtle);
+  border-radius: var(--forge-radius);
+  background: var(--forge-surface-2);
+  border: 1px solid var(--forge-border-subtle);
   font-size: 12px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-alert-phrase code {
-  font-family: var(--crucible-font-mono);
+.forge-alert-phrase code {
+  font-family: var(--forge-font-mono);
   font-weight: 700;
-  color: var(--crucible-danger);
+  color: var(--forge-danger);
 }
 
-.crucible-alert-footer {
+.forge-alert-footer {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
   margin-top: 4px;
 }
 
-.crucible-btn-danger {
-  background: var(--crucible-danger);
-  border-color: var(--crucible-danger);
+.forge-btn-danger {
+  background: var(--forge-danger);
+  border-color: var(--forge-danger);
   color: #ffffff;
 }
 
-.crucible-btn-danger:hover:not(:disabled) {
+.forge-btn-danger:hover:not(:disabled) {
   filter: brightness(0.92);
 }
 
-.crucible-btn-danger:disabled {
+.forge-btn-danger:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

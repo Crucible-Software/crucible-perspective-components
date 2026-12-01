@@ -23,9 +23,9 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Columns3, Download } fro
 import '@/shared/theme.css'
 import './data-grid.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const DATA_GRID_COMPONENT_TYPE = 'crucible.ui.data-grid'
+export const DATA_GRID_COMPONENT_TYPE = 'forge.ui.data-grid'
 
 export interface GridColumnSpec {
   id: string
@@ -66,15 +66,15 @@ export function exportRowsToCsv(columns: GridColumnSpec[], rows: Record<string, 
 function badgeClass(value: string): string {
   const v = value.toUpperCase()
   if (v.includes('RUN') || v.includes('OK') || v.includes('GOOD') || v.includes('ONLINE') || v.includes('COMPLET')) {
-    return 'crucible-badge crucible-badge-success'
+    return 'forge-badge forge-badge-success'
   }
   if (v.includes('WARN') || v.includes('HOLD') || v.includes('PAUS')) {
-    return 'crucible-badge crucible-badge-warning'
+    return 'forge-badge forge-badge-warning'
   }
   if (v.includes('FAULT') || v.includes('ERR') || v.includes('ALARM') || v.includes('FAIL')) {
-    return 'crucible-badge crucible-badge-danger'
+    return 'forge-badge forge-badge-danger'
   }
-  return 'crucible-badge'
+  return 'forge-badge'
 }
 
 export function DataGridComponent({
@@ -148,7 +148,7 @@ export function DataGridComponent({
 
   const visibleColSpecs = colSpecs.filter((c) => columnVisibility[c.id] !== false)
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     getSelectedRows: () =>
       table
         .getRowModel()
@@ -191,13 +191,13 @@ export function DataGridComponent({
   const selectedCount = Object.values(rowSelection).filter(Boolean).length
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-grid'] })} data-testid="crucible-data-grid">
+    <div {...emit({ classes: ['forge-root', 'forge-grid'] })} data-testid="forge-data-grid">
       {(props.searchable || props.showColumnToggle || props.showExportCsv) && (
-        <div className="crucible-grid-toolbar">
+        <div className="forge-grid-toolbar">
           {props.searchable ? (
             <input
               type="text"
-              className="crucible-input crucible-grid-search"
+              className="forge-input forge-grid-search"
               placeholder="Search rows..."
               value={globalFilter}
               onChange={(e) => setGlobalFilter(e.target.value)}
@@ -206,18 +206,18 @@ export function DataGridComponent({
             <span />
           )}
 
-          <div className="crucible-grid-actions">
+          <div className="forge-grid-actions">
             {props.showColumnToggle && (
               <>
                 <button
                   type="button"
-                  className="crucible-btn"
+                  className="forge-btn"
                   onClick={() => setColMenuOpen((o) => !o)}
                 >
                   <Columns3 size={13} /> Columns
                 </button>
                 {colMenuOpen && (
-                  <div className="crucible-grid-col-menu">
+                  <div className="forge-grid-col-menu">
                     {table.getAllLeafColumns().map((col) => (
                       <label key={col.id} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
                         <input
@@ -233,7 +233,7 @@ export function DataGridComponent({
               </>
             )}
             {props.showExportCsv && (
-              <button type="button" className="crucible-btn" onClick={handleDownloadCsv}>
+              <button type="button" className="forge-btn" onClick={handleDownloadCsv}>
                 <Download size={13} /> CSV
               </button>
             )}
@@ -241,14 +241,14 @@ export function DataGridComponent({
         </div>
       )}
 
-      <div ref={scrollRef} className="crucible-grid-scroll">
-        <table className={`crucible-grid-table ${props.dense ? 'dense' : ''}`}>
-          <thead className="crucible-grid-thead">
+      <div ref={scrollRef} className="forge-grid-scroll">
+        <table className={`forge-grid-table ${props.dense ? 'dense' : ''}`}>
+          <thead className="forge-grid-thead">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
-                {props.expandableViewPath && <th className="crucible-grid-th" style={{ width: 32 }} />}
+                {props.expandableViewPath && <th className="forge-grid-th" style={{ width: 32 }} />}
                 {props.selectable && (
-                  <th className="crucible-grid-th" style={{ width: 34 }}>
+                  <th className="forge-grid-th" style={{ width: 34 }}>
                     {props.multiSelect && (
                       <input
                         type="checkbox"
@@ -265,7 +265,7 @@ export function DataGridComponent({
                   return (
                     <th
                       key={header.id}
-                      className={`crucible-grid-th ${header.column.getCanSort() ? 'sortable' : ''}`}
+                      className={`forge-grid-th ${header.column.getCanSort() ? 'sortable' : ''}`}
                       style={{
                         width: meta?.width,
                         textAlign: meta?.align ?? 'left',
@@ -288,7 +288,7 @@ export function DataGridComponent({
               <tr>
                 <td
                   colSpan={visibleColSpecs.length + (props.selectable ? 1 : 0) + (props.expandableViewPath ? 1 : 0)}
-                  style={{ padding: 20, textAlign: 'center', color: 'var(--crucible-text-muted)' }}
+                  style={{ padding: 20, textAlign: 'center', color: 'var(--forge-text-muted)' }}
                 >
                   No matching rows
                 </td>
@@ -299,7 +299,7 @@ export function DataGridComponent({
                 return (
                   <React.Fragment key={row.id}>
                     <tr
-                      className={`crucible-grid-tr ${props.striped ? 'striped' : ''} ${row.getIsSelected() ? 'selected' : ''}`}
+                      className={`forge-grid-tr ${props.striped ? 'striped' : ''} ${row.getIsSelected() ? 'selected' : ''}`}
                       onClick={() =>
                         componentEvents.fireComponentEvent('onRowClick', {
                           row: row.original,
@@ -309,10 +309,10 @@ export function DataGridComponent({
                       }
                     >
                       {props.expandableViewPath && (
-                        <td className="crucible-grid-td" style={{ width: 32 }}>
+                        <td className="forge-grid-td" style={{ width: 32 }}>
                           <button
                             type="button"
-                            className="crucible-btn crucible-btn-icon"
+                            className="forge-btn forge-btn-icon"
                             aria-label="Expand row"
                             onClick={(e) => {
                               e.stopPropagation()
@@ -324,7 +324,7 @@ export function DataGridComponent({
                         </td>
                       )}
                       {props.selectable && (
-                        <td className="crucible-grid-td" onClick={(e) => e.stopPropagation()}>
+                        <td className="forge-grid-td" onClick={(e) => e.stopPropagation()}>
                           <input
                             type="checkbox"
                             aria-label={`Select row ${row.id}`}
@@ -342,7 +342,7 @@ export function DataGridComponent({
                         return (
                           <td
                             key={cell.id}
-                            className="crucible-grid-td"
+                            className="forge-grid-td"
                             style={{ textAlign: meta?.align ?? 'left' }}
                             onDoubleClick={(e) => {
                               if (!meta?.editable) return
@@ -357,7 +357,7 @@ export function DataGridComponent({
                             {isEditing && editingCell ? (
                               <input
                                 type="text"
-                                className="crucible-input"
+                                className="forge-input"
                                 style={{ padding: '2px 6px', fontSize: 12 }}
                                 autoFocus
                                 value={editingCell.value}
@@ -378,7 +378,7 @@ export function DataGridComponent({
                             ) : meta?.type === 'badge' ? (
                               <span className={badgeClass(String(rawVal ?? ''))}>{String(rawVal ?? '')}</span>
                             ) : meta?.type === 'timestamp' && typeof rawVal === 'number' ? (
-                              <span style={{ fontFamily: 'var(--crucible-font-mono)', fontSize: 12 }}>
+                              <span style={{ fontFamily: 'var(--forge-font-mono)', fontSize: 12 }}>
                                 {new Date(rawVal).toISOString().replace('T', ' ').slice(0, 19)}
                               </span>
                             ) : (
@@ -392,7 +392,7 @@ export function DataGridComponent({
                       <tr>
                         <td
                           colSpan={visibleColSpecs.length + (props.selectable ? 1 : 0) + 1}
-                          className="crucible-grid-expanded"
+                          className="forge-grid-expanded"
                         >
                           <div style={{ height: 120 }}>
                             <EmbeddedPerspectiveView
@@ -413,7 +413,7 @@ export function DataGridComponent({
         </table>
       </div>
 
-      <div className="crucible-grid-footer">
+      <div className="forge-grid-footer">
         <span>
           {filteredRows.length} of {data.length} rows
         </span>
@@ -437,7 +437,7 @@ export class DataGridMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): DataGridProps {

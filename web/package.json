@@ -1,6 +1,6 @@
 {
-  "name": "@crucible/perspective-components-web",
-  "version": "0.3.0",
+  "name": "@forge-ui/perspective-web",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {

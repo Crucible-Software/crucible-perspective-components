@@ -12,9 +12,9 @@ import { Command } from 'cmdk'
 import { Search } from 'lucide-react'
 import '@/shared/theme.css'
 import './command-palette.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const COMMAND_PALETTE_COMPONENT_TYPE = 'crucible.ui.command-palette'
+export const COMMAND_PALETTE_COMPONENT_TYPE = 'forge.ui.command-palette'
 
 export interface CommandItemSpec {
   id: string
@@ -70,7 +70,7 @@ export function CommandPaletteComponent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.enableHotkey, props.hotkey, open])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: () => updateOpen(true),
     close: () => updateOpen(false),
     toggle: () => updateOpen(!open),
@@ -88,12 +88,12 @@ export function CommandPaletteComponent({
   }, [props.items])
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-command-palette">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-command-palette">
       {props.showTriggerButton && (
         <button
           type="button"
-          className="crucible-btn"
-          data-testid="crucible-cmdk-trigger"
+          className="forge-btn"
+          data-testid="forge-cmdk-trigger"
           onClick={() => updateOpen(true)}
         >
           <Search size={13} />
@@ -103,30 +103,30 @@ export function CommandPaletteComponent({
 
       <Dialog.Root open={open} onOpenChange={updateOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="crucible-cmdk-overlay" />
-          <Dialog.Content className="crucible-cmdk-dialog" aria-label="Command palette">
+          <Dialog.Overlay className="forge-cmdk-overlay" />
+          <Dialog.Content className="forge-cmdk-dialog" aria-label="Command palette">
             <Dialog.Title style={{ display: 'none' }}>Command Palette</Dialog.Title>
             <Command label="Command Palette">
-              <div className="crucible-cmdk-input-wrap">
-                <Search size={15} color="var(--crucible-text-muted)" />
+              <div className="forge-cmdk-input-wrap">
+                <Search size={15} color="var(--forge-text-muted)" />
                 <Command.Input
-                  className="crucible-cmdk-input"
+                  className="forge-cmdk-input"
                   placeholder={props.placeholder || 'Jump to screen, equipment, or command...'}
                   autoFocus
                 />
               </div>
-              <Command.List className="crucible-cmdk-list">
-                <Command.Empty className="crucible-cmdk-empty">
+              <Command.List className="forge-cmdk-list">
+                <Command.Empty className="forge-cmdk-empty">
                   {props.emptyText || 'No matching commands.'}
                 </Command.Empty>
                 {grouped.map(([groupName, groupItems]) => (
-                  <Command.Group key={groupName} heading={groupName} className="crucible-cmdk-group">
+                  <Command.Group key={groupName} heading={groupName} className="forge-cmdk-group">
                     {groupItems.map((item) => (
                       <Command.Item
                         key={item.id}
                         value={`${item.label} ${item.subtitle ?? ''} ${(item.keywords ?? []).join(' ')}`}
                         disabled={Boolean(item.disabled)}
-                        className="crucible-cmdk-item"
+                        className="forge-cmdk-item"
                         onSelect={() => {
                           componentEvents.fireComponentEvent('onSelect', {
                             id: item.id,
@@ -140,12 +140,12 @@ export function CommandPaletteComponent({
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
                           <span style={{ fontWeight: 500 }}>{item.label}</span>
                           {item.subtitle && (
-                            <span style={{ fontSize: 11, color: 'var(--crucible-text-muted)' }}>
+                            <span style={{ fontSize: 11, color: 'var(--forge-text-muted)' }}>
                               {item.subtitle}
                             </span>
                           )}
                         </div>
-                        {item.shortcut && <kbd className="crucible-cmdk-kbd">{item.shortcut}</kbd>}
+                        {item.shortcut && <kbd className="forge-cmdk-kbd">{item.shortcut}</kbd>}
                       </Command.Item>
                     ))}
                   </Command.Group>
@@ -173,7 +173,7 @@ export class CommandPaletteMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): CommandPaletteProps {

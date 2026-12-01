@@ -1,4 +1,4 @@
-.crucible-dropzone {
+.forge-dropzone {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -6,104 +6,104 @@
   height: 100%;
   min-height: 180px;
   padding: 12px;
-  background: var(--crucible-surface);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-surface);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   box-sizing: border-box;
   overflow: auto;
 }
 
-.crucible-dropzone-target {
+.forge-dropzone-target {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 20px 14px;
-  border: 2px dashed var(--crucible-border);
-  border-radius: var(--crucible-radius);
-  background: var(--crucible-surface-2);
-  color: var(--crucible-text);
+  border: 2px dashed var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-surface-2);
+  color: var(--forge-text);
   text-align: center;
   cursor: pointer;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.crucible-dropzone-target:hover:not(.is-disabled),
-.crucible-dropzone-target.is-dragging {
-  border-color: var(--crucible-accent);
-  background: var(--crucible-accent-soft);
+.forge-dropzone-target:hover:not(.is-disabled),
+.forge-dropzone-target.is-dragging {
+  border-color: var(--forge-accent);
+  background: var(--forge-accent-soft);
 }
 
-.crucible-dropzone-target.is-disabled {
+.forge-dropzone-target.is-disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
-.crucible-dropzone-icon {
-  color: var(--crucible-accent);
+.forge-dropzone-icon {
+  color: var(--forge-accent);
 }
 
-.crucible-dropzone-title {
+.forge-dropzone-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--crucible-text);
+  color: var(--forge-text);
 }
 
-.crucible-dropzone-subtitle {
+.forge-dropzone-subtitle {
   font-size: 11.5px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-dropzone-errors {
+.forge-dropzone-errors {
   display: flex;
   flex-direction: column;
   gap: 4px;
   padding: 8px 10px;
-  border-radius: var(--crucible-radius-sm);
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
   font-size: 11.5px;
 }
 
-.crucible-dropzone-list {
+.forge-dropzone-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.crucible-dropzone-item {
+.forge-dropzone-item {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 7px 9px;
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius-sm);
-  background: var(--crucible-bg);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius-sm);
+  background: var(--forge-bg);
 }
 
-.crucible-dropzone-thumb {
+.forge-dropzone-thumb {
   width: 34px;
   height: 34px;
   border-radius: 4px;
   object-fit: cover;
-  border: 1px solid var(--crucible-border);
+  border: 1px solid var(--forge-border);
   flex: 0 0 auto;
 }
 
-.crucible-dropzone-file-icon {
+.forge-dropzone-file-icon {
   width: 34px;
   height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 4px;
-  background: var(--crucible-surface-2);
-  color: var(--crucible-text-muted);
+  background: var(--forge-surface-2);
+  color: var(--forge-text-muted);
   flex: 0 0 auto;
 }
 
-.crucible-dropzone-item-meta {
+.forge-dropzone-item-meta {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
@@ -111,21 +111,21 @@
   gap: 2px;
 }
 
-.crucible-dropzone-item-name {
+.forge-dropzone-item-name {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--crucible-text);
+  color: var(--forge-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.crucible-dropzone-item-info {
+.forge-dropzone-item-info {
   font-size: 11px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-dropzone-remove {
+.forge-dropzone-remove {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -134,16 +134,16 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   cursor: pointer;
 }
 
-.crucible-dropzone-remove:hover {
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+.forge-dropzone-remove:hover {
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
 }
 
-.crucible-dropzone-footer {
+.forge-dropzone-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -152,12 +152,12 @@
   padding-top: 4px;
 }
 
-.crucible-dropzone-count {
+.forge-dropzone-count {
   font-size: 11.5px;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
 }
 
-.crucible-dropzone-footer-actions {
+.forge-dropzone-footer-actions {
   display: flex;
   align-items: center;
   gap: 6px;

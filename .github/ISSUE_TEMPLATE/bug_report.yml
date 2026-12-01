@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug in a Crucible Perspective component, gateway delegate, or build
+description: Report a bug in a Forge Perspective component, gateway delegate, or build
 labels: ["bug"]
 body:
   - type: dropdown
@@ -7,31 +7,31 @@ body:
     attributes:
       label: Component / Scope
       options:
-        - crucible.ui.datetime-range-picker
-        - crucible.ui.flow-diagram
-        - crucible.ui.zoom-pan
-        - crucible.ui.calendar
-        - crucible.ui.cascader
-        - crucible.ui.echarts
-        - crucible.ui.rich-text-editor
-        - crucible.ui.map
-        - crucible.ui.sfc-monitor
-        - crucible.ui.data-grid
-        - crucible.ui.gantt
-        - crucible.ui.command-palette
-        - crucible.ui.toaster
-        - crucible.ui.sheet
-        - crucible.ui.split-pane
-        - crucible.ui.combobox
-        - crucible.ui.code-editor
-        - crucible.ui.file-dropzone
-        - crucible.ui.dropdown-menu
-        - crucible.ui.context-menu
-        - crucible.ui.popover
-        - crucible.ui.alert-dialog
-        - crucible.ui.tabs
-        - crucible.ui.accordion
-        - Zero-Preflight cr-* CSS / Tailwind v4 / SCSS
+        - forge.ui.datetime-range-picker
+        - forge.ui.flow-diagram
+        - forge.ui.zoom-pan
+        - forge.ui.calendar
+        - forge.ui.cascader
+        - forge.ui.echarts
+        - forge.ui.rich-text-editor
+        - forge.ui.map
+        - forge.ui.sfc-monitor
+        - forge.ui.data-grid
+        - forge.ui.gantt
+        - forge.ui.command-palette
+        - forge.ui.toaster
+        - forge.ui.sheet
+        - forge.ui.split-pane
+        - forge.ui.combobox
+        - forge.ui.code-editor
+        - forge.ui.file-dropzone
+        - forge.ui.dropdown-menu
+        - forge.ui.context-menu
+        - forge.ui.popover
+        - forge.ui.alert-dialog
+        - forge.ui.tabs
+        - forge.ui.accordion
+        - Zero-Preflight fg-* CSS / Tailwind v4 / SCSS
         - Gateway Delegates / RPC
         - Designer / Schemas / Icons
         - Build / Packaging

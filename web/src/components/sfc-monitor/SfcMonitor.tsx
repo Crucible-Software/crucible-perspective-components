@@ -30,9 +30,9 @@ import {
 } from 'lucide-react'
 import '@/shared/theme.css'
 import './sfc-monitor.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const SFC_MONITOR_COMPONENT_TYPE = 'crucible.ui.sfc-monitor'
+export const SFC_MONITOR_COMPONENT_TYPE = 'forge.ui.sfc-monitor'
 
 export type SfcStepType =
   | 'begin'
@@ -98,7 +98,7 @@ const SfcStepNode: React.FC<NodeProps> = ({ data }) => {
 
   if (type === 'parallel-start' || type === 'parallel-end') {
     return (
-      <div className={`crucible-sfc-node type-${type}`}>
+      <div className={`forge-sfc-node type-${type}`}>
         <Handle type="target" position={Position.Top} />
         <Handle type="source" position={Position.Bottom} />
       </div>
@@ -109,15 +109,15 @@ const SfcStepNode: React.FC<NodeProps> = ({ data }) => {
     const resCls =
       step.expressionResult === true ? 'true' : step.expressionResult === false ? 'false' : ''
     return (
-      <div className={`crucible-sfc-node type-transition state-${state}`} data-testid={`sfc-step-${step.id}`}>
+      <div className={`forge-sfc-node type-transition state-${state}`} data-testid={`sfc-step-${step.id}`}>
         <Handle type="target" position={Position.Top} />
-        <div className={`crucible-sfc-trans-bar ${resCls}`} />
+        <div className={`forge-sfc-trans-bar ${resCls}`} />
         <div style={{ fontWeight: 600, fontSize: 11 }}>{step.name}</div>
         {step.expression && (
-          <div className="crucible-sfc-node-meta">
+          <div className="forge-sfc-node-meta">
             <span>{step.expression}</span>
             {typeof step.expressionResult === 'boolean' && (
-              <span className={`crucible-badge ${step.expressionResult ? 'crucible-badge-success' : 'crucible-badge-warning'}`}>
+              <span className={`forge-badge ${step.expressionResult ? 'forge-badge-success' : 'forge-badge-warning'}`}>
                 {step.expressionResult ? 'TRUE' : 'FALSE'}
               </span>
             )}
@@ -129,15 +129,15 @@ const SfcStepNode: React.FC<NodeProps> = ({ data }) => {
   }
 
   return (
-    <div className={`crucible-sfc-node type-${type} state-${state}`} data-testid={`sfc-step-${step.id}`}>
+    <div className={`forge-sfc-node type-${type} state-${state}`} data-testid={`sfc-step-${step.id}`}>
       {type !== 'begin' && <Handle type="target" position={Position.Top} />}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontWeight: 600 }}>
-        {state === 'faulted' && <AlertTriangle size={13} color="var(--crucible-danger)" />}
+        {state === 'faulted' && <AlertTriangle size={13} color="var(--forge-danger)" />}
         <span>{step.name}</span>
         {type === 'enclosing' && step.subChart && <ExternalLink size={12} />}
       </div>
       {(step.elapsedMs !== undefined || state !== 'idle') && type !== 'begin' && type !== 'end' && (
-        <div className="crucible-sfc-node-meta">
+        <div className="forge-sfc-node-meta">
           <span>{state.toUpperCase()}</span>
           {step.elapsedMs !== undefined && <span>· {formatDuration(step.elapsedMs)}</span>}
         </div>
@@ -204,7 +204,7 @@ function SfcMonitorInner({
         target: l.target,
         label: l.label,
         animated: Boolean(l.active),
-        style: l.active ? { stroke: 'var(--crucible-success)', strokeWidth: 2.5 } : undefined,
+        style: l.active ? { stroke: 'var(--forge-success)', strokeWidth: 2.5 } : undefined,
       })),
     [props.links],
   )
@@ -236,7 +236,7 @@ function SfcMonitorInner({
     [props.steps, selectedStepId],
   )
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     fitView: () => rfInstance?.fitView({ padding: 0.15, duration: 250 }),
     runAutoLayout: () => recomputeLayout(),
     selectStep: (a: { stepId?: string } = {}) => {
@@ -265,45 +265,45 @@ function SfcMonitorInner({
 
   const stateBadgeCls =
     props.chartState === 'RUNNING'
-      ? 'crucible-badge-success'
+      ? 'forge-badge-success'
       : props.chartState === 'PAUSED'
-        ? 'crucible-badge-warning'
+        ? 'forge-badge-warning'
         : props.chartState === 'FAULTED'
-          ? 'crucible-badge-danger'
-          : 'crucible-badge-accent'
+          ? 'forge-badge-danger'
+          : 'forge-badge-accent'
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-sfc'] })} data-testid="crucible-sfc">
-      <div className="crucible-sfc-header">
-        <div className="crucible-sfc-title">
+    <div {...emit({ classes: ['forge-root', 'forge-sfc'] })} data-testid="forge-sfc">
+      <div className="forge-sfc-header">
+        <div className="forge-sfc-title">
           <span>{props.chartName || 'SFC Monitor'}</span>
-          <span className={`crucible-badge ${stateBadgeCls}`} data-testid="crucible-sfc-state">
+          <span className={`forge-badge ${stateBadgeCls}`} data-testid="forge-sfc-state">
             {props.chartState}
           </span>
           {props.instanceId && (
-            <span style={{ fontSize: 11, fontFamily: 'var(--crucible-font-mono)', color: 'var(--crucible-text-muted)' }}>
+            <span style={{ fontSize: 11, fontFamily: 'var(--forge-font-mono)', color: 'var(--forge-text-muted)' }}>
               {props.instanceId}
             </span>
           )}
         </div>
 
         {props.allowOperatorActions && (
-          <div className="crucible-sfc-actions">
-            <button type="button" className="crucible-btn" onClick={() => fireAction('start')}>
+          <div className="forge-sfc-actions">
+            <button type="button" className="forge-btn" onClick={() => fireAction('start')}>
               <Play size={12} /> Start
             </button>
-            <button type="button" className="crucible-btn" onClick={() => fireAction('pause')}>
+            <button type="button" className="forge-btn" onClick={() => fireAction('pause')}>
               <Pause size={12} /> Pause
             </button>
-            <button type="button" className="crucible-btn crucible-btn-danger" onClick={() => fireAction('cancel')}>
+            <button type="button" className="forge-btn forge-btn-danger" onClick={() => fireAction('cancel')}>
               <Square size={12} /> Cancel
             </button>
           </div>
         )}
       </div>
 
-      <div className="crucible-sfc-body">
-        <div className="crucible-sfc-canvas">
+      <div className="forge-sfc-body">
+        <div className="forge-sfc-canvas">
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -339,22 +339,22 @@ function SfcMonitorInner({
         </div>
 
         {props.showInspector && (
-          <aside className="crucible-sfc-inspector" data-testid="crucible-sfc-inspector">
+          <aside className="forge-sfc-inspector" data-testid="forge-sfc-inspector">
             <div>
-              <div className="crucible-sfc-section-title">Selected Step</div>
+              <div className="forge-sfc-section-title">Selected Step</div>
               {selectedStep ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                   <div style={{ fontWeight: 700 }}>{selectedStep.name}</div>
-                  <div style={{ color: 'var(--crucible-text-muted)', fontSize: 11 }}>
+                  <div style={{ color: 'var(--forge-text-muted)', fontSize: 11 }}>
                     Type: {selectedStep.type} · State: {(selectedStep.state ?? 'idle').toUpperCase()}
                   </div>
                   {selectedStep.error && (
-                    <div className="crucible-badge crucible-badge-danger">{selectedStep.error}</div>
+                    <div className="forge-badge forge-badge-danger">{selectedStep.error}</div>
                   )}
                   {selectedStep.type === 'transition' && props.allowOperatorActions && (
                     <button
                       type="button"
-                      className="crucible-btn crucible-btn-primary"
+                      className="forge-btn forge-btn-primary"
                       onClick={() => fireAction('forceTransition', selectedStep.id)}
                     >
                       <FastForward size={12} /> Force Transition
@@ -363,7 +363,7 @@ function SfcMonitorInner({
                   {selectedStep.type === 'enclosing' && selectedStep.subChart && (
                     <button
                       type="button"
-                      className="crucible-btn"
+                      className="forge-btn"
                       onClick={() =>
                         componentEvents.fireComponentEvent('onSubChartDrill', {
                           stepId: selectedStep.id,
@@ -375,10 +375,10 @@ function SfcMonitorInner({
                     </button>
                   )}
                   {selectedStep.variables && Object.keys(selectedStep.variables).length > 0 && (
-                    <div className="crucible-sfc-kv">
+                    <div className="forge-sfc-kv">
                       {Object.entries(selectedStep.variables).map(([k, v]) => (
                         <React.Fragment key={k}>
-                          <span style={{ color: 'var(--crucible-text-muted)' }}>{k}</span>
+                          <span style={{ color: 'var(--forge-text-muted)' }}>{k}</span>
                           <span>{String(v)}</span>
                         </React.Fragment>
                       ))}
@@ -386,17 +386,17 @@ function SfcMonitorInner({
                   )}
                 </div>
               ) : (
-                <div style={{ color: 'var(--crucible-text-muted)' }}>Click a step to inspect.</div>
+                <div style={{ color: 'var(--forge-text-muted)' }}>Click a step to inspect.</div>
               )}
             </div>
 
             {props.variables && Object.keys(props.variables).length > 0 && (
               <div>
-                <div className="crucible-sfc-section-title">Chart Variables</div>
-                <div className="crucible-sfc-kv">
+                <div className="forge-sfc-section-title">Chart Variables</div>
+                <div className="forge-sfc-kv">
                   {Object.entries(props.variables).map(([k, v]) => (
                     <React.Fragment key={k}>
-                      <span style={{ color: 'var(--crucible-text-muted)' }}>{k}</span>
+                      <span style={{ color: 'var(--forge-text-muted)' }}>{k}</span>
                       <span>{String(v)}</span>
                     </React.Fragment>
                   ))}
@@ -432,7 +432,7 @@ export class SfcMonitorMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): SfcMonitorProps {
