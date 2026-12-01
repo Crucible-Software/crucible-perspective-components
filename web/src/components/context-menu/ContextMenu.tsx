@@ -11,9 +11,9 @@ import * as ContextMenu from '@radix-ui/react-context-menu'
 import '@/shared/theme.css'
 import './context-menu.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const CONTEXT_MENU_COMPONENT_TYPE = 'crucible.ui.context-menu'
+export const CONTEXT_MENU_COMPONENT_TYPE = 'forge.ui.context-menu'
 
 export interface ContextMenuItemSpec {
   id: string
@@ -54,19 +54,19 @@ export function ContextMenuComponent({
   const items = Array.isArray(props.items) ? props.items : []
   const grouped = useMemo(() => groupItems(items), [items])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     getLastAction: () => lastActionRef.current,
   }))
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-context-menu">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-context-menu">
       <ContextMenu.Root
         onOpenChange={(open) => componentEvents.fireComponentEvent('onOpenChange', { open })}
       >
         <ContextMenu.Trigger
           disabled={Boolean(props.disabled)}
-          className="crucible-context-trigger"
-          data-testid="crucible-context-trigger"
+          className="forge-context-trigger"
+          data-testid="forge-context-trigger"
         >
           {props.viewPath ? (
             <EmbeddedPerspectiveView
@@ -76,11 +76,11 @@ export function ContextMenuComponent({
               slotId="context-menu-body"
             />
           ) : (
-            <div className="crucible-context-placeholder">
-              <div className="crucible-context-placeholder-title">
+            <div className="forge-context-placeholder">
+              <div className="forge-context-placeholder-title">
                 {props.placeholderTitle || 'Right-click for equipment actions'}
               </div>
-              <div className="crucible-context-placeholder-sub">
+              <div className="forge-context-placeholder-sub">
                 {props.placeholderSubtitle || 'Configure viewPath to wrap any live Perspective View'}
               </div>
             </div>
@@ -89,14 +89,14 @@ export function ContextMenuComponent({
 
         <ContextMenu.Portal>
           <ContextMenu.Content
-            className="crucible-root crucible-context-content"
-            data-testid="crucible-context-content"
+            className="forge-root forge-context-content"
+            data-testid="forge-context-content"
           >
             {grouped.map(([groupName, groupList], groupIdx) => (
               <React.Fragment key={groupName || `group-${groupIdx}`}>
-                {groupIdx > 0 && <ContextMenu.Separator className="crucible-context-separator" />}
+                {groupIdx > 0 && <ContextMenu.Separator className="forge-context-separator" />}
                 {groupName && (
-                  <ContextMenu.Label className="crucible-context-label">
+                  <ContextMenu.Label className="forge-context-label">
                     {groupName}
                   </ContextMenu.Label>
                 )}
@@ -104,7 +104,7 @@ export function ContextMenuComponent({
                   <ContextMenu.Item
                     key={item.id}
                     disabled={Boolean(item.disabled)}
-                    className={`crucible-context-item ${item.destructive ? 'is-destructive' : ''}`}
+                    className={`forge-context-item ${item.destructive ? 'is-destructive' : ''}`}
                     onSelect={() => {
                       const payload = {
                         id: item.id,
@@ -118,7 +118,7 @@ export function ContextMenuComponent({
                     }}
                   >
                     <span>{item.label}</span>
-                    {item.shortcut && <span className="crucible-context-shortcut">{item.shortcut}</span>}
+                    {item.shortcut && <span className="forge-context-shortcut">{item.shortcut}</span>}
                   </ContextMenu.Item>
                 ))}
               </React.Fragment>
@@ -144,7 +144,7 @@ export class ContextMenuMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): ContextMenuProps {

@@ -11,9 +11,9 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { ChevronDown } from 'lucide-react'
 import '@/shared/theme.css'
 import './dropdown-menu.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const DROPDOWN_MENU_COMPONENT_TYPE = 'crucible.ui.dropdown-menu'
+export const DROPDOWN_MENU_COMPONENT_TYPE = 'forge.ui.dropdown-menu'
 
 export interface MenuItemSpec {
   id: string
@@ -62,7 +62,7 @@ export function DropdownMenuComponent({
     componentEvents.fireComponentEvent('onOpenChange', { open: next })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: () => {
       handleOpenChange(true)
       return true
@@ -80,16 +80,16 @@ export function DropdownMenuComponent({
 
   const variantClass =
     props.variant === 'primary'
-      ? 'crucible-btn crucible-btn-primary'
+      ? 'forge-btn forge-btn-primary'
       : props.variant === 'ghost'
-        ? 'crucible-btn crucible-dropdown-btn-ghost'
-        : 'crucible-btn'
+        ? 'forge-btn forge-dropdown-btn-ghost'
+        : 'forge-btn'
 
   return (
-    <div {...emit({ classes: ['crucible-root'] })} data-testid="crucible-dropdown-menu">
+    <div {...emit({ classes: ['forge-root'] })} data-testid="forge-dropdown-menu">
       <DropdownMenu.Root open={open} onOpenChange={handleOpenChange}>
         <DropdownMenu.Trigger asChild disabled={Boolean(props.disabled)}>
-          <button type="button" className={variantClass} data-testid="crucible-dropdown-trigger">
+          <button type="button" className={variantClass} data-testid="forge-dropdown-trigger">
             <span>{props.triggerLabel || 'Actions'}</span>
             <ChevronDown size={14} />
           </button>
@@ -97,17 +97,17 @@ export function DropdownMenuComponent({
 
         <DropdownMenu.Portal>
           <DropdownMenu.Content
-            className="crucible-root crucible-dropdown-content"
+            className="forge-root forge-dropdown-content"
             side={props.side || 'bottom'}
             align={props.align || 'start'}
             sideOffset={6}
-            data-testid="crucible-dropdown-content"
+            data-testid="forge-dropdown-content"
           >
             {grouped.map(([groupName, groupList], groupIdx) => (
               <React.Fragment key={groupName || `group-${groupIdx}`}>
-                {groupIdx > 0 && <DropdownMenu.Separator className="crucible-dropdown-separator" />}
+                {groupIdx > 0 && <DropdownMenu.Separator className="forge-dropdown-separator" />}
                 {groupName && (
-                  <DropdownMenu.Label className="crucible-dropdown-label">
+                  <DropdownMenu.Label className="forge-dropdown-label">
                     {groupName}
                   </DropdownMenu.Label>
                 )}
@@ -115,7 +115,7 @@ export function DropdownMenuComponent({
                   <DropdownMenu.Item
                     key={item.id}
                     disabled={Boolean(item.disabled)}
-                    className={`crucible-dropdown-item ${item.destructive ? 'is-destructive' : ''}`}
+                    className={`forge-dropdown-item ${item.destructive ? 'is-destructive' : ''}`}
                     onSelect={() => {
                       componentEvents.fireComponentEvent('onSelect', {
                         id: item.id,
@@ -127,7 +127,7 @@ export function DropdownMenuComponent({
                     }}
                   >
                     <span>{item.label}</span>
-                    {item.shortcut && <span className="crucible-dropdown-shortcut">{item.shortcut}</span>}
+                    {item.shortcut && <span className="forge-dropdown-shortcut">{item.shortcut}</span>}
                   </DropdownMenu.Item>
                 ))}
               </React.Fragment>
@@ -153,7 +153,7 @@ export class DropdownMenuMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): DropdownMenuProps {

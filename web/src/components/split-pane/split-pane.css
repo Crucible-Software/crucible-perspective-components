@@ -1,16 +1,16 @@
-.crucible-split-pane {
+.forge-split-pane {
   width: 100%;
   height: 100%;
   min-height: 140px;
   display: flex;
   flex-direction: column;
-  background: var(--crucible-bg);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-bg);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   overflow: hidden;
 }
 
-.crucible-split-group {
+.forge-split-group {
   width: 100%;
   height: 100%;
   flex: 1 1 auto;
@@ -18,39 +18,39 @@
   min-height: 0;
 }
 
-.crucible-split-panel {
+.forge-split-panel {
   display: flex;
   flex-direction: column;
   height: 100%;
   width: 100%;
   min-width: 0;
   min-height: 0;
-  background: var(--crucible-surface);
+  background: var(--forge-surface);
   overflow: hidden;
 }
 
-.crucible-split-panel-header {
+.forge-split-panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  border-bottom: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-2);
+  border-bottom: 1px solid var(--forge-border);
+  background: var(--forge-surface-2);
   font-size: 12px;
   font-weight: 600;
-  color: var(--crucible-text);
+  color: var(--forge-text);
   flex: 0 0 auto;
 }
 
-.crucible-split-panel-size {
+.forge-split-panel-size {
   font-size: 11px;
   font-weight: 500;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.crucible-split-panel-body {
+.forge-split-panel-body {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
@@ -58,50 +58,50 @@
   position: relative;
 }
 
-.crucible-split-separator {
+.forge-split-separator {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--crucible-border);
+  background: var(--forge-border);
   transition: background-color 120ms ease;
   outline: none;
   flex: 0 0 auto;
 }
 
-.crucible-split-separator[data-orientation='horizontal'],
-.crucible-split-separator-horizontal {
+.forge-split-separator[data-orientation='horizontal'],
+.forge-split-separator-horizontal {
   width: 6px;
   cursor: col-resize;
 }
 
-.crucible-split-separator[data-orientation='vertical'],
-.crucible-split-separator-vertical {
+.forge-split-separator[data-orientation='vertical'],
+.forge-split-separator-vertical {
   height: 6px;
   cursor: row-resize;
 }
 
-.crucible-split-separator:hover,
-.crucible-split-separator:focus-visible,
-.crucible-split-separator[data-separator='active'] {
-  background: var(--crucible-accent);
+.forge-split-separator:hover,
+.forge-split-separator:focus-visible,
+.forge-split-separator[data-separator='active'] {
+  background: var(--forge-accent);
 }
 
-.crucible-split-grip {
+.forge-split-grip {
   width: 2px;
   height: 22px;
   border-radius: 999px;
-  background: var(--crucible-text-muted);
+  background: var(--forge-text-muted);
   opacity: 0.6;
 }
 
-.crucible-split-separator-vertical .crucible-split-grip {
+.forge-split-separator-vertical .forge-split-grip {
   width: 22px;
   height: 2px;
 }
 
-.crucible-split-separator:hover .crucible-split-grip,
-.crucible-split-separator:focus-visible .crucible-split-grip {
+.forge-split-separator:hover .forge-split-grip,
+.forge-split-separator:focus-visible .forge-split-grip {
   background: #ffffff;
   opacity: 0.95;
 }

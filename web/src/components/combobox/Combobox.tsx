@@ -10,9 +10,9 @@ import {
 import { Check, ChevronsUpDown, Plus, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './combobox.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const COMBOBOX_COMPONENT_TYPE = 'crucible.ui.combobox'
+export const COMBOBOX_COMPONENT_TYPE = 'forge.ui.combobox'
 
 export interface ComboboxOption {
   value: string
@@ -90,7 +90,7 @@ export function ComboboxComponent({
     })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     open: () => setOpen(true),
     close: () => setOpen(false),
     clear: () => commitValues([]),
@@ -147,21 +147,21 @@ export function ComboboxComponent({
   }
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-combobox'] })} ref={rootRef} data-testid="crucible-combobox">
+    <div {...emit({ classes: ['forge-root', 'forge-combobox'] })} ref={rootRef} data-testid="forge-combobox">
       <button
         type="button"
-        className="crucible-combobox-trigger"
+        className="forge-combobox-trigger"
         disabled={props.disabled}
         aria-expanded={open}
-        data-testid="crucible-combobox-trigger"
+        data-testid="forge-combobox-trigger"
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="crucible-combobox-tags">
+        <span className="forge-combobox-tags">
           {selected.length === 0 ? (
-            <span style={{ color: 'var(--crucible-text-muted)' }}>{props.placeholder}</span>
+            <span style={{ color: 'var(--forge-text-muted)' }}>{props.placeholder}</span>
           ) : props.multiple ? (
             selected.map((v) => (
-              <span key={v} className="crucible-combobox-tag">
+              <span key={v} className="forge-combobox-tag">
                 {optionMap.get(v)?.label ?? v}
                 <X
                   size={11}
@@ -201,12 +201,12 @@ export function ComboboxComponent({
       </button>
 
       {open && (
-        <div className="crucible-combobox-popover" role="listbox">
+        <div className="forge-combobox-popover" role="listbox">
           {props.searchable && (
-            <div className="crucible-combobox-search">
+            <div className="forge-combobox-search">
               <input
                 type="text"
-                className="crucible-input"
+                className="forge-input"
                 placeholder="Search..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -219,9 +219,9 @@ export function ComboboxComponent({
             </div>
           )}
 
-          <div className="crucible-combobox-list">
+          <div className="forge-combobox-list">
             {canCreate && (
-              <button type="button" className="crucible-combobox-item" onClick={handleCreate}>
+              <button type="button" className="forge-combobox-item" onClick={handleCreate}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Plus size={13} /> Create &ldquo;{query.trim()}&rdquo;
                 </span>
@@ -229,13 +229,13 @@ export function ComboboxComponent({
             )}
 
             {filtered.length === 0 && !canCreate ? (
-              <div style={{ padding: 12, textAlign: 'center', fontSize: 12, color: 'var(--crucible-text-muted)' }}>
+              <div style={{ padding: 12, textAlign: 'center', fontSize: 12, color: 'var(--forge-text-muted)' }}>
                 {props.emptyText || 'No results found.'}
               </div>
             ) : (
               grouped.map(([groupName, groupOpts]) => (
                 <div key={groupName || '__default'}>
-                  {groupName && <div className="crucible-combobox-group-label">{groupName}</div>}
+                  {groupName && <div className="forge-combobox-group-label">{groupName}</div>}
                   {groupOpts.map((opt) => {
                     const isSel = selectedSet.has(opt.value)
                     return (
@@ -243,13 +243,13 @@ export function ComboboxComponent({
                         key={opt.value}
                         type="button"
                         disabled={Boolean(opt.disabled)}
-                        className={`crucible-combobox-item ${isSel ? 'selected' : ''}`}
+                        className={`forge-combobox-item ${isSel ? 'selected' : ''}`}
                         onClick={() => handleToggle(opt.value)}
                       >
                         <div>
                           <div>{opt.label}</div>
                           {opt.subtitle && (
-                            <div style={{ fontSize: 11, color: 'var(--crucible-text-muted)' }}>
+                            <div style={{ fontSize: 11, color: 'var(--forge-text-muted)' }}>
                               {opt.subtitle}
                             </div>
                           )}
@@ -282,7 +282,7 @@ export class ComboboxMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): ComboboxProps {

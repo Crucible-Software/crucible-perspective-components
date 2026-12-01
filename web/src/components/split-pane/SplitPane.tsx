@@ -11,9 +11,9 @@ import { Group, Layout, Panel, Separator, useGroupRef } from 'react-resizable-pa
 import '@/shared/theme.css'
 import './split-pane.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const SPLIT_PANE_COMPONENT_TYPE = 'crucible.ui.split-pane'
+export const SPLIT_PANE_COMPONENT_TYPE = 'forge.ui.split-pane'
 
 export interface SplitPanePanelConfig {
   id: string
@@ -75,7 +75,7 @@ export function SplitPaneComponent({
   }, [props.panels])
 
   const groupRef = useGroupRef()
-  const storageKey = props.autoSaveId ? `crucible-split-pane:${props.autoSaveId}` : ''
+  const storageKey = props.autoSaveId ? `forge-split-pane:${props.autoSaveId}` : ''
 
   const [sizes, setSizes] = useState<number[]>(() => {
     if (storageKey && typeof window !== 'undefined') {
@@ -138,7 +138,7 @@ export function SplitPaneComponent({
     [componentEvents, panels, storageKey],
   )
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     getSizes: () => {
       const currentLayout = groupRef.current?.getLayout?.()
       if (currentLayout) {
@@ -167,9 +167,9 @@ export function SplitPaneComponent({
   const showHeaders = props.showPanelHeaders !== false
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-split-pane'] })} data-testid="crucible-split-pane">
+    <div {...emit({ classes: ['forge-root', 'forge-split-pane'] })} data-testid="forge-split-pane">
       <Group
-        className="crucible-split-group"
+        className="forge-split-group"
         orientation={orientation}
         groupRef={groupRef}
         defaultLayout={defaultLayout}
@@ -181,10 +181,10 @@ export function SplitPaneComponent({
             <React.Fragment key={panel.id}>
               {idx > 0 && (
                 <Separator
-                  className={`crucible-split-separator crucible-split-separator-${orientation}`}
+                  className={`forge-split-separator forge-split-separator-${orientation}`}
                   aria-label={`Resize ${panels[idx - 1]?.title || panels[idx - 1]?.id} and ${panel.title || panel.id}`}
                 >
-                  <span className="crucible-split-grip" />
+                  <span className="forge-split-grip" />
                 </Separator>
               )}
               <Panel
@@ -194,16 +194,16 @@ export function SplitPaneComponent({
                 maxSize={toSizeString(panel.maxSize)}
                 collapsible={Boolean(panel.collapsible)}
               >
-                <div className="crucible-split-panel" data-panel-id={panel.id}>
+                <div className="forge-split-panel" data-panel-id={panel.id}>
                   {showHeaders && (
-                    <div className="crucible-split-panel-header">
+                    <div className="forge-split-panel-header">
                       <span>{panel.title || panel.id}</span>
                       {typeof currentPct === 'number' && Number.isFinite(currentPct) && (
-                        <span className="crucible-split-panel-size">{Math.round(currentPct)}%</span>
+                        <span className="forge-split-panel-size">{Math.round(currentPct)}%</span>
                       )}
                     </div>
                   )}
-                  <div className="crucible-split-panel-body">
+                  <div className="forge-split-panel-body">
                     <EmbeddedPerspectiveView
                       store={store}
                       viewPath={panel.viewPath || ''}
@@ -235,7 +235,7 @@ export class SplitPaneMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): SplitPaneProps {

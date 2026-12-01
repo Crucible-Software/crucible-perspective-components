@@ -1,60 +1,60 @@
-/* Crucible Perspective Components — Unified shadcn-aligned Design Tokens
+/* Forge UI Kit — Unified shadcn-aligned Design Tokens
  * Maps cleanly to Ignition Perspective's built-in CSS variables with crisp light/dark fallbacks.
  * Zero global CSS reset (no Tailwind Preflight) so native Perspective components stay untouched.
  */
 :root {
-  --crucible-bg: var(--containerRoot, var(--neutral-10, #ffffff));
-  --crucible-surface: var(--neutral-20, #f8fafc);
-  --crucible-surface-elevated: var(--neutral-10, #ffffff);
-  --crucible-surface-hover: var(--neutral-30, #f1f5f9);
-  --crucible-border: var(--border, var(--neutral-40, #cbd5e1));
-  --crucible-border-subtle: var(--neutral-30, #e2e8f0);
-  --crucible-text: var(--neutral-90, #0f172a);
-  --crucible-text-muted: var(--neutral-60, #64748b);
-  --crucible-accent: var(--callToAction, var(--info, #2563eb));
-  --crucible-accent-hover: var(--callToAction--hover, #1d4ed8);
-  --crucible-accent-soft: color-mix(in srgb, var(--crucible-accent) 14%, transparent);
-  --crucible-danger: var(--error, #dc2626);
-  --crucible-danger-soft: color-mix(in srgb, var(--crucible-danger) 14%, transparent);
-  --crucible-warning: var(--warning, #d97706);
-  --crucible-warning-soft: color-mix(in srgb, var(--crucible-warning) 16%, transparent);
-  --crucible-success: var(--qual-good, #16a34a);
-  --crucible-success-soft: color-mix(in srgb, var(--crucible-success) 14%, transparent);
-  --crucible-radius: 6px;
-  --crucible-radius-sm: 4px;
-  --crucible-radius-lg: 10px;
-  --crucible-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
-  --crucible-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
-  --crucible-ring: 0 0 0 2px var(--crucible-accent-soft);
-  --crucible-font: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  --crucible-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --forge-bg: var(--containerRoot, var(--neutral-10, #ffffff));
+  --forge-surface: var(--neutral-20, #f8fafc);
+  --forge-surface-elevated: var(--neutral-10, #ffffff);
+  --forge-surface-hover: var(--neutral-30, #f1f5f9);
+  --forge-border: var(--border, var(--neutral-40, #cbd5e1));
+  --forge-border-subtle: var(--neutral-30, #e2e8f0);
+  --forge-text: var(--neutral-90, #0f172a);
+  --forge-text-muted: var(--neutral-60, #64748b);
+  --forge-accent: var(--callToAction, var(--info, #2563eb));
+  --forge-accent-hover: var(--callToAction--hover, #1d4ed8);
+  --forge-accent-soft: color-mix(in srgb, var(--forge-accent) 14%, transparent);
+  --forge-danger: var(--error, #dc2626);
+  --forge-danger-soft: color-mix(in srgb, var(--forge-danger) 14%, transparent);
+  --forge-warning: var(--warning, #d97706);
+  --forge-warning-soft: color-mix(in srgb, var(--forge-warning) 16%, transparent);
+  --forge-success: var(--qual-good, #16a34a);
+  --forge-success-soft: color-mix(in srgb, var(--forge-success) 14%, transparent);
+  --forge-radius: 6px;
+  --forge-radius-sm: 4px;
+  --forge-radius-lg: 10px;
+  --forge-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+  --forge-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
+  --forge-ring: 0 0 0 2px var(--forge-accent-soft);
+  --forge-font: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --forge-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.crucible-root {
+.forge-root {
   box-sizing: border-box;
-  font-family: var(--crucible-font);
-  color: var(--crucible-text);
+  font-family: var(--forge-font);
+  color: var(--forge-text);
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.crucible-root *,
-.crucible-root *::before,
-.crucible-root *::after {
+.forge-root *,
+.forge-root *::before,
+.forge-root *::after {
   box-sizing: border-box;
 }
 
-.crucible-btn {
+.forge-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 5px 10px;
-  border-radius: var(--crucible-radius-sm);
-  border: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  color: var(--crucible-text);
+  border-radius: var(--forge-radius-sm);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  color: var(--forge-text);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
@@ -62,57 +62,57 @@
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.crucible-btn:hover:not(:disabled) {
-  background: var(--crucible-surface-hover);
-  border-color: var(--crucible-accent);
+.forge-btn:hover:not(:disabled) {
+  background: var(--forge-surface-hover);
+  border-color: var(--forge-accent);
 }
 
-.crucible-btn:disabled {
+.forge-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.crucible-btn-primary {
-  background: var(--crucible-accent);
-  border-color: var(--crucible-accent);
+.forge-btn-primary {
+  background: var(--forge-accent);
+  border-color: var(--forge-accent);
   color: #ffffff;
 }
 
-.crucible-btn-primary:hover:not(:disabled) {
-  background: var(--crucible-accent-hover);
-  border-color: var(--crucible-accent-hover);
+.forge-btn-primary:hover:not(:disabled) {
+  background: var(--forge-accent-hover);
+  border-color: var(--forge-accent-hover);
 }
 
-.crucible-btn-danger {
-  background: var(--crucible-danger);
-  border-color: var(--crucible-danger);
+.forge-btn-danger {
+  background: var(--forge-danger);
+  border-color: var(--forge-danger);
   color: #ffffff;
 }
 
-.crucible-btn-icon {
+.forge-btn-icon {
   padding: 5px;
   width: 28px;
   height: 28px;
 }
 
-.crucible-input {
+.forge-input {
   width: 100%;
   padding: 6px 10px;
-  border-radius: var(--crucible-radius-sm);
-  border: 1px solid var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  color: var(--crucible-text);
+  border-radius: var(--forge-radius-sm);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  color: var(--forge-text);
   font-size: 13px;
   font-family: inherit;
   outline: none;
 }
 
-.crucible-input:focus {
-  border-color: var(--crucible-accent);
-  box-shadow: var(--crucible-ring);
+.forge-input:focus {
+  border-color: var(--forge-accent);
+  box-shadow: var(--forge-ring);
 }
 
-.crucible-badge {
+.forge-badge {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -121,26 +121,26 @@
   font-size: 11px;
   font-weight: 600;
   line-height: 1.3;
-  background: var(--crucible-surface-hover);
-  color: var(--crucible-text);
+  background: var(--forge-surface-hover);
+  color: var(--forge-text);
 }
 
-.crucible-badge-success {
-  background: var(--crucible-success-soft);
-  color: var(--crucible-success);
+.forge-badge-success {
+  background: var(--forge-success-soft);
+  color: var(--forge-success);
 }
 
-.crucible-badge-warning {
-  background: var(--crucible-warning-soft);
-  color: var(--crucible-warning);
+.forge-badge-warning {
+  background: var(--forge-warning-soft);
+  color: var(--forge-warning);
 }
 
-.crucible-badge-danger {
-  background: var(--crucible-danger-soft);
-  color: var(--crucible-danger);
+.forge-badge-danger {
+  background: var(--forge-danger-soft);
+  color: var(--forge-danger);
 }
 
-.crucible-badge-accent {
-  background: var(--crucible-accent-soft);
-  color: var(--crucible-accent);
+.forge-badge-accent {
+  background: var(--forge-accent-soft);
+  color: var(--forge-accent);
 }

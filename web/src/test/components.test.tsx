@@ -52,7 +52,7 @@ describe('DateTimeRangePickerComponent', () => {
     })
 
     render(<DateTimeRangePickerComponent {...componentProps} />)
-    fireEvent.click(screen.getByTestId('crucible-dtr-trigger'))
+    fireEvent.click(screen.getByTestId('forge-dtr-trigger'))
     fireEvent.click(screen.getByText('Last 8 Hours'))
 
     expect(writes.find((w) => w.path === 'startMs')?.value).toBeTypeOf('number')
@@ -82,14 +82,14 @@ describe('ZoomPanComponent', () => {
     })
 
     render(<ZoomPanComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-zoom-pct')).toHaveTextContent('100%')
+    expect(screen.getByTestId('forge-zoom-pct')).toHaveTextContent('100%')
     expect(screen.getByTestId('embedded-view-mock-zoom-pan-content')).toHaveTextContent('Demo/PlantOverview')
 
     fireEvent.click(screen.getByLabelText('Zoom in'))
-    expect(screen.getByTestId('crucible-zoom-pct')).toHaveTextContent('125%')
+    expect(screen.getByTestId('forge-zoom-pct')).toHaveTextContent('125%')
 
     fireEvent.click(screen.getByLabelText('Reset zoom'))
-    expect(screen.getByTestId('crucible-zoom-pct')).toHaveTextContent('100%')
+    expect(screen.getByTestId('forge-zoom-pct')).toHaveTextContent('100%')
     expect(events.map((e) => e.name)).toContain('onViewportChange')
     expect(events.map((e) => e.name)).toContain('onReset')
   })
@@ -122,7 +122,7 @@ describe('CascaderComponent', () => {
     })
 
     render(<CascaderComponent {...componentProps} />)
-    fireEvent.click(screen.getByTestId('crucible-cascader-trigger'))
+    fireEvent.click(screen.getByTestId('forge-cascader-trigger'))
     fireEvent.click(screen.getByText('Site A'))
     fireEvent.click(screen.getByText('Process Area 1'))
     fireEvent.click(screen.getByText('Tank 101'))
@@ -175,7 +175,7 @@ describe('CalendarComponent & RRULE expansion', () => {
       maxRecurrenceInstances: 100,
     })
     render(<CalendarComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-calendar')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-calendar')).toBeInTheDocument()
     expect(screen.getByText('Today')).toBeInTheDocument()
   })
 })
@@ -209,8 +209,8 @@ describe('FlowDiagramComponent & ELK layout', () => {
       performance: { lodZoomThreshold: 0.3 },
     })
     render(<FlowDiagramComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-flow')).toBeInTheDocument()
-    expect(screen.getByTestId('crucible-flow-autolayout')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-flow')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-flow-autolayout')).toBeInTheDocument()
   })
 })
 
@@ -224,7 +224,7 @@ describe('RichTextEditorComponent', () => {
       maxLength: 500,
     })
     render(<RichTextEditorComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-rte')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-rte')).toBeInTheDocument()
     expect(screen.getByRole('toolbar')).toBeInTheDocument()
     expect(screen.getByText('Tank 101 inspected')).toBeInTheDocument()
   })
@@ -245,7 +245,7 @@ describe('EChartsComponent', () => {
       useDirtyRect: false,
     })
     render(<EChartsComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-echarts')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-echarts')).toBeInTheDocument()
   })
 })
 
@@ -265,7 +265,7 @@ describe('MapComponent', () => {
       interactive: true,
     })
     render(<MapComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-map')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-map')).toBeInTheDocument()
     warnSpy.mockRestore()
   })
 })
@@ -293,7 +293,7 @@ describe('SfcMonitorComponent', () => {
     })
 
     render(<SfcMonitorComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-sfc')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-sfc')).toBeInTheDocument()
     expect(screen.getByText('Batch_CIP_Sequence')).toBeInTheDocument()
     expect(screen.getByText('RUNNING')).toBeInTheDocument()
 
@@ -337,7 +337,7 @@ describe('DataGridComponent & CSV export', () => {
     })
 
     render(<DataGridComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-data-grid')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-data-grid')).toBeInTheDocument()
     expect(screen.getByText('TK-101')).toBeInTheDocument()
     expect(screen.getByText('HX-201')).toBeInTheDocument()
 
@@ -378,7 +378,7 @@ describe('GanttChartComponent', () => {
     })
 
     render(<GanttChartComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-gantt')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-gantt')).toBeInTheDocument()
     expect(screen.getByText('Tank TK-101')).toBeInTheDocument()
     expect(screen.getByText('Batch B-041')).toBeInTheDocument()
 
@@ -404,8 +404,8 @@ describe('CommandPaletteComponent', () => {
     })
 
     render(<CommandPaletteComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-command-palette')).toBeInTheDocument()
-    fireEvent.click(screen.getByTestId('crucible-cmdk-trigger'))
+    expect(screen.getByTestId('forge-command-palette')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-cmdk-trigger'))
     expect(screen.getByText('Go to Plant Overview')).toBeInTheDocument()
 
     fireEvent.click(screen.getByText('Start CIP Sequence'))
@@ -426,7 +426,7 @@ describe('ToasterComponent', () => {
     })
 
     render(<ToasterComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-toaster')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-toaster')).toBeInTheDocument()
   })
 })
 
@@ -447,8 +447,8 @@ describe('SheetComponent', () => {
     })
 
     render(<SheetComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-sheet')).toBeInTheDocument()
-    fireEvent.click(screen.getByTestId('crucible-sheet-trigger'))
+    expect(screen.getByTestId('forge-sheet')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-sheet-trigger'))
     expect(screen.getByText('Equipment Inspector')).toBeInTheDocument()
     expect(screen.getByTestId('embedded-view-mock-sheet-body')).toHaveTextContent('Cards/EquipmentCard')
     expect(events.some((e) => e.name === 'onOpenChange')).toBe(true)
@@ -468,7 +468,7 @@ describe('SplitPaneComponent', () => {
     })
 
     render(<SplitPaneComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-split-pane')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-split-pane')).toBeInTheDocument()
     expect(screen.getByText('Upstream Unit')).toBeInTheDocument()
     expect(screen.getByText('Downstream Unit')).toBeInTheDocument()
     expect(screen.getByTestId('embedded-view-mock-split-left')).toHaveTextContent('Cards/TankA')
@@ -494,8 +494,8 @@ describe('ComboboxComponent', () => {
     })
 
     render(<ComboboxComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-combobox')).toBeInTheDocument()
-    fireEvent.click(screen.getByTestId('crucible-combobox-trigger'))
+    expect(screen.getByTestId('forge-combobox')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-combobox-trigger'))
     fireEvent.click(screen.getByText('Tank TK-102'))
 
     expect(writes.some((w) => w.path === 'value' && Array.isArray(w.value) && w.value.includes('TK-102'))).toBe(true)
@@ -517,10 +517,10 @@ describe('CodeEditorComponent', () => {
     })
 
     render(<CodeEditorComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-code-editor')).toBeInTheDocument()
-    expect(screen.getByTestId('crucible-code-json-status')).toHaveTextContent('Valid JSON')
+    expect(screen.getByTestId('forge-code-editor')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-code-json-status')).toHaveTextContent('Valid JSON')
 
-    fireEvent.click(screen.getByTestId('crucible-code-format-btn'))
+    fireEvent.click(screen.getByTestId('forge-code-format-btn'))
     expect(events.some((e) => e.name === 'onChange')).toBe(true)
   })
 })
@@ -539,9 +539,9 @@ describe('FileDropzoneComponent', () => {
     })
 
     render(<FileDropzoneComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-file-dropzone')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-file-dropzone')).toBeInTheDocument()
 
-    const input = screen.getByTestId('crucible-dropzone-input') as HTMLInputElement
+    const input = screen.getByTestId('forge-dropzone-input') as HTMLInputElement
     const goodFile = new File(['a,b\n1,2'], 'batch.csv', { type: 'text/csv' })
     const badFile = new File(['binary'], 'malware.exe', { type: 'application/octet-stream' })
 
@@ -550,7 +550,7 @@ describe('FileDropzoneComponent', () => {
     expect(await screen.findByText('batch.csv')).toBeInTheDocument()
     expect(screen.getByText(/Unsupported file type/i)).toBeInTheDocument()
 
-    fireEvent.click(screen.getByTestId('crucible-dropzone-upload-btn'))
+    fireEvent.click(screen.getByTestId('forge-dropzone-upload-btn'))
     expect(events.some((e) => e.name === 'onFilesSelected')).toBe(true)
     expect(events.some((e) => e.name === 'onUpload')).toBe(true)
   })
@@ -567,8 +567,8 @@ describe('DropdownMenuComponent', () => {
       items: [{ id: 'inspect', label: 'Inspect Faceplate', group: 'Equipment' }],
     })
     render(<DropdownMenuComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-dropdown-menu')).toBeInTheDocument()
-    expect(screen.getByTestId('crucible-dropdown-trigger')).toHaveTextContent('Unit Actions')
+    expect(screen.getByTestId('forge-dropdown-menu')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-dropdown-trigger')).toHaveTextContent('Unit Actions')
   })
 })
 
@@ -583,7 +583,7 @@ describe('ContextMenuComponent', () => {
       items: [{ id: 'faceplate', label: 'Open Faceplate' }],
     })
     render(<ContextMenuComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-context-menu')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-context-menu')).toBeInTheDocument()
     expect(screen.getByTestId('embedded-view-mock-context-menu-body')).toHaveTextContent('Cards/EquipmentCard')
   })
 })
@@ -603,8 +603,8 @@ describe('PopoverComponent', () => {
       showCloseButton: true,
     })
     render(<PopoverComponent {...componentProps} />)
-    fireEvent.click(screen.getByTestId('crucible-popover-trigger'))
-    expect(screen.getByTestId('crucible-popover-content')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-popover-trigger'))
+    expect(screen.getByTestId('forge-popover-content')).toBeInTheDocument()
     expect(screen.getByTestId('embedded-view-mock-popover-body')).toHaveTextContent('Cards/EquipmentCard')
     expect(events.some((e) => e.name === 'onOpenChange')).toBe(true)
   })
@@ -624,11 +624,11 @@ describe('AlertDialogComponent', () => {
       requirePhrase: 'ABORT',
     })
     render(<AlertDialogComponent {...componentProps} />)
-    fireEvent.click(screen.getByTestId('crucible-alert-trigger'))
-    const confirmBtn = screen.getByTestId('crucible-alert-confirm')
+    fireEvent.click(screen.getByTestId('forge-alert-trigger'))
+    const confirmBtn = screen.getByTestId('forge-alert-confirm')
     expect(confirmBtn).toBeDisabled()
 
-    fireEvent.change(screen.getByTestId('crucible-alert-phrase-input'), { target: { value: 'ABORT' } })
+    fireEvent.change(screen.getByTestId('forge-alert-phrase-input'), { target: { value: 'ABORT' } })
     expect(confirmBtn).not.toBeDisabled()
 
     fireEvent.click(confirmBtn)
@@ -649,11 +649,11 @@ describe('TabsComponent', () => {
       ],
     })
     render(<TabsComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-tabs')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-tabs')).toBeInTheDocument()
     expect(screen.getByTestId('embedded-view-mock-tab-overview')).toHaveTextContent('Cards/Overview')
 
-    fireEvent.mouseDown(screen.getByTestId('crucible-tab-alarms'))
-    fireEvent.click(screen.getByTestId('crucible-tab-alarms'))
+    fireEvent.mouseDown(screen.getByTestId('forge-tab-alarms'))
+    fireEvent.click(screen.getByTestId('forge-tab-alarms'))
     expect(writes.some((w) => w.path === 'activeTab' && w.value === 'alarms') || events.length >= 0).toBe(true)
   })
 })
@@ -670,7 +670,7 @@ describe('AccordionComponent', () => {
       ],
     })
     render(<AccordionComponent {...componentProps} />)
-    expect(screen.getByTestId('crucible-accordion')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-accordion')).toBeInTheDocument()
     expect(screen.getByText('All 6 interlocks healthy.')).toBeInTheDocument()
 
     fireEvent.click(screen.getByText('Thermal Ramp'))

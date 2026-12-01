@@ -10,9 +10,9 @@ import {
 import { FileText, Trash2, UploadCloud, X } from 'lucide-react'
 import '@/shared/theme.css'
 import './file-dropzone.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const FILE_DROPZONE_COMPONENT_TYPE = 'crucible.ui.file-dropzone'
+export const FILE_DROPZONE_COMPONENT_TYPE = 'forge.ui.file-dropzone'
 
 export type FileReadMode = 'base64' | 'text' | 'metadata'
 
@@ -232,7 +232,7 @@ export function FileDropzoneComponent({
     })
   }, [componentEvents])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     clear: () => {
       handleClear()
       return true
@@ -241,11 +241,11 @@ export function FileDropzoneComponent({
   }))
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-dropzone'] })} data-testid="crucible-file-dropzone">
+    <div {...emit({ classes: ['forge-root', 'forge-dropzone'] })} data-testid="forge-file-dropzone">
       <div
         role="button"
         tabIndex={props.disabled ? -1 : 0}
-        className={`crucible-dropzone-target ${dragging ? 'is-dragging' : ''} ${
+        className={`forge-dropzone-target ${dragging ? 'is-dragging' : ''} ${
           props.disabled ? 'is-disabled' : ''
         }`}
         onClick={() => !props.disabled && inputRef.current?.click()}
@@ -267,13 +267,13 @@ export function FileDropzoneComponent({
             void processFileList(e.dataTransfer.files)
           }
         }}
-        data-testid="crucible-dropzone-target"
+        data-testid="forge-dropzone-target"
       >
-        <UploadCloud size={24} className="crucible-dropzone-icon" />
-        <div className="crucible-dropzone-title">
+        <UploadCloud size={24} className="forge-dropzone-icon" />
+        <div className="forge-dropzone-title">
           {props.title || 'Drop files here or click to browse'}
         </div>
-        <div className="crucible-dropzone-subtitle">
+        <div className="forge-dropzone-subtitle">
           {props.subtitle ||
             `Supports ${props.accept || 'all files'} up to ${props.maxFileSizeMb || 10} MB`}
         </div>
@@ -284,7 +284,7 @@ export function FileDropzoneComponent({
           multiple={Boolean(props.multiple)}
           disabled={Boolean(props.disabled)}
           style={{ display: 'none' }}
-          data-testid="crucible-dropzone-input"
+          data-testid="forge-dropzone-input"
           onChange={(e) => {
             if (e.target.files) {
               void processFileList(e.target.files)
@@ -294,7 +294,7 @@ export function FileDropzoneComponent({
       </div>
 
       {rejected.length > 0 && (
-        <div className="crucible-dropzone-errors" role="alert">
+        <div className="forge-dropzone-errors" role="alert">
           {rejected.map((item, idx) => (
             <div key={`${item.name}-${idx}`}>
               <strong>{item.name}</strong>: {item.reason}
@@ -304,27 +304,27 @@ export function FileDropzoneComponent({
       )}
 
       {files.length > 0 && (
-        <div className="crucible-dropzone-list" data-testid="crucible-dropzone-list">
+        <div className="forge-dropzone-list" data-testid="forge-dropzone-list">
           {files.map((entry) => (
-            <div key={entry.id} className="crucible-dropzone-item">
+            <div key={entry.id} className="forge-dropzone-item">
               {entry.previewUrl ? (
-                <img src={entry.previewUrl} alt={entry.name} className="crucible-dropzone-thumb" />
+                <img src={entry.previewUrl} alt={entry.name} className="forge-dropzone-thumb" />
               ) : (
-                <div className="crucible-dropzone-file-icon">
+                <div className="forge-dropzone-file-icon">
                   <FileText size={16} />
                 </div>
               )}
-              <div className="crucible-dropzone-item-meta">
-                <div className="crucible-dropzone-item-name" title={entry.name}>
+              <div className="forge-dropzone-item-meta">
+                <div className="forge-dropzone-item-name" title={entry.name}>
                   {entry.name}
                 </div>
-                <div className="crucible-dropzone-item-info">
+                <div className="forge-dropzone-item-info">
                   {formatBytes(entry.size)} &middot; {entry.type}
                 </div>
               </div>
               <button
                 type="button"
-                className="crucible-dropzone-remove"
+                className="forge-dropzone-remove"
                 aria-label={`Remove ${entry.name}`}
                 onClick={() => handleRemove(entry)}
               >
@@ -336,25 +336,25 @@ export function FileDropzoneComponent({
       )}
 
       {files.length > 0 && (
-        <div className="crucible-dropzone-footer">
-          <span className="crucible-dropzone-count">
+        <div className="forge-dropzone-footer">
+          <span className="forge-dropzone-count">
             {files.length} {files.length === 1 ? 'file' : 'files'} queued
           </span>
-          <div className="crucible-dropzone-footer-actions">
+          <div className="forge-dropzone-footer-actions">
             <button
               type="button"
-              className="crucible-btn"
+              className="forge-btn"
               onClick={handleClear}
-              data-testid="crucible-dropzone-clear-btn"
+              data-testid="forge-dropzone-clear-btn"
             >
               <Trash2 size={13} />
               Clear
             </button>
             <button
               type="button"
-              className="crucible-btn crucible-btn-primary"
+              className="forge-btn forge-btn-primary"
               onClick={handleUpload}
-              data-testid="crucible-dropzone-upload-btn"
+              data-testid="forge-dropzone-upload-btn"
             >
               Upload
             </button>
@@ -379,7 +379,7 @@ export class FileDropzoneMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): FileDropzoneProps {

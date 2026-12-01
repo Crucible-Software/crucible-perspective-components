@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', () => {
+test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
   test('renders all 8 components with zero errors and verifies live interactions', async ({ page }) => {
     const pageErrors: string[] = []
     const consoleErrors: string[] = []
@@ -16,22 +16,22 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
       }
     })
 
-    await page.goto('/data/perspective/client/crucible-showcase/', { waitUntil: 'domcontentloaded' })
+    await page.goto('/data/perspective/client/forge-ui-showcase/', { waitUntil: 'domcontentloaded' })
 
     // Wait for Perspective view header to mount
     await expect(
-      page.getByText('Crucible Perspective Components — 8-Component Live Showcase'),
+      page.getByText('Forge UI Kit — 8-Component Live Showcase'),
     ).toBeVisible({ timeout: 30_000 })
 
     // 1. DateTime Range Picker — open and select a shift preset
-    const dtrTrigger = page.getByTestId('crucible-dtr-trigger')
+    const dtrTrigger = page.getByTestId('forge-dtr-trigger')
     await expect(dtrTrigger).toBeVisible()
     await dtrTrigger.click()
     await page.getByRole('button', { name: 'Last 8 Hours (Shift)' }).click()
     await expect(dtrTrigger).toContainText('→')
 
     // 2. Cascader — navigate Plant 01 -> Process Area 1 -> Tank 101
-    const cascaderTrigger = page.getByTestId('crucible-cascader-trigger')
+    const cascaderTrigger = page.getByTestId('forge-cascader-trigger')
     await expect(cascaderTrigger).toBeVisible()
     await cascaderTrigger.click()
     await page.getByRole('button', { name: 'Plant 01' }).click()
@@ -40,7 +40,7 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     await expect(cascaderTrigger).toContainText('Plant 01 / Process Area 1 / Tank 101')
 
     // 3. ECharts 6 — canvas rendered with non-zero bounding box
-    const echartsEl = page.getByTestId('crucible-echarts')
+    const echartsEl = page.getByTestId('forge-echarts')
     await expect(echartsEl).toBeVisible()
     const canvas = echartsEl.locator('canvas').first()
     await expect(canvas).toBeVisible()
@@ -49,38 +49,38 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     expect(box?.height ?? 0).toBeGreaterThan(100)
 
     // 4. Flow Diagram — standard node + LIVE embedded Perspective View node!
-    const flowEl = page.getByTestId('crucible-flow')
+    const flowEl = page.getByTestId('forge-flow')
     await expect(flowEl).toBeVisible()
     await expect(flowEl.getByText('Feed Pump P-101')).toBeVisible()
-    await expect(flowEl.getByTestId('crucible-flow-pnode-tk-101')).toBeVisible()
+    await expect(flowEl.getByTestId('forge-flow-pnode-tk-101')).toBeVisible()
     await expect(flowEl.getByText('Process Tank TK-101')).toBeVisible({ timeout: 15_000 })
     await expect(flowEl.getByText('RUNNING · 84.2 F')).toBeVisible()
-    await flowEl.getByTestId('crucible-flow-autolayout').click()
+    await flowEl.getByTestId('forge-flow-autolayout').click()
 
     // 5. Zoom & Pan — wraps live Perspective View + zoom controls work
-    const zoomEl = page.getByTestId('crucible-zoompan')
+    const zoomEl = page.getByTestId('forge-zoompan')
     await expect(zoomEl).toBeVisible()
     await expect(zoomEl.getByText('Heat Exchanger HX-201')).toBeVisible({ timeout: 15_000 })
-    await expect(zoomEl.getByTestId('crucible-zoom-pct')).toHaveText('100%')
+    await expect(zoomEl.getByTestId('forge-zoom-pct')).toHaveText('100%')
     await zoomEl.getByRole('button', { name: 'Zoom in' }).click()
-    await expect(zoomEl.getByTestId('crucible-zoom-pct')).toHaveText('115%')
+    await expect(zoomEl.getByTestId('forge-zoom-pct')).toHaveText('115%')
     await zoomEl.getByRole('button', { name: 'Reset zoom' }).click()
-    await expect(zoomEl.getByTestId('crucible-zoom-pct')).toHaveText('100%')
+    await expect(zoomEl.getByTestId('forge-zoom-pct')).toHaveText('100%')
 
     // 6. Calendar — renders with RRULE-expanded Daily CIP Cycle occurrences
-    const calEl = page.getByTestId('crucible-calendar')
+    const calEl = page.getByTestId('forge-calendar')
     await expect(calEl).toBeVisible()
     await expect(calEl.getByText('Daily CIP Cycle').first()).toBeVisible()
     expect(await calEl.getByText('Daily CIP Cycle').count()).toBeGreaterThanOrEqual(3)
 
     // 7. Rich Text Editor — renders TipTap toolbar + editable content
-    const rteEl = page.getByTestId('crucible-rte')
+    const rteEl = page.getByTestId('forge-rte')
     await expect(rteEl).toBeVisible()
     await expect(rteEl.getByRole('toolbar')).toBeVisible()
     await expect(rteEl.getByText('TK-101 pressure steady at 14.8 psi.')).toBeVisible()
 
     // 8. Map (MapLibre GL) — renders map container (WebGL canvas or graceful fallback in headless)
-    const mapEl = page.getByTestId('crucible-map')
+    const mapEl = page.getByTestId('forge-map')
     await expect(mapEl).toBeVisible()
 
     // Capture screenshots across top, middle, and bottom sections of the scrollable Perspective view
@@ -109,34 +109,34 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
       }
     })
 
-    await page.goto('/data/perspective/client/crucible-showcase/v2', { waitUntil: 'domcontentloaded' })
+    await page.goto('/data/perspective/client/forge-ui-showcase/v2', { waitUntil: 'domcontentloaded' })
 
     await expect(
-      page.getByText('Crucible Perspective Components — v0.2 Showcase (SFC, Data Grid, shadcn Overlays & Ops)'),
+      page.getByText('Forge UI Kit — v0.2 Showcase (SFC, Data Grid, shadcn Overlays & Ops)'),
     ).toBeVisible({ timeout: 30_000 })
 
     // 1. Toaster — initial notification visible
-    await expect(page.getByTestId('crucible-toaster')).toBeAttached()
+    await expect(page.getByTestId('forge-toaster')).toBeAttached()
     await expect(page.getByText('Batch B-2026-041 Active')).toBeVisible({ timeout: 10_000 })
 
     // 2. Combobox — open dropdown and select two equipment items
-    const combo = page.getByTestId('crucible-combobox')
+    const combo = page.getByTestId('forge-combobox')
     await expect(combo).toBeVisible()
-    await combo.getByTestId('crucible-combobox-trigger').click()
+    await combo.getByTestId('forge-combobox-trigger').click()
     await page.getByText('Tank TK-101').first().click()
     await page.getByText('Heat Exchanger HX-201').first().click()
     await expect(combo).toContainText('Tank TK-101')
     await page.keyboard.press('Escape')
 
     // 3. Command Palette — open dialog, search, select item
-    const cmdTrigger = page.getByTestId('crucible-cmdk-trigger')
+    const cmdTrigger = page.getByTestId('forge-cmdk-trigger')
     await expect(cmdTrigger).toBeVisible()
     await cmdTrigger.click()
     await expect(page.getByText('Acknowledge Active Alarms')).toBeVisible()
     await page.getByText('Acknowledge Active Alarms').click()
 
     // 4. Sheet — open slide-over drawer and verify live embedded Perspective View renders inside
-    const sheetTrigger = page.getByTestId('crucible-sheet-trigger')
+    const sheetTrigger = page.getByTestId('forge-sheet-trigger')
     await expect(sheetTrigger).toBeVisible()
     await sheetTrigger.click()
     const sheetDialog = page.getByRole('dialog')
@@ -146,14 +146,14 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     await page.keyboard.press('Escape')
 
     // 5. SFC Monitor — header, RUNNING state, active step + inspector
-    const sfcEl = page.getByTestId('crucible-sfc')
+    const sfcEl = page.getByTestId('forge-sfc')
     await sfcEl.scrollIntoViewIfNeeded()
     await expect(sfcEl).toBeVisible()
     await expect(sfcEl.getByText('Batch Transfer SFC')).toBeVisible()
     await expect(sfcEl.getByText('Heat & Agitate').first()).toBeVisible({ timeout: 15_000 })
 
     // 6. Data Grid — search, clear, and expand a row to mount live embedded Perspective View
-    const gridEl = page.getByTestId('crucible-data-grid')
+    const gridEl = page.getByTestId('forge-data-grid')
     await gridEl.scrollIntoViewIfNeeded()
     await expect(gridEl).toBeVisible()
     const searchInput = gridEl.getByPlaceholder(/search/i)
@@ -165,14 +165,14 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     await expect(gridEl.getByText('RUNNING · 84.2 F')).toBeVisible({ timeout: 15_000 })
 
     // 7. Gantt Chart — resources, tasks, and scale switcher
-    const ganttEl = page.getByTestId('crucible-gantt')
+    const ganttEl = page.getByTestId('forge-gantt')
     await ganttEl.scrollIntoViewIfNeeded()
     await expect(ganttEl).toBeVisible()
     await expect(ganttEl.getByText('Batch B-041')).toBeVisible()
     await expect(ganttEl.getByText('CIP Cycle')).toBeVisible()
 
     // 8. Split Pane — renders both resizable panels with live embedded Perspective Views
-    const splitEl = page.getByTestId('crucible-split-pane')
+    const splitEl = page.getByTestId('forge-split-pane')
     await splitEl.scrollIntoViewIfNeeded()
     await expect(splitEl).toBeVisible()
     await expect(splitEl.getByText('Upstream Unit')).toBeVisible()
@@ -181,17 +181,17 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     await expect(splitEl.getByText('Heat Exchanger HX-201')).toBeVisible({ timeout: 15_000 })
 
     // 9. Code Editor — CodeMirror 6 mounts with Valid JSON badge and Format button
-    const editorEl = page.getByTestId('crucible-code-editor')
+    const editorEl = page.getByTestId('forge-code-editor')
     await editorEl.scrollIntoViewIfNeeded()
     await expect(editorEl).toBeVisible()
-    await expect(editorEl.getByTestId('crucible-code-json-status')).toHaveText('Valid JSON')
-    await editorEl.getByTestId('crucible-code-format-btn').click()
+    await expect(editorEl.getByTestId('forge-code-json-status')).toHaveText('Valid JSON')
+    await editorEl.getByTestId('forge-code-format-btn').click()
 
     // 10. File Dropzone — accepts a CSV upload and displays queued file
-    const dropEl = page.getByTestId('crucible-file-dropzone')
+    const dropEl = page.getByTestId('forge-file-dropzone')
     await dropEl.scrollIntoViewIfNeeded()
     await expect(dropEl).toBeVisible()
-    await dropEl.getByTestId('crucible-dropzone-input').setInputFiles({
+    await dropEl.getByTestId('forge-dropzone-input').setInputFiles({
       name: 'batch-report.csv',
       mimeType: 'text/csv',
       buffer: Buffer.from('unit,temp\nTK-101,84.2\n'),
@@ -202,7 +202,7 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
 
-  test('renders all 6 v0.3 shadcn components + auto-loaded cr-* CSS utilities on /v3', async ({ page }) => {
+  test('renders all 6 v0.3 shadcn components + auto-loaded fg-* CSS utilities on /v3', async ({ page }) => {
     const pageErrors: string[] = []
     const consoleErrors: string[] = []
 
@@ -216,62 +216,62 @@ test.describe('Crucible Perspective Components — Live Ignition 8.3 Showcase', 
       }
     })
 
-    await page.goto('/data/perspective/client/crucible-showcase/v3', { waitUntil: 'domcontentloaded' })
+    await page.goto('/data/perspective/client/forge-ui-showcase/v3', { waitUntil: 'domcontentloaded' })
 
     await expect(
-      page.getByText('Crucible Perspective Components — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight cr-* CSS)'),
+      page.getByText('Forge UI Kit — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight fg-* CSS)'),
     ).toBeVisible({ timeout: 30_000 })
 
     // 1. Dropdown Menu — open and select item
-    await page.getByTestId('crucible-dropdown-trigger').click()
-    await expect(page.getByTestId('crucible-dropdown-content')).toBeVisible()
+    await page.getByTestId('forge-dropdown-trigger').click()
+    await expect(page.getByTestId('forge-dropdown-content')).toBeVisible()
     await page.getByRole('menuitem', { name: /Inspect Faceplate/i }).click()
 
     // 2. Popover — open and verify live embedded Perspective View renders inside
-    await page.getByTestId('crucible-popover-trigger').click()
-    const popover = page.getByTestId('crucible-popover-content')
+    await page.getByTestId('forge-popover-trigger').click()
+    const popover = page.getByTestId('forge-popover-content')
     await expect(popover).toBeVisible()
     await expect(popover.getByText('RUNNING · 84.2 F')).toBeVisible({ timeout: 15_000 })
     await page.keyboard.press('Escape')
 
     // 3. Alert Dialog — verify ABORT phrase interlock disables confirm until typed
-    await page.getByTestId('crucible-alert-trigger').click()
-    const confirmBtn = page.getByTestId('crucible-alert-confirm')
+    await page.getByTestId('forge-alert-trigger').click()
+    const confirmBtn = page.getByTestId('forge-alert-confirm')
     await expect(confirmBtn).toBeDisabled()
-    await page.getByTestId('crucible-alert-phrase-input').fill('ABORT')
+    await page.getByTestId('forge-alert-phrase-input').fill('ABORT')
     await expect(confirmBtn).toBeEnabled()
-    await page.getByTestId('crucible-alert-cancel').click()
+    await page.getByTestId('forge-alert-cancel').click()
 
     // 4. Context Menu — right-click wrapped live Perspective View
-    const ctxTrigger = page.getByTestId('crucible-context-trigger')
+    const ctxTrigger = page.getByTestId('forge-context-trigger')
     await expect(ctxTrigger.getByText('Right-Click Tank TK-101')).toBeVisible({ timeout: 15_000 })
     await ctxTrigger.click({ button: 'right' })
-    await expect(page.getByTestId('crucible-context-content')).toBeVisible()
+    await expect(page.getByTestId('forge-context-content')).toBeVisible()
     await page.getByRole('menuitem', { name: /Open Faceplate/i }).click()
 
     // 5. Tabs — verify embedded View on tab 1 and switch to tab 2 live embedded View
-    const tabsEl = page.getByTestId('crucible-tabs')
+    const tabsEl = page.getByTestId('forge-tabs')
     await expect(tabsEl.getByText('Process Tank TK-101')).toBeVisible({ timeout: 15_000 })
-    await page.getByTestId('crucible-tab-exchanger').click()
+    await page.getByTestId('forge-tab-exchanger').click()
     await expect(tabsEl.getByText('Heat Exchanger HX-201')).toBeVisible({ timeout: 15_000 })
 
     // 6. Accordion — expand Phase 2 live embedded Perspective View
-    const accEl = page.getByTestId('crucible-accordion')
+    const accEl = page.getByTestId('forge-accordion')
     await accEl.getByText('Phase 2 — Live Equipment Card').click()
     await expect(accEl.getByText('RUNNING · 148.6 F')).toBeVisible({ timeout: 15_000 })
 
-    // 7. Auto-loaded Zero-Preflight cr-* Utility CSS on NATIVE Perspective components (no stylesheet.css!)
-    const badgeEl = page.locator('.psc-cr-badge-success').first()
+    // 7. Auto-loaded Zero-Preflight fg-* Utility CSS on NATIVE Perspective components (no stylesheet.css!)
+    const badgeEl = page.locator('.psc-fg-badge-success').first()
     await expect(badgeEl).toBeVisible()
     const badgeRadius = await badgeEl.evaluate((el) => window.getComputedStyle(el).borderRadius)
     expect(badgeRadius).toBe('9999px')
 
-    const cardEl = page.locator('.psc-cr-card').first()
+    const cardEl = page.locator('.psc-fg-card').first()
     await expect(cardEl).toBeVisible()
     const cardRadius = await cardEl.evaluate((el) => window.getComputedStyle(el).borderRadius)
     expect(cardRadius).toBe('8px')
 
-    // 8. Live Ignition Perspective dark theme switch — verify .psc-cr-card follows Ignition's --neutral-10 dark var
+    // 8. Live Ignition Perspective dark theme switch — verify .psc-fg-card follows Ignition's --neutral-10 dark var
     const lightBg = await cardEl.evaluate((el) => window.getComputedStyle(el).backgroundColor)
     await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
     await expect

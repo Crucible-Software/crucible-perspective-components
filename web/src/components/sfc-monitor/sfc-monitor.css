@@ -1,28 +1,28 @@
 @import '@xyflow/react/dist/style.css';
 
-.crucible-sfc {
+.forge-sfc {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
   min-height: 360px;
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
-  background: var(--crucible-surface-elevated);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
+  background: var(--forge-surface-elevated);
   overflow: hidden;
 }
 
-.crucible-sfc-header {
+.forge-sfc-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--crucible-border-subtle);
-  background: var(--crucible-surface);
+  border-bottom: 1px solid var(--forge-border-subtle);
+  background: var(--forge-surface);
 }
 
-.crucible-sfc-title {
+.forge-sfc-title {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -30,30 +30,30 @@
   font-weight: 700;
 }
 
-.crucible-sfc-actions {
+.forge-sfc-actions {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.crucible-sfc-body {
+.forge-sfc-body {
   display: flex;
   flex: 1;
   min-height: 0;
   position: relative;
 }
 
-.crucible-sfc-canvas {
+.forge-sfc-canvas {
   flex: 1;
   min-width: 0;
   height: 100%;
-  background: var(--crucible-surface);
+  background: var(--forge-surface);
 }
 
-.crucible-sfc-inspector {
+.forge-sfc-inspector {
   width: 260px;
-  border-left: 1px solid var(--crucible-border-subtle);
-  background: var(--crucible-surface-elevated);
+  border-left: 1px solid var(--forge-border-subtle);
+  background: var(--forge-surface-elevated);
   padding: 12px;
   overflow-y: auto;
   display: flex;
@@ -62,52 +62,52 @@
   font-size: 12px;
 }
 
-.crucible-sfc-section-title {
+.forge-sfc-section-title {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--crucible-text-muted);
+  color: var(--forge-text-muted);
   margin-bottom: 4px;
 }
 
-.crucible-sfc-kv {
+.forge-sfc-kv {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 4px 8px;
-  font-family: var(--crucible-font-mono);
+  font-family: var(--forge-font-mono);
   font-size: 11px;
 }
 
 /* IEC 61131-3 / Ignition SFC Node Shapes */
-.crucible-sfc-node {
+.forge-sfc-node {
   min-width: 150px;
   padding: 8px 12px;
-  border-radius: var(--crucible-radius);
-  border: 2px solid var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  color: var(--crucible-text);
+  border-radius: var(--forge-radius);
+  border: 2px solid var(--forge-border);
+  background: var(--forge-surface-elevated);
+  color: var(--forge-text);
   font-size: 12px;
   text-align: center;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-.crucible-sfc-node.type-begin,
-.crucible-sfc-node.type-end {
+.forge-sfc-node.type-begin,
+.forge-sfc-node.type-end {
   min-width: 100px;
   border-radius: 999px;
   font-weight: 700;
-  background: var(--crucible-surface);
+  background: var(--forge-surface);
 }
 
-.crucible-sfc-node.type-enclosing {
-  outline: 2px solid var(--crucible-border);
+.forge-sfc-node.type-enclosing {
+  outline: 2px solid var(--forge-border);
   outline-offset: -5px;
   padding: 10px 14px;
 }
 
-.crucible-sfc-node.type-transition {
+.forge-sfc-node.type-transition {
   min-width: 140px;
   padding: 4px 10px;
   border: none;
@@ -115,62 +115,62 @@
   box-shadow: none;
 }
 
-.crucible-sfc-trans-bar {
+.forge-sfc-trans-bar {
   height: 4px;
   width: 64px;
   margin: 0 auto 4px;
   border-radius: 2px;
-  background: var(--crucible-text-muted);
+  background: var(--forge-text-muted);
 }
 
-.crucible-sfc-trans-bar.true {
-  background: var(--crucible-success);
+.forge-sfc-trans-bar.true {
+  background: var(--forge-success);
 }
 
-.crucible-sfc-trans-bar.false {
-  background: var(--crucible-warning);
+.forge-sfc-trans-bar.false {
+  background: var(--forge-warning);
 }
 
-.crucible-sfc-node.type-parallel-start,
-.crucible-sfc-node.type-parallel-end {
+.forge-sfc-node.type-parallel-start,
+.forge-sfc-node.type-parallel-end {
   min-width: 180px;
   padding: 4px 0;
   border: none;
-  border-top: 3px solid var(--crucible-text);
-  border-bottom: 3px solid var(--crucible-text);
+  border-top: 3px solid var(--forge-text);
+  border-bottom: 3px solid var(--forge-text);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   height: 10px;
 }
 
-.crucible-sfc-node.state-active {
-  border-color: var(--crucible-success);
-  background: var(--crucible-success-soft);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--crucible-success) 25%, transparent);
+.forge-sfc-node.state-active {
+  border-color: var(--forge-success);
+  background: var(--forge-success-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--forge-success) 25%, transparent);
 }
 
-.crucible-sfc-node.state-completed {
-  border-color: var(--crucible-accent);
+.forge-sfc-node.state-completed {
+  border-color: var(--forge-accent);
 }
 
-.crucible-sfc-node.state-paused {
-  border-color: var(--crucible-warning);
-  background: var(--crucible-warning-soft);
+.forge-sfc-node.state-paused {
+  border-color: var(--forge-warning);
+  background: var(--forge-warning-soft);
 }
 
-.crucible-sfc-node.state-faulted {
-  border-color: var(--crucible-danger);
-  background: var(--crucible-danger-soft);
+.forge-sfc-node.state-faulted {
+  border-color: var(--forge-danger);
+  background: var(--forge-danger-soft);
 }
 
-.crucible-sfc-node-meta {
+.forge-sfc-node-meta {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   margin-top: 4px;
   font-size: 10px;
-  font-family: var(--crucible-font-mono);
-  color: var(--crucible-text-muted);
+  font-family: var(--forge-font-mono);
+  color: var(--forge-text-muted);
 }

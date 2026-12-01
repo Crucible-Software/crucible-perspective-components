@@ -6,6 +6,6 @@ pluginManagement {
     }
 }
 
-rootProject.name = "crucible-perspective-components"
+rootProject.name = "forge-ui-kit"
 
 include(":common", ":gateway", ":designer", ":web")

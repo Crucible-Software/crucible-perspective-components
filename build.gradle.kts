@@ -9,8 +9,8 @@ plugins {
 }
 
 allprojects {
-    group = "com.crucible.perspective.components"
-    version = providers.gradleProperty("moduleVersion").getOrElse("0.3.0")
+    group = "io.forgeui.perspective"
+    version = providers.gradleProperty("moduleVersion").getOrElse("0.4.0")
 }
 
 subprojects {
@@ -42,15 +42,15 @@ subprojects {
 }
 
 ignitionModule {
-    name.set("Crucible Perspective Components")
-    fileName.set("Crucible-Perspective-Components-Ignition83-${project.version}.modl")
-    id.set("com.crucible.perspective.components")
+    name.set("Forge UI Kit")
+    fileName.set("Forge-UI-Kit-Ignition83-${project.version}.modl")
+    id.set("io.forgeui.perspective")
     moduleVersion.set(project.version.toString())
     moduleDescription.set(
         "Open-source 24-component UI suite for Ignition 8.3 Perspective: SFC Monitor, Data Grid, " +
             "Gantt, shadcn/Radix Overlays & Menus (Command Palette, Toaster, Sheet, Split Pane, Combobox, " +
             "Dropdown Menu, Context Menu, Popover, Alert Dialog, Tabs, Accordion), CodeMirror 6, File Dropzone, " +
-            "Flow Diagram, Zoom & Pan, Calendar, Cascader, DateTime Range Picker, ECharts 6, TipTap, MapLibre GL & zero-preflight cr-* utilities."
+            "Flow Diagram, Zoom & Pan, Calendar, Cascader, DateTime Range Picker, ECharts 6, TipTap, MapLibre GL & zero-preflight fg-* utilities."
     )
     requiredIgnitionVersion.set(libs.versions.ignition)
     license.set("license.html")
@@ -74,8 +74,8 @@ ignitionModule {
 
     hooks.putAll(
         mapOf(
-            "com.crucible.perspective.components.gateway.CrucibleGatewayHook" to "G",
-            "com.crucible.perspective.components.designer.CrucibleDesignerHook" to "D",
+            "io.forgeui.perspective.gateway.ForgeGatewayHook" to "G",
+            "io.forgeui.perspective.designer.ForgeDesignerHook" to "D",
         ),
     )
 

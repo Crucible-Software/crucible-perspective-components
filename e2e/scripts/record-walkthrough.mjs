@@ -28,28 +28,28 @@ const context = await browser.newContext({
 const page = await context.newPage()
 
 try {
-  await page.goto(`${baseUrl}/data/perspective/client/crucible-showcase/`, {
+  await page.goto(`${baseUrl}/data/perspective/client/forge-ui-showcase/`, {
     waitUntil: 'domcontentloaded',
   })
 
   await page
-    .getByText('Crucible Perspective Components — 8-Component Live Showcase')
+    .getByText('Forge UI Kit — 8-Component Live Showcase')
     .waitFor({ state: 'visible', timeout: 30_000 })
 
   // Wait for embedded Perspective Views inside Flow + ZoomPan to mount cleanly
-  await page.getByTestId('crucible-flow').getByText('Process Tank TK-101').waitFor({ state: 'visible', timeout: 15_000 })
-  await page.getByTestId('crucible-zoompan').getByText('Heat Exchanger HX-201').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-flow').getByText('Process Tank TK-101').waitFor({ state: 'visible', timeout: 15_000 })
+  await page.getByTestId('forge-zoompan').getByText('Heat Exchanger HX-201').waitFor({ state: 'visible', timeout: 15_000 })
   await pause(700)
 
   // 1. DateTime Range Picker — open dual calendar + presets, pick Last 8 Hours (Shift)
-  const dtr = page.getByTestId('crucible-dtr-trigger')
+  const dtr = page.getByTestId('forge-dtr-trigger')
   await dtr.click()
   await pause(900)
   await page.getByRole('button', { name: 'Last 8 Hours (Shift)' }).click()
   await pause(600)
 
   // 2. Cascader — drill Plant 01 -> Process Area 1 -> Tank 101
-  const cascader = page.getByTestId('crucible-cascader-trigger')
+  const cascader = page.getByTestId('forge-cascader-trigger')
   await cascader.click()
   await pause(450)
   await page.getByRole('button', { name: 'Plant 01' }).click()
@@ -60,7 +60,7 @@ try {
   await pause(500)
 
   // 3. ECharts 6 — hover chart to display live tooltip
-  const echartsBox = await page.getByTestId('crucible-echarts').boundingBox()
+  const echartsBox = await page.getByTestId('forge-echarts').boundingBox()
   if (echartsBox) {
     await page.mouse.move(echartsBox.x + echartsBox.width * 0.52, echartsBox.y + echartsBox.height * 0.45, { steps: 10 })
     await pause(700)
@@ -70,14 +70,14 @@ try {
   await page.screenshot({ path: resolve(mediaDir, 'showcase-top.png') })
 
   // 4. Flow Diagram — scroll into view, trigger ELK Auto Layout
-  const flowEl = page.getByTestId('crucible-flow')
+  const flowEl = page.getByTestId('forge-flow')
   await flowEl.scrollIntoViewIfNeeded()
   await pause(600)
-  await flowEl.getByTestId('crucible-flow-autolayout').click()
+  await flowEl.getByTestId('forge-flow-autolayout').click()
   await pause(900)
 
   // 5. Zoom & Pan — zoom in twice then reset
-  const zoomEl = page.getByTestId('crucible-zoompan')
+  const zoomEl = page.getByTestId('forge-zoompan')
   await zoomEl.scrollIntoViewIfNeeded()
   await pause(450)
   await zoomEl.getByRole('button', { name: 'Zoom in' }).click()
@@ -93,7 +93,7 @@ try {
   await page.screenshot({ path: resolve(mediaDir, 'showcase-flow-zoom.png') })
 
   // 6. Calendar — view Month (with RRULE Daily CIP Cycle), toggle Week, back to Month
-  const calEl = page.getByTestId('crucible-calendar')
+  const calEl = page.getByTestId('forge-calendar')
   await calEl.scrollIntoViewIfNeeded()
   await pause(700)
   await calEl.getByRole('button', { name: 'Week', exact: true }).click()
@@ -102,7 +102,7 @@ try {
   await pause(600)
 
   // 7. Rich Text Editor — click editor & add shift note
-  const rteEl = page.getByTestId('crucible-rte')
+  const rteEl = page.getByTestId('forge-rte')
   await rteEl.scrollIntoViewIfNeeded()
   await pause(500)
   const prose = rteEl.locator('.tiptap')
@@ -112,7 +112,7 @@ try {
   await pause(600)
 
   // 8. MapLibre GL Map — scroll into view and open embedded Perspective View marker popup
-  const mapEl = page.getByTestId('crucible-map')
+  const mapEl = page.getByTestId('forge-map')
   await mapEl.scrollIntoViewIfNeeded()
   await pause(600)
   const marker = mapEl.locator('.maplibregl-marker').first()

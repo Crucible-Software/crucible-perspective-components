@@ -40,7 +40,7 @@ export const EmbeddedPerspectiveView: React.FC<EmbeddedPerspectiveViewProps> = (
           justifyContent: 'center',
           width: '100%',
           height: '100%',
-          color: 'var(--crucible-text-muted)',
+          color: 'var(--forge-text-muted)',
           fontSize: 12,
           padding: 8,
           ...style,
@@ -68,7 +68,7 @@ export const EmbeddedPerspectiveView: React.FC<EmbeddedPerspectiveViewProps> = (
           height: '100%',
           padding: 8,
           fontSize: 11,
-          color: 'var(--crucible-text-muted)',
+          color: 'var(--forge-text-muted)',
           ...style,
         }}
       >
@@ -83,7 +83,7 @@ export const EmbeddedPerspectiveView: React.FC<EmbeddedPerspectiveViewProps> = (
   return (
     <div
       className={className}
-      data-crucible-embedded-view={viewPath}
+      data-forge-embedded-view={viewPath}
       style={{ width: '100%', height: '100%', position: 'relative', ...style }}
     >
       <View

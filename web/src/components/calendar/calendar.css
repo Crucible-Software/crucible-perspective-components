@@ -1,56 +1,56 @@
 @import 'react-big-calendar/lib/css/react-big-calendar.css';
 @import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
 
-.crucible-calendar {
+.forge-calendar {
   width: 100%;
   height: 100%;
   min-height: 360px;
-  background: var(--crucible-surface-elevated);
-  border: 1px solid var(--crucible-border-subtle);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-surface-elevated);
+  border: 1px solid var(--forge-border-subtle);
+  border-radius: var(--forge-radius);
   padding: 10px;
 }
 
-.crucible-calendar .rbc-calendar {
-  font-family: var(--crucible-font);
-  color: var(--crucible-text);
+.forge-calendar .rbc-calendar {
+  font-family: var(--forge-font);
+  color: var(--forge-text);
   font-size: 12px;
 }
 
-.crucible-calendar .rbc-toolbar button {
-  color: var(--crucible-text);
-  border-color: var(--crucible-border);
-  background: var(--crucible-surface-elevated);
-  border-radius: var(--crucible-radius-sm);
+.forge-calendar .rbc-toolbar button {
+  color: var(--forge-text);
+  border-color: var(--forge-border);
+  background: var(--forge-surface-elevated);
+  border-radius: var(--forge-radius-sm);
 }
 
-.crucible-calendar .rbc-toolbar button:hover,
-.crucible-calendar .rbc-toolbar button.rbc-active {
-  background: var(--crucible-accent);
-  border-color: var(--crucible-accent);
+.forge-calendar .rbc-toolbar button:hover,
+.forge-calendar .rbc-toolbar button.rbc-active {
+  background: var(--forge-accent);
+  border-color: var(--forge-accent);
   color: #ffffff;
 }
 
-.crucible-calendar .rbc-header,
-.crucible-calendar .rbc-time-content,
-.crucible-calendar .rbc-time-view,
-.crucible-calendar .rbc-month-view,
-.crucible-calendar .rbc-day-bg,
-.crucible-calendar .rbc-timeslot-group {
-  border-color: var(--crucible-border-subtle);
+.forge-calendar .rbc-header,
+.forge-calendar .rbc-time-content,
+.forge-calendar .rbc-time-view,
+.forge-calendar .rbc-month-view,
+.forge-calendar .rbc-day-bg,
+.forge-calendar .rbc-timeslot-group {
+  border-color: var(--forge-border-subtle);
 }
 
-.crucible-calendar .rbc-today {
-  background: var(--crucible-accent-soft);
+.forge-calendar .rbc-today {
+  background: var(--forge-accent-soft);
 }
 
-.crucible-calendar .rbc-off-range-bg {
-  background: var(--crucible-surface);
+.forge-calendar .rbc-off-range-bg {
+  background: var(--forge-surface);
 }
 
-.crucible-calendar .rbc-event {
-  background-color: var(--crucible-accent);
-  border-radius: var(--crucible-radius-sm);
+.forge-calendar .rbc-event {
+  background-color: var(--forge-accent);
+  border-radius: var(--forge-radius-sm);
   border: none;
   font-size: 11px;
   padding: 2px 6px;

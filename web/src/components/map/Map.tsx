@@ -12,9 +12,9 @@ import { X } from 'lucide-react'
 import '@/shared/theme.css'
 import './map.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const MAP_COMPONENT_TYPE = 'crucible.ui.map'
+export const MAP_COMPONENT_TYPE = 'forge.ui.map'
 
 export interface MapMarkerSpec {
   id: string
@@ -196,8 +196,8 @@ export function MapComponent({
     if (!map) return
     const applyLayers = () => {
       for (const layer of props.geoJsonLayers ?? []) {
-        const srcId = `crucible-src-${layer.id}`
-        const layerId = `crucible-layer-${layer.id}`
+        const srcId = `forge-src-${layer.id}`
+        const layerId = `forge-layer-${layer.id}`
         const existing = map.getSource(srcId) as maplibregl.GeoJSONSource | undefined
         if (existing) {
           existing.setData(layer.data as never)
@@ -219,7 +219,7 @@ export function MapComponent({
     }
   }, [props.geoJsonLayers])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     map: mapRef.current,
     flyTo: (a: { lng?: number; lat?: number; zoom?: number; pitch?: number; bearing?: number; duration?: number } = {}) => {
       const m = mapRef.current
@@ -263,9 +263,9 @@ export function MapComponent({
   }))
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-map'] })} data-testid="crucible-map">
+    <div {...emit({ classes: ['forge-root', 'forge-map'] })} data-testid="forge-map">
       {webglError ? (
-        <div className="crucible-map-fallback" data-testid="crucible-map-fallback">
+        <div className="forge-map-fallback" data-testid="forge-map-fallback">
           <strong>MapLibre GL</strong>
           <span>{webglError}</span>
           <span>
@@ -273,23 +273,23 @@ export function MapComponent({
           </span>
         </div>
       ) : (
-        <div ref={hostRef} className="crucible-map-canvas" />
+        <div ref={hostRef} className="forge-map-canvas" />
       )}
 
       {selectedMarker?.viewPath && (
-        <div className="crucible-map-popup-overlay" data-testid="crucible-map-view-popup">
-          <div className="crucible-map-popup-header">
+        <div className="forge-map-popup-overlay" data-testid="forge-map-view-popup">
+          <div className="forge-map-popup-header">
             <span>{selectedMarker.label || selectedMarker.id}</span>
             <button
               type="button"
-              className="crucible-btn crucible-btn-icon"
+              className="forge-btn forge-btn-icon"
               aria-label="Close marker view"
               onClick={() => setSelectedMarker(null)}
             >
               <X size={13} />
             </button>
           </div>
-          <div className="crucible-map-popup-body">
+          <div className="forge-map-popup-body">
             <EmbeddedPerspectiveView
               store={store}
               viewPath={selectedMarker.viewPath}
@@ -317,7 +317,7 @@ export class MapMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): MapProps {

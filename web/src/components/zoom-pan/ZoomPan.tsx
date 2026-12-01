@@ -11,9 +11,9 @@ import { Maximize2, Minus, Plus, RotateCcw } from 'lucide-react'
 import '@/shared/theme.css'
 import './zoom-pan.css'
 import { EmbeddedPerspectiveView } from '@/shared/EmbeddedPerspectiveView'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const ZOOM_PAN_COMPONENT_TYPE = 'crucible.ui.zoom-pan'
+export const ZOOM_PAN_COMPONENT_TYPE = 'forge.ui.zoom-pan'
 
 export interface ZoomPanProps {
   viewPath: string
@@ -96,7 +96,7 @@ export function ZoomPanComponent({
     componentEvents.fireComponentEvent('onReset', next)
   }, [props.initialZoom, props.minZoom, props.maxZoom, updateViewport, componentEvents])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     getViewport: () => viewport,
     setViewport: (a: Partial<ViewportState> = {}) =>
       updateViewport({
@@ -163,8 +163,8 @@ export function ZoomPanComponent({
   }
 
   const classes = [
-    'crucible-root',
-    'crucible-zoompan',
+    'forge-root',
+    'forge-zoompan',
     props.panEnabled ? (dragging ? 'grabbing' : 'grab') : '',
   ].filter(Boolean)
 
@@ -172,7 +172,7 @@ export function ZoomPanComponent({
     <div
       {...emit({ classes })}
       ref={containerRef}
-      data-testid="crucible-zoompan"
+      data-testid="forge-zoompan"
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -180,8 +180,8 @@ export function ZoomPanComponent({
       onPointerCancel={handlePointerUp}
     >
       <div
-        className="crucible-zoompan-stage"
-        data-testid="crucible-zoompan-stage"
+        className="forge-zoompan-stage"
+        data-testid="forge-zoompan-stage"
         style={{
           transform: `translate3d(${viewport.x}px, ${viewport.y}px, 0) scale(${viewport.zoom})`,
         }}
@@ -195,21 +195,21 @@ export function ZoomPanComponent({
       </div>
 
       {props.showControls && (
-        <div className="crucible-zoompan-controls" data-no-pan="true">
+        <div className="forge-zoompan-controls" data-no-pan="true">
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Zoom out"
             onClick={() => zoomBy(-props.zoomStep)}
           >
             <Minus size={14} />
           </button>
-          <span className="crucible-zoompan-badge" data-testid="crucible-zoom-pct">
+          <span className="forge-zoompan-badge" data-testid="forge-zoom-pct">
             {Math.round(viewport.zoom * 100)}%
           </span>
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Zoom in"
             onClick={() => zoomBy(props.zoomStep)}
           >
@@ -217,7 +217,7 @@ export function ZoomPanComponent({
           </button>
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Fit view"
             onClick={resetViewport}
           >
@@ -225,7 +225,7 @@ export function ZoomPanComponent({
           </button>
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Reset zoom"
             onClick={resetViewport}
           >
@@ -251,7 +251,7 @@ export class ZoomPanMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): ZoomPanProps {

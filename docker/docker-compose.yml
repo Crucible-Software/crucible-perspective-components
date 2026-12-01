@@ -3,7 +3,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    container_name: crucible-perspective-e2e
+    container_name: forge-ui-e2e
     ports:
       - "18088:8088"
     environment:
@@ -11,10 +11,10 @@ services:
       IGNITION_EDITION: "standard"
       GATEWAY_ADMIN_USERNAME: "admin"
       GATEWAY_ADMIN_PASSWORD: "password"
-      GATEWAY_MODULES_ENABLED: "perspective,com.crucible.perspective.components"
-      ACCEPT_MODULE_CERTS: "com.crucible.perspective.components"
-      ACCEPT_MODULE_LICENSES: "com.crucible.perspective.components"
+      GATEWAY_MODULES_ENABLED: "perspective,io.forgeui.perspective"
+      ACCEPT_MODULE_CERTS: "io.forgeui.perspective"
+      ACCEPT_MODULE_LICENSES: "io.forgeui.perspective"
     command: >
-      -n crucible-e2e
+      -n forge-e2e
       --
       -Dignition.allowunsignedmodules=true

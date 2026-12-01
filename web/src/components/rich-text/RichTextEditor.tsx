@@ -33,9 +33,9 @@ import {
 } from 'lucide-react'
 import '@/shared/theme.css'
 import './rich-text.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const RICH_TEXT_COMPONENT_TYPE = 'crucible.ui.rich-text-editor'
+export const RICH_TEXT_COMPONENT_TYPE = 'forge.ui.rich-text-editor'
 
 export interface RichTextEditorProps {
   content: string
@@ -105,7 +105,7 @@ export function RichTextEditorComponent({
     }
   }, [editor, props.content])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     editor,
     getHTML: () => editor?.getHTML() ?? '',
     getText: () => editor?.getText() ?? '',
@@ -120,12 +120,12 @@ export function RichTextEditorComponent({
   const charCount = editor?.getText().length ?? 0
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-rte'] })} data-testid="crucible-rte">
+    <div {...emit({ classes: ['forge-root', 'forge-rte'] })} data-testid="forge-rte">
       {props.showToolbar && !props.readOnly && editor && (
-        <div className="crucible-rte-toolbar" role="toolbar" aria-label="Formatting toolbar">
+        <div className="forge-rte-toolbar" role="toolbar" aria-label="Formatting toolbar">
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('bold') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('bold') ? 'active' : ''}`}
             aria-label="Bold"
             onClick={() => editor.chain().focus().toggleBold().run()}
           >
@@ -133,7 +133,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('italic') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('italic') ? 'active' : ''}`}
             aria-label="Italic"
             onClick={() => editor.chain().focus().toggleItalic().run()}
           >
@@ -141,7 +141,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('underline') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('underline') ? 'active' : ''}`}
             aria-label="Underline"
             onClick={() => editor.chain().focus().toggleUnderline().run()}
           >
@@ -149,16 +149,16 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('heading', { level: 2 }) ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('heading', { level: 2 }) ? 'active' : ''}`}
             aria-label="Heading"
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
           >
             <Heading2 size={14} />
           </button>
-          <span className="crucible-rte-sep" />
+          <span className="forge-rte-sep" />
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('bulletList') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('bulletList') ? 'active' : ''}`}
             aria-label="Bullet list"
             onClick={() => editor.chain().focus().toggleBulletList().run()}
           >
@@ -166,7 +166,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('orderedList') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('orderedList') ? 'active' : ''}`}
             aria-label="Ordered list"
             onClick={() => editor.chain().focus().toggleOrderedList().run()}
           >
@@ -174,7 +174,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('taskList') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('taskList') ? 'active' : ''}`}
             aria-label="Task list"
             onClick={() => editor.chain().focus().toggleTaskList().run()}
           >
@@ -182,7 +182,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className={`crucible-btn crucible-btn-icon crucible-rte-tool ${editor.isActive('codeBlock') ? 'active' : ''}`}
+            className={`forge-btn forge-btn-icon forge-rte-tool ${editor.isActive('codeBlock') ? 'active' : ''}`}
             aria-label="Code block"
             onClick={() => editor.chain().focus().toggleCodeBlock().run()}
           >
@@ -190,7 +190,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon crucible-rte-tool"
+            className="forge-btn forge-btn-icon forge-rte-tool"
             aria-label="Insert table"
             onClick={() =>
               editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()
@@ -198,10 +198,10 @@ export function RichTextEditorComponent({
           >
             <TableIcon size={14} />
           </button>
-          <span className="crucible-rte-sep" />
+          <span className="forge-rte-sep" />
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Undo"
             disabled={!editor.can().undo()}
             onClick={() => editor.chain().focus().undo().run()}
@@ -210,7 +210,7 @@ export function RichTextEditorComponent({
           </button>
           <button
             type="button"
-            className="crucible-btn crucible-btn-icon"
+            className="forge-btn forge-btn-icon"
             aria-label="Redo"
             disabled={!editor.can().redo()}
             onClick={() => editor.chain().focus().redo().run()}
@@ -220,12 +220,12 @@ export function RichTextEditorComponent({
         </div>
       )}
 
-      <div className="crucible-rte-content">
+      <div className="forge-rte-content">
         <EditorContent editor={editor} />
       </div>
 
       {props.maxLength !== null && (
-        <div className="crucible-rte-footer">
+        <div className="forge-rte-footer">
           {charCount} / {props.maxLength}
         </div>
       )}
@@ -247,7 +247,7 @@ export class RichTextEditorMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): RichTextEditorProps {

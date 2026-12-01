@@ -6,10 +6,10 @@ import {
   JsObject,
 } from '@inductiveautomation/perspective-client'
 
-export const MSG_CALL = 'crucible-call'
-export const MSG_JS_RUN = 'crucible-js-run'
-export const MSG_JS_RESOLVE = 'crucible-js-resolve'
-export const MSG_JS_ERROR = 'crucible-js-error'
+export const MSG_CALL = 'forge-call'
+export const MSG_JS_RUN = 'forge-js-run'
+export const MSG_JS_RESOLVE = 'forge-js-resolve'
+export const MSG_JS_ERROR = 'forge-js-error'
 
 export type BridgeContextProvider = () => Record<string, unknown>
 
@@ -45,11 +45,11 @@ function sanitizeForJson(value: unknown, seen = new WeakSet<object>()): unknown 
 
 /**
  * Browser-side ComponentStoreDelegate handling both:
- *   1. Typed method RPC (`crucible-call`) invoked by idiomatic Python component methods
+ *   1. Typed method RPC (`forge-call`) invoked by idiomatic Python component methods
  *      like `flow.fitView()`, `chart.getDataURL()`, `map.flyTo(...)` — zero eval.
- *   2. Advanced raw JS escape hatch (`crucible-js-run`) for `runJavaScriptAsync/Blocking`.
+ *   2. Advanced raw JS escape hatch (`forge-js-run`) for `runJavaScriptAsync/Blocking`.
  */
-export class CrucibleBridgeDelegate extends ComponentStoreDelegate {
+export class ForgeBridgeDelegate extends ComponentStoreDelegate {
   private contextProvider: BridgeContextProvider = () => ({})
 
   constructor(component: AbstractUIElementStore) {
@@ -131,7 +131,7 @@ export class CrucibleBridgeDelegate extends ComponentStoreDelegate {
   }
 }
 
-export function useCrucibleBridge(
+export function useForgeBridge(
   store: ComponentStore | undefined,
   getContext: BridgeContextProvider,
 ): void {
@@ -140,7 +140,7 @@ export function useCrucibleBridge(
 
   useEffect(() => {
     const delegate = store?.delegate
-    if (delegate && delegate instanceof CrucibleBridgeDelegate) {
+    if (delegate && delegate instanceof ForgeBridgeDelegate) {
       delegate.setContextProvider(() => providerRef.current())
       return () => {
         delegate.setContextProvider(() => ({}))

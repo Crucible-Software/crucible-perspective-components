@@ -10,9 +10,9 @@ import {
 import { format } from 'date-fns'
 import '@/shared/theme.css'
 import './gantt.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const GANTT_COMPONENT_TYPE = 'crucible.ui.gantt'
+export const GANTT_COMPONENT_TYPE = 'forge.ui.gantt'
 
 export interface GanttResource {
   id: string
@@ -105,7 +105,7 @@ export function GanttChartComponent({
     componentEvents.fireComponentEvent('onScaleChange', { scale: next })
   }
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     setScale: (a: { scale?: GanttScale } = {}) => {
       if (a.scale === 'hour' || a.scale === 'day' || a.scale === 'week') {
         handleScaleChange(a.scale)
@@ -123,17 +123,17 @@ export function GanttChartComponent({
   const showNow = props.showNowLine && nowPct >= 0 && nowPct <= 100
 
   return (
-    <div {...emit({ classes: ['crucible-root', 'crucible-gantt'] })} data-testid="crucible-gantt">
-      <div className="crucible-gantt-toolbar">
+    <div {...emit({ classes: ['forge-root', 'forge-gantt'] })} data-testid="forge-gantt">
+      <div className="forge-gantt-toolbar">
         <span style={{ fontWeight: 700 }}>
           {format(new Date(windowStart), 'MMM d, HH:mm')} → {format(new Date(windowEnd), 'MMM d, HH:mm')}
         </span>
-        <div className="crucible-gantt-scales">
+        <div className="forge-gantt-scales">
           {(['hour', 'day', 'week'] as GanttScale[]).map((s) => (
             <button
               key={s}
               type="button"
-              className={`crucible-btn ${scale === s ? 'crucible-btn-primary' : ''}`}
+              className={`forge-btn ${scale === s ? 'forge-btn-primary' : ''}`}
               onClick={() => handleScaleChange(s)}
             >
               {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -142,13 +142,13 @@ export function GanttChartComponent({
         </div>
       </div>
 
-      <div ref={scrollRef} className="crucible-gantt-scroll">
-        <div className="crucible-gantt-grid">
-          <div className="crucible-gantt-header">
-            <div className="crucible-gantt-res-col">Resource</div>
-            <div className="crucible-gantt-timeline">
+      <div ref={scrollRef} className="forge-gantt-scroll">
+        <div className="forge-gantt-grid">
+          <div className="forge-gantt-header">
+            <div className="forge-gantt-res-col">Resource</div>
+            <div className="forge-gantt-timeline">
               {ticks.map((t) => (
-                <div key={t.ts} className="crucible-gantt-tick" style={{ left: `${t.pct}%` }}>
+                <div key={t.ts} className="forge-gantt-tick" style={{ left: `${t.pct}%` }}>
                   {t.label}
                 </div>
               ))}
@@ -158,17 +158,17 @@ export function GanttChartComponent({
           {resources.map((res) => {
             const rowTasks = tasks.filter((t) => t.resourceId === res.id)
             return (
-              <div key={res.id} className="crucible-gantt-row" style={{ height: props.rowHeight || 44 }}>
-                <div className="crucible-gantt-res-col">
+              <div key={res.id} className="forge-gantt-row" style={{ height: props.rowHeight || 44 }}>
+                <div className="forge-gantt-res-col">
                   <span>{res.label}</span>
                   {res.group && (
-                    <span style={{ fontSize: 10, fontWeight: 400, color: 'var(--crucible-text-muted)' }}>
+                    <span style={{ fontSize: 10, fontWeight: 400, color: 'var(--forge-text-muted)' }}>
                       {res.group}
                     </span>
                   )}
                 </div>
                 <div
-                  className="crucible-gantt-lane"
+                  className="forge-gantt-lane"
                   onClick={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect()
                     const pct = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0
@@ -179,7 +179,7 @@ export function GanttChartComponent({
                     })
                   }}
                 >
-                  {showNow && <div className="crucible-gantt-now" style={{ left: `${nowPct}%` }} />}
+                  {showNow && <div className="forge-gantt-now" style={{ left: `${nowPct}%` }} />}
                   {rowTasks.map((task) => {
                     const leftPct = Math.max(0, ((task.startMs - windowStart) / spanMs) * 100)
                     const rightPct = Math.min(100, ((task.endMs - windowStart) / spanMs) * 100)
@@ -187,7 +187,7 @@ export function GanttChartComponent({
                     return (
                       <div
                         key={task.id}
-                        className={`crucible-gantt-bar status-${task.status || 'active'}`}
+                        className={`forge-gantt-bar status-${task.status || 'active'}`}
                         style={{
                           left: `${leftPct}%`,
                           width: `${widthPct}%`,
@@ -209,7 +209,7 @@ export function GanttChartComponent({
                         }}
                       >
                         {props.showProgress && typeof task.progress === 'number' && (
-                          <div className="crucible-gantt-progress" style={{ width: `${Math.min(100, Math.max(0, task.progress))}%` }} />
+                          <div className="forge-gantt-progress" style={{ width: `${Math.min(100, Math.max(0, task.progress))}%` }} />
                         )}
                         <span style={{ position: 'relative', zIndex: 1 }}>{task.title}</span>
                       </div>
@@ -239,7 +239,7 @@ export class GanttChartMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): GanttChartProps {

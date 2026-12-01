@@ -1,39 +1,39 @@
 @import '@xyflow/react/dist/style.css';
 
-.crucible-flow {
+.forge-flow {
   width: 100%;
   height: 100%;
   min-height: 240px;
   position: relative;
-  border: 1px solid var(--crucible-border-subtle);
-  border-radius: var(--crucible-radius);
+  border: 1px solid var(--forge-border-subtle);
+  border-radius: var(--forge-radius);
   overflow: hidden;
-  background: var(--crucible-surface);
+  background: var(--forge-surface);
 }
 
-.crucible-flow .react-flow__node-default {
-  background: var(--crucible-surface-elevated);
-  color: var(--crucible-text);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+.forge-flow .react-flow__node-default {
+  background: var(--forge-surface-elevated);
+  color: var(--forge-text);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   font-size: 12px;
   padding: 8px 12px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
-.crucible-flow .react-flow__node.selected {
-  outline: 2px solid var(--crucible-accent);
+.forge-flow .react-flow__node.selected {
+  outline: 2px solid var(--forge-accent);
   outline-offset: 2px;
 }
 
-.crucible-flow-perspective-node {
+.forge-flow-perspective-node {
   width: 100%;
   height: 100%;
   min-width: 160px;
   min-height: 80px;
-  background: var(--crucible-surface-elevated);
-  border: 1px solid var(--crucible-border);
-  border-radius: var(--crucible-radius);
+  background: var(--forge-surface-elevated);
+  border: 1px solid var(--forge-border);
+  border-radius: var(--forge-radius);
   overflow: hidden;
   position: relative;
   display: flex;
@@ -41,14 +41,14 @@
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
 }
 
-.crucible-flow-perspective-node [data-crucible-embedded-view],
-.crucible-flow-perspective-node [data-crucible-embedded-view] > div {
+.forge-flow-perspective-node [data-forge-embedded-view],
+.forge-flow-perspective-node [data-forge-embedded-view] > div {
   width: 100%;
   height: 100%;
   flex: 1;
 }
 
-.crucible-flow-lod-placeholder {
+.forge-flow-lod-placeholder {
   width: 100%;
   height: 100%;
   display: flex;
@@ -57,11 +57,11 @@
   padding: 8px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--crucible-text-muted);
-  background: var(--crucible-surface);
+  color: var(--forge-text-muted);
+  background: var(--forge-surface);
 }
 
-.crucible-flow-toolbar {
+.forge-flow-toolbar {
   position: absolute;
   top: 10px;
   right: 10px;

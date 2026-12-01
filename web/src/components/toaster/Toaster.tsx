@@ -10,9 +10,9 @@ import {
 import { Toaster as SonnerToaster, toast } from 'sonner'
 import '@/shared/theme.css'
 import './toaster.css'
-import { CrucibleBridgeDelegate, useCrucibleBridge } from '@/shared/jsBridge'
+import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 
-export const TOASTER_COMPONENT_TYPE = 'crucible.ui.toaster'
+export const TOASTER_COMPONENT_TYPE = 'forge.ui.toaster'
 
 export type ToastPosition =
   | 'top-left'
@@ -85,7 +85,7 @@ export function ToasterComponent({
     fireToast(n)
   }, [props.notification, fireToast])
 
-  useCrucibleBridge(store, () => ({
+  useForgeBridge(store, () => ({
     notify: (a: ToastNotification = {}) => {
       const id = fireToast(a)
       return id !== null ? String(id) : null
@@ -96,7 +96,7 @@ export function ToasterComponent({
   }))
 
   return (
-    <div {...emit({ classes: ['crucible-toaster-host'] })} data-testid="crucible-toaster">
+    <div {...emit({ classes: ['forge-toaster-host'] })} data-testid="forge-toaster">
       <SonnerToaster
         position={props.position || 'bottom-right'}
         richColors={props.richColors}
@@ -122,7 +122,7 @@ export class ToasterMeta implements ComponentMeta {
   }
 
   createDelegate(component: AbstractUIElementStore): ComponentStoreDelegate {
-    return new CrucibleBridgeDelegate(component)
+    return new ForgeBridgeDelegate(component)
   }
 
   getPropsReducer(tree: PropertyTree): ToasterProps {
