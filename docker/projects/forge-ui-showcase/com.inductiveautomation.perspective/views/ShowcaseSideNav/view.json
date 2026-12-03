@@ -208,10 +208,13 @@
                       "expandedWidth": "100%",
                       "searchable": true,
                       "searchPlaceholder": "Jump to area, unit, or device",
-                      "searchHotkey": "j",
+                      "searchHotkey": "",
+                      "searchPosition": "inline",
                       "showAlarmSummary": true,
-                      "motion": "none",
-                      "touchTargetPx": 44,
+                      "alarmAggregation": "rollup",
+                      "alarmPriorityScale": "named",
+                      "motion": "auto",
+                      "touchTargetPx": 0,
                       "storageKey": "",
                       "hierarchy": {
                         "version": "1.0",
@@ -236,11 +239,22 @@
                                   "display": { "label": "Area 1 overview", "level": "L2", "view": "Areas/Area1" },
                                   "sections": [
                                     {
+                                      "id": "ops",
                                       "title": "Operations",
                                       "layout": "list",
                                       "items": [
                                         { "label": "Filling & transfer", "display": { "level": "L2", "view": "Ops/Filling" } },
                                         { "label": "CIP & steam", "display": { "level": "L2", "view": "Ops/CIP" } }
+                                      ]
+                                    },
+                                    {
+                                      "id": "refs",
+                                      "title": "Reference displays",
+                                      "layout": "list",
+                                      "collapsed": true,
+                                      "items": [
+                                        { "label": "Thermal loop overview", "display": { "level": "L2", "view": "Refs/Thermal" } },
+                                        { "label": "Utility header map", "display": { "level": "L2", "view": "Refs/Utilities" } }
                                       ]
                                     },
                                     {
@@ -565,6 +579,22 @@
                           }
                         },
                         "props": { "text": "Inverted Dark", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "AlarmTickBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('MainWorkspace').getChild('DemoGrid').getChild('DrilldownCard').getChild('Isa95DrilldownNav')\n\tnav.props.alarms['SITE01/AREA1/TK_102'] = {'priority': 'p2', 'count': 1, 'unack': True}"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Simulate Alarm Tick", "style": { "classes": "fg-btn" } }
                       }
                     ]
                   },

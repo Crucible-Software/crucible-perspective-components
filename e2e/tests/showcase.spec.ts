@@ -356,19 +356,31 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     await expect(drillNav).toHaveAttribute('data-motion', 'none')
     await expect(drillNav.getByTestId('forge-sidenav-alarm-summary')).toBeVisible()
 
-    // Auto-opened to activePath SITE01/AREA1/TK_101 with stacked parent breadcrumbs
+    // Auto-opened to activePath SITE01/AREA1/TK_101 with stacked parent breadcrumbs (sentence case)
     await expect(drillNav.getByTestId('forge-sidenav-stack-site_01')).toBeVisible()
     await expect(drillNav.getByTestId('forge-sidenav-stack-area_1')).toBeVisible()
     await expect(drillNav.getByTestId('forge-sidenav-node-em_cooling')).toBeVisible()
 
-    // Drill up to Process Area 1 -> verify 2-column unit grid with rolled-up alarms
+    // Drill up to Process Area 1 -> verify 2-column unit grid + collapsed schema 1.2 section ("Reference displays")
     await drillNav.getByTestId('forge-sidenav-stack-area_1').click()
     await expect(drillNav.getByTestId('forge-sidenav-grid-tk_101')).toBeVisible()
     await expect(drillNav.getByTestId('forge-sidenav-grid-tk_103')).toBeVisible()
+    await expect(drillNav.getByTestId('forge-sidenav-drill-section-toggle-refs')).toBeVisible()
+    await expect(drillNav.getByText('Thermal loop overview')).not.toBeVisible()
+    await drillNav.getByTestId('forge-sidenav-drill-section-toggle-refs').click()
+    await expect(drillNav.getByText('Thermal loop overview')).toBeVisible()
 
-    // Drill down TK-101 -> Cooling -> verify control module TCV_101
+    // Inline search stays inside the drilldown drawer (never covers alarm banner)
+    await drillNav.getByTestId('forge-sidenav-search-trigger').click()
+    await expect(drillNav.getByTestId('forge-sidenav-search-inline')).toBeVisible()
+    await drillNav.getByTestId('forge-sidenav-search-input').press('Escape')
+    await expect(drillNav.getByTestId('forge-sidenav-search-inline')).not.toBeVisible()
+
+    // Drill down TK-101 -> Cooling -> verify control module TCV_101 AND live alarm tick does NOT snap stack back!
     await drillNav.getByTestId('forge-sidenav-grid-tk_101').click()
     await drillNav.getByTestId('forge-sidenav-node-em_cooling').click()
+    await expect(drillNav.getByTestId('forge-sidenav-node-tcv_101')).toBeVisible()
+    await page.getByRole('button', { name: 'Simulate Alarm Tick' }).click()
     await expect(drillNav.getByTestId('forge-sidenav-node-tcv_101')).toBeVisible()
 
     // 3. Live Ignition Dark Theme toggle updates side nav background

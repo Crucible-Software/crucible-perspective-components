@@ -224,7 +224,7 @@ self.getSibling("CampusMap").flyTo(lng=-98.5795, lat=39.8283, zoom=14, pitch=45)
 
 | Component | Typed `@ScriptCallable` Methods |
 |---|---|
-| **Side Nav** | `collapse()`, `expand()`, `toggleCollapse()`, `isCollapsed()`, `openSearch()`, `closeSearch()`, `setActive(itemId, path)`, `drillTo(target)`, `drillUp()`, `drillRoot()`, `expandSection(sectionId)`, `collapseSection(sectionId)`, `getState()` |
+| **Side Nav** | `collapse()`, `expand()`, `toggleCollapse()`, `isCollapsed()`, `openSearch()`, `closeSearch()`, `focusFirst()`, `setActive(target, path)`, `drillTo(path)`, `drillUp()`, `drillRoot()`, `expandSection(sectionId)`, `collapseSection(sectionId)`, `getState()` |
 | **SFC Monitor** | `fitView()`, `runAutoLayout()`, `focusStep(stepId, duration)`, `selectStep(stepId)`, `getSelectedStep()` |
 | **Data Grid** | `getSelectedRows()`, `clearSelection()`, `exportCsv()`, `setGlobalFilter(query)`, `scrollToRow(index)` |
 | **Gantt Chart** | `setScale(scale)`, `scrollToTime(timestampMs)`, `getVisibleTasks()` |
@@ -268,7 +268,7 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (35 Vitest specs)
+# 1. Web typecheck + unit tests (37 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip

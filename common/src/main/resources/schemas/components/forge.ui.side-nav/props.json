@@ -4,7 +4,8 @@
     "mode": {
       "type": "string",
       "enum": ["sections", "drilldown"],
-      "default": "sections"
+      "default": "sections",
+      "description": "Navigation mode: 'sections' renders sticky folding sidebar sections with optional icon rail; 'drilldown' renders an ISA-95/ISA-101 equipment hierarchy drawer."
     },
     "title": { "type": "string", "default": "Plant" },
     "siteCode": { "type": "string", "default": "PL01" },
@@ -67,6 +68,16 @@
     },
     "activeItemId": { "type": "string", "default": "" },
     "activePath": { "type": "string", "default": "" },
+    "activeView": {
+      "type": "string",
+      "default": "",
+      "description": "Active Perspective view path; allows operation links without an equipment path to show the HERE chip and auto-open collapsed sections."
+    },
+    "activeParams": {
+      "type": "object",
+      "default": {},
+      "description": "Active Perspective view parameters paired with activeView for matching operation links."
+    },
     "autoMatchUrl": { "type": "boolean", "default": true },
     "collapsed": { "type": "boolean", "default": false },
     "collapsible": { "type": "boolean", "default": true },
@@ -75,10 +86,42 @@
     "railWidth": { "type": "string", "default": "58px" },
     "searchable": { "type": "boolean", "default": true },
     "searchPlaceholder": { "type": "string", "default": "Search pages" },
-    "searchHotkey": { "type": "string", "default": "k" },
+    "searchHotkey": {
+      "type": "string",
+      "default": "",
+      "description": "Optional Ctrl/Cmd+<key> shortcut (e.g. 'k'). Empty string disables global key binding so multiple Side Navs on one page do not collide."
+    },
+    "searchPosition": {
+      "type": "string",
+      "enum": ["auto", "inline", "modal"],
+      "default": "auto",
+      "description": "'inline' renders search inside the drawer so it never covers a top bar or alarm banner; 'modal' renders a centered dialog; 'auto' picks 'inline' for drilldown and 'modal' for sections."
+    },
     "showAlarmSummary": { "type": "boolean", "default": false },
-    "motion": { "type": "string", "enum": ["smooth", "none"], "default": "smooth" },
-    "touchTargetPx": { "type": "number", "default": 36 },
+    "alarmAggregation": {
+      "type": "string",
+      "enum": ["rollup", "exact"],
+      "default": "rollup",
+      "description": "Counting contract for props.alarms. 'rollup': alarms holds leaf UDT/alarm records and the component rolls up counts by strict path prefix and sums all leaves for the summary strip. 'exact': alarms holds gateway pre-rolled-up counts keyed by exact menu path; each row reads only its own exact path and the summary reads only the root path (or alarms.summary) with zero double counting."
+    },
+    "alarmPriorityScale": {
+      "type": "string",
+      "enum": ["named", "isa", "ignition"],
+      "default": "named",
+      "description": "How alarm priority values are parsed. 'named' (default): accepts p1..p4, critical/high/medium/low, diagnostic/diag/d only (prevents accidentally inverting Ignition numeric priorities). 'ignition': maps Ignition AlarmPriority ints (4=P1 Critical, 3=P2 High, 2=P3 Medium, 1=P4 Low, 0=Diagnostic). 'isa': maps ISA P-numbers (1=P1..4=P4, 5=Diagnostic)."
+    },
+    "motion": {
+      "type": "string",
+      "enum": ["auto", "smooth", "none"],
+      "default": "auto",
+      "description": "'auto' uses zero motion ('none') in ISA-101 drilldown mode (only unacknowledged alarms blink at --hmi-motion-blinkUnack) and 'smooth' in sections mode."
+    },
+    "touchTargetPx": {
+      "type": "number",
+      "default": 0,
+      "description": "Optional explicit row height in px. When 0 (default), inherits CSS variable --hmi-text-touchTarget (48px fallback in drilldown / 60px in Daylight theme; 36px fallback in sections)."
+    },
+    "autoFocusFirst": { "type": "boolean", "default": false },
     "storageKey": { "type": "string", "default": "forge-side-nav" },
     "sections": {
       "type": "array",

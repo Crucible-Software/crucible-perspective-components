@@ -497,15 +497,19 @@ class SideNavModelDelegate(component: Component) : ForgeComponentModelDelegate(c
     @ScriptCallable fun isCollapsed(): PyObject = queryClient("isCollapsed")
     @ScriptCallable fun openSearch() = invokeClient("openSearch")
     @ScriptCallable fun closeSearch() = invokeClient("closeSearch")
+    @ScriptCallable fun focusFirst() = invokeClient("focusFirst")
     @ScriptCallable fun drillUp() = invokeClient("drillUp")
     @ScriptCallable fun drillRoot() = invokeClient("drillRoot")
     @ScriptCallable fun getState(): PyObject = queryClient("getState")
 
     @ScriptCallable
-    @KeywordArgs(names = ["target"], types = [String::class])
+    @KeywordArgs(names = ["target", "path"], types = [String::class, String::class])
     fun setActive(args: Array<PyObject>, keywords: Array<String>) {
         val p = PyArgHelper(args, keywords)
-        invokeClient("setActive", JsonObject().apply { addProperty("target", p.requireString("target", 0)) })
+        invokeClient("setActive", JsonObject().apply {
+            addProperty("target", p.requireString("target", 0))
+            p.stringOrNull("path", 1)?.let { addProperty("path", it) }
+        })
     }
 
     @ScriptCallable

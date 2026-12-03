@@ -52,21 +52,27 @@ import './side-nav.css'
 import { ForgeBridgeDelegate, useForgeBridge } from '@/shared/jsBridge'
 import { AlarmMark } from './AlarmMark'
 import {
+  AlarmAggregationMode,
   AlarmPriority,
+  AlarmPriorityScale,
   AlarmRecord,
   AlarmState,
+  displayMatchesActive,
   findStackForTarget,
   flattenHierarchyForSearch,
+  formatKindLabel,
   HierarchyLink,
   HierarchyNode,
   HierarchyRootPayload,
   isHierarchyNode,
   mergeAlarmStates,
-  normalizeAlarms,
   normalizePriority,
+  parseAlarmPayload,
+  rehydrateStackByIds,
   resolveRootNode,
   rollupAlarmsForPath,
   SearchableEntry,
+  sectionContainsActive,
   summarizeAlarms,
 } from './alarmUtils'
 
@@ -143,6 +149,8 @@ export interface SideNavProps {
   classNames?: SideNavClassNamesSpec
   activeItemId: string
   activePath: string
+  activeView?: string
+  activeParams?: Record<string, unknown>
   autoMatchUrl: boolean
   collapsed: boolean
   collapsible: boolean
@@ -152,13 +160,17 @@ export interface SideNavProps {
   searchable: boolean
   searchPlaceholder: string
   searchHotkey: string
+  searchPosition?: 'auto' | 'inline' | 'modal'
   showAlarmSummary: boolean
-  motion: 'smooth' | 'none'
+  alarmAggregation?: AlarmAggregationMode
+  alarmPriorityScale?: AlarmPriorityScale
+  motion: 'auto' | 'smooth' | 'none'
   touchTargetPx: number
+  autoFocusFirst?: boolean
   storageKey: string
   sections: SideNavSectionSpec[]
   hierarchy: HierarchyRootPayload | HierarchyNode | Record<string, unknown>
-  alarms: Record<string, unknown> | AlarmRecord[]
+  alarms: Record<string, unknown> | unknown[]
   footerItems: SideNavFooterItemSpec[]
 }
 
@@ -278,35 +290,26 @@ function renderIcon(name?: string, size = 16, strokeWidth = 1.75): React.ReactNo
   return <IconComp size={size} strokeWidth={strokeWidth} />
 }
 
-function dotColorForPriority(priority: AlarmPriority): string {
-  switch (priority) {
-    case 'p1':
-      return 'var(--hmi-alarm-p1, var(--error, #dc2626))'
-    case 'p2':
-      return 'var(--hmi-alarm-p2, #f97316)'
-    case 'p3':
-      return 'var(--hmi-alarm-p3, var(--warning, #eab308))'
-    case 'p4':
-      return 'var(--hmi-alarm-p4, #c026d3)'
-    default:
-      return 'var(--hmi-alarm-diagnostic, var(--info, #38bdf8))'
-  }
-}
-
-function resolveItemAlarm(item: SideNavItemSpec, alarms: AlarmRecord[]): AlarmState | null {
+function resolveItemAlarm(
+  item: SideNavItemSpec,
+  alarms: AlarmRecord[],
+  aggregation: AlarmAggregationMode,
+  scale: AlarmPriorityScale,
+): AlarmState | null {
   if (item.alarm) {
-    const pri = normalizePriority(item.alarm.priority)
-    if (pri) {
+    const pri = normalizePriority(item.alarm.priority, scale)
+    const cnt = item.alarm.count === undefined ? 1 : Number(item.alarm.count)
+    if (pri && cnt > 0) {
       return {
         priority: pri,
-        count: Math.max(1, Number(item.alarm.count ?? 1)),
+        count: Math.floor(cnt),
         unack: Boolean(item.alarm.unack),
       }
     }
   }
-  const own = rollupAlarmsForPath(alarms, item.path)
+  const own = rollupAlarmsForPath(alarms, item.path, aggregation)
   if (!item.children?.length) return own
-  return mergeAlarmStates([own, ...item.children.map((c) => resolveItemAlarm(c, alarms))])
+  return mergeAlarmStates([own, ...item.children.map((c) => resolveItemAlarm(c, alarms, aggregation, scale))])
 }
 
 export function SideNavComponent({
@@ -316,6 +319,26 @@ export function SideNavComponent({
   componentEvents,
 }: ComponentProps<SideNavProps>) {
   const mode: 'sections' | 'drilldown' = props.mode === 'drilldown' ? 'drilldown' : 'sections'
+  const alarmAggregation: AlarmAggregationMode = props.alarmAggregation === 'exact' ? 'exact' : 'rollup'
+  const alarmPriorityScale: AlarmPriorityScale =
+    props.alarmPriorityScale === 'isa' || props.alarmPriorityScale === 'ignition'
+      ? props.alarmPriorityScale
+      : 'named'
+  const effectiveMotion: 'smooth' | 'none' =
+    props.motion === 'none'
+      ? 'none'
+      : props.motion === 'smooth'
+        ? 'smooth'
+        : mode === 'drilldown'
+          ? 'none'
+          : 'smooth'
+  const searchPosition: 'inline' | 'modal' =
+    props.searchPosition === 'inline' || props.searchPosition === 'modal'
+      ? props.searchPosition
+      : mode === 'drilldown'
+        ? 'inline'
+        : 'modal'
+
   const sections = useMemo<SideNavSectionSpec[]>(
     () => (Array.isArray(props.sections) ? props.sections : []),
     [props.sections],
@@ -324,20 +347,48 @@ export function SideNavComponent({
     () => (Array.isArray(props.footerItems) ? props.footerItems : []),
     [props.footerItems],
   )
-  const alarms = useMemo(() => normalizeAlarms(props.alarms), [props.alarms])
-  const alarmSummary = useMemo(() => summarizeAlarms(alarms), [alarms])
+
+  const parsedAlarms = useMemo(
+    () => parseAlarmPayload(props.alarms, alarmPriorityScale),
+    [props.alarms, alarmPriorityScale],
+  )
+  const alarms = parsedAlarms.records
+
+  // Stabilize hierarchy root by serialized content so unrelated prop updates (e.g. live alarm ticks)
+  // never produce a fresh rootNode reference that snaps the operator out of a mid-drill level.
+  const hierarchySignature = useMemo(() => {
+    try {
+      return JSON.stringify(props.hierarchy ?? null)
+    } catch {
+      return ''
+    }
+  }, [props.hierarchy])
   const rootNode = useMemo(
     () => resolveRootNode(props.hierarchy as HierarchyRootPayload | HierarchyNode),
-    [props.hierarchy],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hierarchySignature],
+  )
+
+  const alarmSummary = useMemo(
+    () =>
+      summarizeAlarms(alarms, {
+        mode: alarmAggregation,
+        rootPath: rootNode?.path,
+        explicitSummary: parsedAlarms.explicitSummary,
+      }),
+    [alarms, alarmAggregation, rootNode?.path, parsedAlarms.explicitSummary],
   )
 
   const [collapsed, setCollapsed] = useState(Boolean(props.collapsed))
   const [activeItemId, setActiveItemId] = useState(props.activeItemId || '')
   const [activePath, setActivePath] = useState(props.activePath || '')
+  const [activeView, setActiveView] = useState(props.activeView || '')
+  const [activeParams, setActiveParams] = useState<Record<string, unknown>>(props.activeParams ?? {})
   const [pathname, setPathname] = useState(() =>
     typeof window !== 'undefined' ? window.location.pathname : '',
   )
   const [expandedParents, setExpandedParents] = useState<Record<string, boolean>>({})
+  const [drillSectionOverrides, setDrillSectionOverrides] = useState<Record<string, boolean>>({})
   const [flyout, setFlyout] = useState<{
     section: SideNavSectionSpec
     top: number
@@ -348,6 +399,7 @@ export function SideNavComponent({
   const [searchQuery, setSearchQuery] = useState('')
   const [focusedIdx, setFocusedIdx] = useState(0)
 
+  const bodyRef = useRef<HTMLDivElement | null>(null)
   const foldedKey = props.storageKey ? `${props.storageKey}:folded` : ''
   const [foldedSections, setFoldedSections] = useState<Record<string, boolean>>(() => {
     const initial: Record<string, boolean> = {}
@@ -370,8 +422,23 @@ export function SideNavComponent({
 
   // Drilldown navigation stack (root -> ... -> current node)
   const [stack, setStack] = useState<HierarchyNode[]>(() =>
-    findStackForTarget(rootNode, props.activePath || props.activeItemId || ''),
+    findStackForTarget(
+      rootNode,
+      props.activePath || props.activeItemId || '',
+      props.activeView || '',
+      props.activeParams,
+    ),
   )
+
+  const activeParamsSig = useMemo(() => {
+    try {
+      return JSON.stringify(activeParams ?? {})
+    } catch {
+      return '{}'
+    }
+  }, [activeParams])
+
+  const lastActiveKeyRef = useRef(`${mode}|${activePath}|${activeItemId}|${activeView}|${activeParamsSig}`)
 
   useEffect(() => {
     setCollapsed(Boolean(props.collapsed))
@@ -386,10 +453,53 @@ export function SideNavComponent({
   }, [props.activePath])
 
   useEffect(() => {
-    if (mode === 'drilldown' && rootNode) {
-      setStack(findStackForTarget(rootNode, activePath || activeItemId))
+    if (props.activeView !== undefined) setActiveView(props.activeView)
+  }, [props.activeView])
+
+  useEffect(() => {
+    if (props.activeParams !== undefined) setActiveParams(props.activeParams)
+  }, [props.activeParams])
+
+  // Sync drilldown stack ONLY when active target changes or hierarchy content changes.
+  // If hierarchy refreshes while active target is unchanged, preserve the operator's current drill level.
+  useEffect(() => {
+    if (mode !== 'drilldown' || !rootNode) return
+    const nextActiveKey = `${mode}|${activePath}|${activeItemId}|${activeView}|${activeParamsSig}`
+    const activeChanged = nextActiveKey !== lastActiveKeyRef.current
+    lastActiveKeyRef.current = nextActiveKey
+
+    if (activeChanged) {
+      setStack(findStackForTarget(rootNode, activePath || activeItemId, activeView, activeParams))
+      return
     }
-  }, [mode, rootNode, activePath, activeItemId])
+
+    setStack((prev) => {
+      const preserved = rehydrateStackByIds(
+        rootNode,
+        prev.map((n) => n.id),
+      )
+      return preserved ?? findStackForTarget(rootNode, activePath || activeItemId, activeView, activeParams)
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, rootNode, activePath, activeItemId, activeView, activeParamsSig])
+
+  const focusFirstMenuItem = useCallback(() => {
+    if (typeof window === 'undefined') return
+    window.requestAnimationFrame(() => {
+      const container = bodyRef.current
+      if (!container) return
+      const first = container.querySelector<HTMLButtonElement>(
+        'button:not(:disabled):not([tabindex="-1"])',
+      )
+      first?.focus()
+    })
+  }, [])
+
+  useEffect(() => {
+    if (props.autoFocusFirst) {
+      focusFirstMenuItem()
+    }
+  }, [props.autoFocusFirst, focusFirstMenuItem])
 
   // Browser URL / Back-Forward sync
   useEffect(() => {
@@ -415,6 +525,9 @@ export function SideNavComponent({
     (item: SideNavItemSpec): boolean => {
       if (activeItemId && item.id === activeItemId) return true
       if (activePath && item.path && item.path === activePath) return true
+      if (activeView && item.view && displayMatchesActive({ view: item.view, params: item.params }, activeView, activeParams)) {
+        return true
+      }
       if (props.autoMatchUrl && item.url && pathname) {
         const cleanUrl = item.url.replace(/\/+$/, '') || '/'
         const cleanPath = pathname.replace(/\/+$/, '') || '/'
@@ -424,7 +537,7 @@ export function SideNavComponent({
       }
       return false
     },
-    [activeItemId, activePath, pathname, props.autoMatchUrl],
+    [activeItemId, activePath, activeView, activeParams, pathname, props.autoMatchUrl],
   )
 
   // Always auto-open the section that contains the active page
@@ -486,6 +599,12 @@ export function SideNavComponent({
         setActivePath(payload.path)
         store?.props.write('activePath', payload.path)
       }
+      if (payload.view) {
+        setActiveView(payload.view)
+        setActiveParams(payload.params ?? {})
+        store?.props.write('activeView', payload.view)
+        if (payload.params) store?.props.write('activeParams', payload.params)
+      }
       store?.props.write('activeItemId', payload.id)
       setFlyout(null)
       setSearchOpen(false)
@@ -504,65 +623,84 @@ export function SideNavComponent({
     [componentEvents, store],
   )
 
+  const stateRef = useRef({
+    collapsed,
+    activeItemId,
+    activePath,
+    foldedSections,
+    stack,
+  })
+  stateRef.current = { collapsed, activeItemId, activePath, foldedSections, stack }
+
   const drillIntoNode = useCallback(
     (node: HierarchyNode) => {
-      setStack((prev) => {
-        const next = [...prev, node]
-        componentEvents.fireComponentEvent('onLevelChange', {
-          id: node.id,
-          path: node.path ?? '',
-          kind: node.kind,
-          label: node.label,
-        })
-        return next
+      const next = [...stateRef.current.stack, node]
+      setStack(next)
+      componentEvents.fireComponentEvent('onLevelChange', {
+        id: node.id,
+        path: node.path ?? '',
+        kind: node.kind,
+        label: node.label,
       })
+      focusFirstMenuItem()
     },
-    [componentEvents],
+    [componentEvents, focusFirstMenuItem],
   )
 
   const drillToStackIndex = useCallback(
     (index: number) => {
-      setStack((prev) => {
-        const clamped = Math.max(0, Math.min(index, prev.length - 1))
-        const next = prev.slice(0, clamped + 1)
-        const target = next[next.length - 1]
-        if (target) {
-          componentEvents.fireComponentEvent('onLevelChange', {
-            id: target.id,
-            path: target.path ?? '',
-            kind: target.kind,
-            label: target.label,
-          })
-        }
-        return next
-      })
+      const prev = stateRef.current.stack
+      if (prev.length === 0) return
+      const clamped = Math.max(0, Math.min(index, prev.length - 1))
+      const next = prev.slice(0, clamped + 1)
+      const target = next[next.length - 1]
+      setStack(next)
+      if (target) {
+        componentEvents.fireComponentEvent('onLevelChange', {
+          id: target.id,
+          path: target.path ?? '',
+          kind: target.kind,
+          label: target.label,
+        })
+      }
+      focusFirstMenuItem()
     },
-    [componentEvents],
+    [componentEvents, focusFirstMenuItem],
   )
 
-  // Global Ctrl+K / Cmd+K search hotkey + Backspace drill-up in drilldown mode
+  // Global search hotkey (only bound when searchable AND an explicit non-empty hotkey is set)
+  const effectiveHotkey = props.searchable ? (props.searchHotkey || '').trim().toLowerCase() : ''
   useEffect(() => {
-    if (!props.searchable || typeof window === 'undefined') return
-    const hotkey = (props.searchHotkey || 'k').toLowerCase()
+    if (!effectiveHotkey || typeof window === 'undefined') return
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === hotkey) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === effectiveHotkey) {
         e.preventDefault()
         setSearchOpen((prev) => !prev)
         setSearchQuery('')
         setFocusedIdx(0)
-      } else if (e.key === 'Escape') {
-        if (searchOpen) setSearchOpen(false)
-        if (flyout) setFlyout(null)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [props.searchable, props.searchHotkey, searchOpen, flyout])
+  }, [effectiveHotkey])
+
+  // Escape closes search/flyout globally when open
+  useEffect(() => {
+    if ((!searchOpen && !flyout) || typeof window === 'undefined') return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (searchOpen) setSearchOpen(false)
+        else if (flyout) setFlyout(null)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [searchOpen, flyout])
 
   // Build searchable catalog across active mode
   const allSearchItems = useMemo<SearchableEntry[]>(() => {
     if (mode === 'drilldown') {
-      return flattenHierarchyForSearch(rootNode, alarms)
+      return flattenHierarchyForSearch(rootNode, alarms, alarmAggregation)
     }
     const list: SearchableEntry[] = []
     for (const sec of sections) {
@@ -581,14 +719,14 @@ export function SideNavComponent({
           sectionId: sec.id,
           keywords: [item.label, item.subtitle ?? '', sec.title, item.path ?? '', ...(item.keywords ?? [])].filter(Boolean),
           disabled: item.disabled,
-          alarm: resolveItemAlarm(item, alarms),
+          alarm: resolveItemAlarm(item, alarms, alarmAggregation, alarmPriorityScale),
         })
         item.children?.forEach(pushItem)
       }
       sec.items?.forEach(pushItem)
     }
     return list
-  }, [mode, rootNode, alarms, sections])
+  }, [mode, rootNode, alarms, alarmAggregation, alarmPriorityScale, sections])
 
   const filteredSearch = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -602,15 +740,6 @@ export function SideNavComponent({
       .slice(0, 16)
   }, [allSearchItems, searchQuery])
 
-  const stateRef = useRef({
-    collapsed,
-    activeItemId,
-    activePath,
-    foldedSections,
-    stack,
-  })
-  stateRef.current = { collapsed, activeItemId, activePath, foldedSections, stack }
-
   useForgeBridge(store, () => ({
     collapse: () => {
       setCollapsedState(true)
@@ -621,8 +750,9 @@ export function SideNavComponent({
       return true
     },
     toggleCollapse: () => {
-      setCollapsedState(!stateRef.current.collapsed)
-      return !stateRef.current.collapsed
+      const next = !stateRef.current.collapsed
+      setCollapsedState(next)
+      return next
     },
     isCollapsed: () => stateRef.current.collapsed,
     openSearch: () => {
@@ -635,12 +765,29 @@ export function SideNavComponent({
       setSearchOpen(false)
       return true
     },
+    focusFirst: () => {
+      focusFirstMenuItem()
+      return true
+    },
     setActive: (args: Record<string, unknown>) => {
       const target = String(args.target ?? '')
+      const pathArg = args.path !== undefined ? String(args.path) : target
       setActiveItemId(target)
-      setActivePath(target)
+      setActivePath(pathArg)
+      store?.props.write('activeItemId', target)
+      store?.props.write('activePath', pathArg)
       if (mode === 'drilldown' && rootNode) {
-        setStack(findStackForTarget(rootNode, target))
+        const next = findStackForTarget(rootNode, pathArg || target)
+        setStack(next)
+        const leaf = next[next.length - 1]
+        if (leaf) {
+          componentEvents.fireComponentEvent('onLevelChange', {
+            id: leaf.id,
+            path: leaf.path ?? '',
+            kind: leaf.kind,
+            label: leaf.label,
+          })
+        }
       }
       return target
     },
@@ -649,6 +796,15 @@ export function SideNavComponent({
       if (rootNode) {
         const next = findStackForTarget(rootNode, p)
         setStack(next)
+        const leaf = next[next.length - 1]
+        if (leaf) {
+          componentEvents.fireComponentEvent('onLevelChange', {
+            id: leaf.id,
+            path: leaf.path ?? '',
+            kind: leaf.kind,
+            label: leaf.label,
+          })
+        }
         return next.map((n) => n.path ?? n.id)
       }
       return []
@@ -686,10 +842,36 @@ export function SideNavComponent({
     },
   }))
 
-  const touchPx = Math.max(32, Number(props.touchTargetPx) || 36)
+  const explicitTouchPx = Number(props.touchTargetPx) || 0
   const navWidth = collapsed ? props.railWidth || '58px' : props.expandedWidth || '260px'
   const currentNode = stack[stack.length - 1] ?? rootNode
   const parentStack = stack.slice(0, -1)
+
+  // Rail sections: in sections mode use props.sections; in drilldown mode derive from rootNode.sections
+  // so collapsing a drilldown drawer never hides the equipment hierarchy.
+  const railSections = useMemo<SideNavSectionSpec[]>(() => {
+    if (mode !== 'drilldown' || sections.length > 0) return sections
+    if (!rootNode) return []
+    return (rootNode.sections ?? []).map((sec, sIdx) => ({
+      id: sec.id || `drill-sec-${sIdx}`,
+      title: sec.title,
+      icon: sIdx === 0 ? 'factory' : 'sliders',
+      items: (sec.items ?? []).map((entry, idx) => {
+        const isNode = isHierarchyNode(entry)
+        return {
+          id: entry.id || `${sec.title}-${idx}`,
+          label: entry.label,
+          subtitle: entry.subtitle,
+          icon: entry.icon || (isNode ? (entry.kind === 'service' ? 'wrench' : 'layers') : 'file-text'),
+          path: isNode ? entry.path : undefined,
+          view: entry.display?.view,
+          params: entry.display?.params,
+          level: entry.display?.level,
+          disabled: entry.disabled,
+        }
+      }),
+    }))
+  }, [mode, sections, rootNode])
 
   const iconCfg = props.iconStyle ?? {}
   const showIcons = iconCfg.show !== false
@@ -751,7 +933,7 @@ export function SideNavComponent({
     const active = isItemActive(item)
     const hasChildren = Boolean(item.children && item.children.length > 0)
     const childrenOpen = Boolean(expandedParents[item.id]) || Boolean(item.children?.some(isItemActive))
-    const itemAlarm = resolveItemAlarm(item, alarms)
+    const itemAlarm = resolveItemAlarm(item, alarms, alarmAggregation, alarmPriorityScale)
 
     return (
       <React.Fragment key={item.id}>
@@ -768,6 +950,12 @@ export function SideNavComponent({
             }
             if (hasChildren) {
               setExpandedParents((prev) => ({ ...prev, [item.id]: !childrenOpen }))
+            }
+            if (mode === 'drilldown' && rootNode && item.path) {
+              const targetStack = findStackForTarget(rootNode, item.path)
+              setStack(targetStack)
+              setCollapsedState(false)
+              return
             }
             emitNavigate({
               id: item.id,
@@ -824,12 +1012,58 @@ export function SideNavComponent({
   }
 
   const emitted = emit({ classes: ['forge-root', 'forge-sidenav', collapsed ? 'is-collapsed' : ''] })
-  const navVars: Record<string, string> = {
-    '--sn-row-height': `${touchPx}px`,
+  const navVars: Record<string, string> = {}
+  if (explicitTouchPx > 0) {
+    navVars['--sn-row-height'] = `${Math.max(mode === 'drilldown' ? 48 : 32, explicitTouchPx)}px`
   }
   if (iconCfg.color) navVars['--sn-icon-color'] = iconCfg.color
   if (iconCfg.activeColor) navVars['--sn-icon-active-color'] = iconCfg.activeColor
   if (iconCfg.radius) navVars['--sn-icon-radius'] = iconCfg.radius
+
+  const handleNavKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    const activeEl = document.activeElement as HTMLElement | null
+    const inInput = activeEl?.tagName === 'INPUT' || activeEl?.tagName === 'TEXTAREA'
+
+    if (e.key === 'Escape' && !searchOpen && !flyout) {
+      e.preventDefault()
+      componentEvents.fireComponentEvent('onClose', { reason: 'escape' })
+      return
+    }
+
+    if (inInput || searchOpen) return
+
+    if (
+      mode === 'drilldown' &&
+      (e.key === 'Backspace' || e.key === 'ArrowLeft') &&
+      stack.length > 1
+    ) {
+      e.preventDefault()
+      drillToStackIndex(stack.length - 2)
+      return
+    }
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+      const container = bodyRef.current
+      if (!container) return
+      const focusables = Array.from(
+        container.querySelectorAll<HTMLButtonElement>('button:not(:disabled):not([tabindex="-1"])'),
+      )
+      if (focusables.length === 0) return
+      e.preventDefault()
+      const idx = focusables.indexOf(activeEl as HTMLButtonElement)
+      if (e.key === 'Home') {
+        focusables[0].focus()
+      } else if (e.key === 'End') {
+        focusables[focusables.length - 1].focus()
+      } else if (e.key === 'ArrowDown') {
+        const next = idx < 0 ? 0 : (idx + 1) % focusables.length
+        focusables[next].focus()
+      } else {
+        const prev = idx <= 0 ? focusables.length - 1 : idx - 1
+        focusables[prev].focus()
+      }
+    }
+  }
 
   return (
     <nav
@@ -837,7 +1071,7 @@ export function SideNavComponent({
       aria-label={`${props.title || 'Plant'} navigation`}
       data-testid="forge-side-nav"
       data-mode={mode}
-      data-motion={props.motion === 'none' ? 'none' : 'smooth'}
+      data-motion={effectiveMotion}
       data-collapsed={collapsed ? 'true' : 'false'}
       data-active-style={activeStyle}
       data-surface={surface}
@@ -848,18 +1082,7 @@ export function SideNavComponent({
         ...navVars,
         width: navWidth,
       }}
-      onKeyDown={(e) => {
-        if (
-          mode === 'drilldown' &&
-          e.key === 'Backspace' &&
-          !searchOpen &&
-          stack.length > 1 &&
-          document.activeElement?.tagName !== 'INPUT'
-        ) {
-          e.preventDefault()
-          drillToStackIndex(stack.length - 2)
-        }
-      }}
+      onKeyDown={handleNavKeyDown}
     >
       {/* Header */}
       {showHeader && (
@@ -920,9 +1143,11 @@ export function SideNavComponent({
                 <Search size={14} />
                 <span>{props.searchPlaceholder || 'Search pages'}</span>
               </span>
-              <span className="forge-sidenav-kbd">
-                Ctrl {(props.searchHotkey || 'K').toUpperCase()}
-              </span>
+              {effectiveHotkey && (
+                <span className="forge-sidenav-kbd">
+                  Ctrl {effectiveHotkey.toUpperCase()}
+                </span>
+              )}
             </button>
           ) : (
             <button
@@ -968,12 +1193,14 @@ export function SideNavComponent({
       )}
 
       {/* Body */}
-      <div className="forge-sidenav-body">
+      <div className="forge-sidenav-body" ref={bodyRef}>
         {collapsed ? (
-          /* Collapsed Icon Rail (one icon per section, hover/click opens flyout) */
+          /* Collapsed Icon Rail (one icon per section; uses shape+number AlarmMark, never color-only) */
           <div className="forge-sidenav-rail-list" data-testid="forge-sidenav-rail">
-            {sections.map((sec) => {
-              const secAlarm = mergeAlarmStates(sec.items.map((i) => resolveItemAlarm(i, alarms)))
+            {railSections.map((sec) => {
+              const secAlarm = mergeAlarmStates(
+                sec.items.map((i) => resolveItemAlarm(i, alarms, alarmAggregation, alarmPriorityScale)),
+              )
               const isActiveSec = sec.id === activeSectionId
               return (
                 <div key={sec.id} className="forge-sidenav-rail-item">
@@ -1006,10 +1233,14 @@ export function SideNavComponent({
                       iconStrokeWidth,
                     )}
                     {secAlarm && (
-                      <span
-                        className="forge-sidenav-rail-dot"
-                        style={{ background: dotColorForPriority(secAlarm.priority) }}
-                      />
+                      <span className="forge-sidenav-rail-alarm" data-testid={`forge-sidenav-rail-alarm-${sec.id}`}>
+                        <AlarmMark
+                          priority={secAlarm.priority}
+                          unack={secAlarm.unack}
+                          showCount={false}
+                          size={13}
+                        />
+                      </span>
                     )}
                   </button>
                 </div>
@@ -1022,7 +1253,7 @@ export function SideNavComponent({
             {parentStack.length > 0 && (
               <div className="forge-sidenav-stack">
                 {parentStack.map((ancestor, idx) => {
-                  const ancAlarm = rollupAlarmsForPath(alarms, ancestor.path)
+                  const ancAlarm = rollupAlarmsForPath(alarms, ancestor.path, alarmAggregation)
                   return (
                     <button
                       key={`${ancestor.id}-${idx}`}
@@ -1033,7 +1264,7 @@ export function SideNavComponent({
                     >
                       <span className="forge-sidenav-item-main">
                         <ChevronLeft size={14} />
-                        <span className="forge-sidenav-stack-kind">{ancestor.kind}</span>
+                        <span className="forge-sidenav-stack-kind">{formatKindLabel(ancestor.kind)}</span>
                         <span className="forge-sidenav-item-label">{ancestor.label}</span>
                       </span>
                       {ancAlarm && (
@@ -1060,149 +1291,194 @@ export function SideNavComponent({
             {/* First Row: current level's primary display */}
             {currentNode.display && (
               <div className="forge-sidenav-section-items" style={{ marginBottom: 6 }}>
-                <button
-                  type="button"
-                  className={`forge-sidenav-item ${activePath === currentNode.path ? 'is-active' : ''}`}
-                  data-testid={`forge-sidenav-display-${currentNode.id}`}
-                  onClick={() =>
-                    emitNavigate({
-                      id: currentNode.id,
-                      label: currentNode.display!.label || currentNode.label,
-                      path: currentNode.path,
-                      view: currentNode.display!.view,
-                      params: currentNode.display!.params,
-                      level: currentNode.display!.level,
-                      kind: currentNode.kind,
-                    })
-                  }
-                >
-                  <span className="forge-sidenav-item-label">
-                    {currentNode.display.label || `${currentNode.label} overview`}
-                  </span>
-                  <span className="forge-sidenav-item-right">
-                    {activePath === currentNode.path && (
-                      <span className="forge-sidenav-here-chip">HERE</span>
-                    )}
-                    {currentNode.display.level && (
-                      <span className="forge-sidenav-level-tag">{currentNode.display.level}</span>
-                    )}
-                  </span>
-                </button>
+                {(() => {
+                  const isCurrentHere =
+                    Boolean(currentNode.path && activePath === currentNode.path) ||
+                    displayMatchesActive(currentNode.display, activeView, activeParams)
+                  return (
+                    <button
+                      type="button"
+                      className={`forge-sidenav-item ${isCurrentHere ? 'is-active' : ''}`}
+                      data-testid={`forge-sidenav-display-${currentNode.id}`}
+                      onClick={() =>
+                        emitNavigate({
+                          id: currentNode.id,
+                          label: currentNode.display!.label || currentNode.label,
+                          path: currentNode.path,
+                          view: currentNode.display!.view,
+                          params: currentNode.display!.params,
+                          level: currentNode.display!.level,
+                          kind: currentNode.kind,
+                        })
+                      }
+                    >
+                      <span className="forge-sidenav-item-label">
+                        {currentNode.display.label || `${currentNode.label} overview`}
+                      </span>
+                      <span className="forge-sidenav-item-right">
+                        {isCurrentHere && <span className="forge-sidenav-here-chip">HERE</span>}
+                        {currentNode.display.level && (
+                          <span className="forge-sidenav-level-tag">{currentNode.display.level}</span>
+                        )}
+                      </span>
+                    </button>
+                  )
+                })()}
               </div>
             )}
 
-            {/* Sections inside current drilldown level (list or 2-column grid) */}
-            {(currentNode.sections ?? []).map((sec, sIdx) => (
-              <div key={sec.id || `${currentNode.id}-sec-${sIdx}`} className="forge-sidenav-section">
-                <div className="forge-sidenav-section-head" style={{ cursor: 'default' }}>
-                  <span>{sec.title}</span>
+            {/* Sections inside current drilldown level (list or 2-column grid, optional collapsed schema 1.2) */}
+            {(currentNode.sections ?? []).map((sec, sIdx) => {
+              const secKey = `${currentNode.id}:${sec.id || sIdx}`
+              const containsActive = sectionContainsActive(sec, activePath, activeView, activeParams)
+              const hasCollapsedSchema = Boolean(sec.collapsed)
+              const override = drillSectionOverrides[secKey]
+              const isCollapsed =
+                hasCollapsedSchema && !containsActive && (override !== undefined ? override : true)
+
+              return (
+                <div key={secKey} className="forge-sidenav-section" data-testid={`forge-sidenav-drill-section-${sec.id || sIdx}`}>
+                  {hasCollapsedSchema ? (
+                    <button
+                      type="button"
+                      className="forge-sidenav-section-head"
+                      aria-expanded={!isCollapsed}
+                      data-testid={`forge-sidenav-drill-section-toggle-${sec.id || sIdx}`}
+                      onClick={() =>
+                        setDrillSectionOverrides((prev) => ({
+                          ...prev,
+                          [secKey]: !isCollapsed,
+                        }))
+                      }
+                    >
+                      <span>{sec.title}</span>
+                      <span className="forge-sidenav-item-right">
+                        <span className="forge-sidenav-section-count">{(sec.items ?? []).length}</span>
+                        {isCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+                      </span>
+                    </button>
+                  ) : (
+                    <div className="forge-sidenav-section-head" style={{ cursor: 'default' }}>
+                      <span>{sec.title}</span>
+                    </div>
+                  )}
+
+                  {!isCollapsed &&
+                    (sec.layout === 'grid' ? (
+                      <div className="forge-sidenav-grid">
+                        {(sec.items ?? []).map((entry, idx) => {
+                          const isNode = isHierarchyNode(entry)
+                          const nodeAlarm = isNode
+                            ? rollupAlarmsForPath(alarms, entry.path, alarmAggregation)
+                            : null
+                          const isHere =
+                            Boolean(isNode && entry.path && entry.path === activePath) ||
+                            displayMatchesActive(entry.display, activeView, activeParams)
+                          return (
+                            <button
+                              key={entry.id || `${sec.title}-${idx}`}
+                              type="button"
+                              disabled={Boolean(entry.disabled)}
+                              className={`forge-sidenav-grid-tile ${isHere ? 'is-active' : ''}`}
+                              data-testid={`forge-sidenav-grid-${entry.id || idx}`}
+                              onClick={() => {
+                                if (isNode && entry.kind !== 'cm' && entry.sections?.length) {
+                                  drillIntoNode(entry)
+                                } else if (entry.display) {
+                                  emitNavigate({
+                                    id: entry.id || entry.label,
+                                    label: entry.label,
+                                    path: isNode ? entry.path : undefined,
+                                    view: entry.display.view,
+                                    params: entry.display.params,
+                                    level: entry.display.level,
+                                    kind: isNode ? entry.kind : 'link',
+                                  })
+                                }
+                              }}
+                            >
+                              <span className="forge-sidenav-item-label">{entry.label}</span>
+                              <span className="forge-sidenav-item-right">
+                                {nodeAlarm && (
+                                  <AlarmMark
+                                    priority={nodeAlarm.priority}
+                                    count={nodeAlarm.count}
+                                    unack={nodeAlarm.unack}
+                                    compact
+                                  />
+                                )}
+                                {isNode && entry.kind !== 'cm' && entry.sections?.length ? (
+                                  <ChevronRight size={13} />
+                                ) : null}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <div className="forge-sidenav-section-items">
+                        {(sec.items ?? []).map((entry, idx) => {
+                          const isNode = isHierarchyNode(entry)
+                          const canDrill = Boolean(isNode && entry.kind !== 'cm' && entry.sections?.length)
+                          const nodeAlarm = isNode
+                            ? rollupAlarmsForPath(alarms, entry.path, alarmAggregation)
+                            : null
+                          const isHere =
+                            Boolean(isNode && entry.path && entry.path === activePath) ||
+                            displayMatchesActive(entry.display, activeView, activeParams)
+                          const display = entry.display
+                          return (
+                            <button
+                              key={entry.id || `${sec.title}-${idx}`}
+                              type="button"
+                              disabled={Boolean(entry.disabled)}
+                              className={`forge-sidenav-item ${isHere ? 'is-active' : ''}`}
+                              data-testid={`forge-sidenav-node-${entry.id || idx}`}
+                              onClick={() => {
+                                if (canDrill && isNode) {
+                                  drillIntoNode(entry)
+                                } else if (display) {
+                                  emitNavigate({
+                                    id: entry.id || entry.label,
+                                    label: entry.label,
+                                    path: isNode ? entry.path : undefined,
+                                    view: display.view,
+                                    params: display.params,
+                                    level: display.level,
+                                    kind: isNode ? entry.kind : 'link',
+                                  })
+                                }
+                              }}
+                            >
+                              <span className="forge-sidenav-item-text">
+                                <span className="forge-sidenav-item-label">{entry.label}</span>
+                                {entry.subtitle && (
+                                  <span className="forge-sidenav-item-sub">{entry.subtitle}</span>
+                                )}
+                              </span>
+                              <span className="forge-sidenav-item-right">
+                                {isHere && <span className="forge-sidenav-here-chip">HERE</span>}
+                                {nodeAlarm && (
+                                  <AlarmMark
+                                    priority={nodeAlarm.priority}
+                                    count={nodeAlarm.count}
+                                    unack={nodeAlarm.unack}
+                                    compact
+                                  />
+                                )}
+                                {!canDrill && display?.level && (
+                                  <span className="forge-sidenav-level-tag">{display.level}</span>
+                                )}
+                                {canDrill && <ChevronRight size={14} />}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    ))}
                 </div>
-                {sec.layout === 'grid' ? (
-                  <div className="forge-sidenav-grid">
-                    {(sec.items ?? []).map((entry, idx) => {
-                      const isNode = isHierarchyNode(entry)
-                      const nodeAlarm = isNode ? rollupAlarmsForPath(alarms, entry.path) : null
-                      const isHere = Boolean(isNode && entry.path && entry.path === activePath)
-                      return (
-                        <button
-                          key={entry.id || `${sec.title}-${idx}`}
-                          type="button"
-                          disabled={Boolean(entry.disabled)}
-                          className={`forge-sidenav-grid-tile ${isHere ? 'is-active' : ''}`}
-                          data-testid={`forge-sidenav-grid-${entry.id || idx}`}
-                          onClick={() => {
-                            if (isNode && entry.kind !== 'cm' && entry.sections?.length) {
-                              drillIntoNode(entry)
-                            } else if (entry.display) {
-                              emitNavigate({
-                                id: entry.id || entry.label,
-                                label: entry.label,
-                                path: isNode ? entry.path : undefined,
-                                view: entry.display.view,
-                                params: entry.display.params,
-                                level: entry.display.level,
-                                kind: isNode ? entry.kind : 'link',
-                              })
-                            }
-                          }}
-                        >
-                          <span className="forge-sidenav-item-label">{entry.label}</span>
-                          <span className="forge-sidenav-item-right">
-                            {nodeAlarm && (
-                              <AlarmMark
-                                priority={nodeAlarm.priority}
-                                count={nodeAlarm.count}
-                                unack={nodeAlarm.unack}
-                                compact
-                              />
-                            )}
-                            {isNode && entry.kind !== 'cm' && entry.sections?.length ? (
-                              <ChevronRight size={13} />
-                            ) : null}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                ) : (
-                  <div className="forge-sidenav-section-items">
-                    {(sec.items ?? []).map((entry, idx) => {
-                      const isNode = isHierarchyNode(entry)
-                      const canDrill = Boolean(isNode && entry.kind !== 'cm' && entry.sections?.length)
-                      const nodeAlarm = isNode ? rollupAlarmsForPath(alarms, entry.path) : null
-                      const isHere = Boolean(isNode && entry.path && entry.path === activePath)
-                      const display = entry.display
-                      return (
-                        <button
-                          key={entry.id || `${sec.title}-${idx}`}
-                          type="button"
-                          disabled={Boolean(entry.disabled)}
-                          className={`forge-sidenav-item ${isHere ? 'is-active' : ''}`}
-                          data-testid={`forge-sidenav-node-${entry.id || idx}`}
-                          onClick={() => {
-                            if (canDrill && isNode) {
-                              drillIntoNode(entry)
-                            } else if (display) {
-                              emitNavigate({
-                                id: entry.id || entry.label,
-                                label: entry.label,
-                                path: isNode ? entry.path : undefined,
-                                view: display.view,
-                                params: display.params,
-                                level: display.level,
-                                kind: isNode ? entry.kind : 'link',
-                              })
-                            }
-                          }}
-                        >
-                          <span className="forge-sidenav-item-text">
-                            <span className="forge-sidenav-item-label">{entry.label}</span>
-                            {entry.subtitle && (
-                              <span className="forge-sidenav-item-sub">{entry.subtitle}</span>
-                            )}
-                          </span>
-                          <span className="forge-sidenav-item-right">
-                            {isHere && <span className="forge-sidenav-here-chip">HERE</span>}
-                            {nodeAlarm && (
-                              <AlarmMark
-                                priority={nodeAlarm.priority}
-                                count={nodeAlarm.count}
-                                unack={nodeAlarm.unack}
-                                compact
-                              />
-                            )}
-                            {!canDrill && display?.level && (
-                              <span className="forge-sidenav-level-tag">{display.level}</span>
-                            )}
-                            {canDrill && <ChevronRight size={14} />}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
-            ))}
+              )
+            })}
           </div>
         ) : (
           /* Classic Sticky Collapsible Sections Mode */
@@ -1307,99 +1583,122 @@ export function SideNavComponent({
         </div>
       )}
 
-      {/* Built-in Ctrl+K / Cmd+K Quick Search Modal */}
-      {searchOpen && (
-        <div
-          className="forge-sidenav-search-overlay"
-          data-testid="forge-sidenav-search-modal"
-          onClick={() => setSearchOpen(false)}
-        >
-          <div
-            className="forge-sidenav-search-dialog"
-            role="dialog"
-            aria-label="Search navigation"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="forge-sidenav-search-input-row">
-              <Search size={16} />
-              <input
-                type="text"
-                autoFocus
-                className="forge-sidenav-search-input"
-                placeholder={`${props.searchPlaceholder || 'Search pages'}...`}
-                value={searchQuery}
-                data-testid="forge-sidenav-search-input"
-                onChange={(e) => {
-                  setSearchQuery(e.target.value)
-                  setFocusedIdx(0)
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown') {
-                    e.preventDefault()
-                    setFocusedIdx((i) => Math.min(i + 1, Math.max(0, filteredSearch.length - 1)))
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault()
-                    setFocusedIdx((i) => Math.max(0, i - 1))
-                  } else if (e.key === 'Enter' && filteredSearch[focusedIdx]) {
-                    e.preventDefault()
-                    const chosen = filteredSearch[focusedIdx]
-                    if (!chosen.disabled) {
-                      emitNavigate(chosen)
+      {/* Quick Search: inline inside drawer (never covers alarm banner) or centered modal */}
+      {searchOpen &&
+        (() => {
+          const searchBody = (
+            <>
+              <div className="forge-sidenav-search-input-row">
+                <Search size={16} />
+                <input
+                  type="text"
+                  autoFocus
+                  className="forge-sidenav-search-input"
+                  placeholder={`${props.searchPlaceholder || 'Search pages'}...`}
+                  value={searchQuery}
+                  data-testid="forge-sidenav-search-input"
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setFocusedIdx(0)
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown') {
+                      e.preventDefault()
+                      setFocusedIdx((i) => Math.min(i + 1, Math.max(0, filteredSearch.length - 1)))
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault()
+                      setFocusedIdx((i) => Math.max(0, i - 1))
+                    } else if (e.key === 'Enter' && filteredSearch[focusedIdx]) {
+                      e.preventDefault()
+                      const chosen = filteredSearch[focusedIdx]
+                      if (!chosen.disabled) {
+                        emitNavigate(chosen)
+                      }
+                    } else if (e.key === 'Escape') {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      setSearchOpen(false)
                     }
-                  } else if (e.key === 'Escape') {
-                    e.preventDefault()
-                    setSearchOpen(false)
-                  }
-                }}
-              />
-              <button
-                type="button"
-                className="forge-sidenav-icon-btn"
-                aria-label="Close search"
-                onClick={() => setSearchOpen(false)}
-              >
-                <X size={15} />
-              </button>
-            </div>
-            <div className="forge-sidenav-search-results">
-              {filteredSearch.length === 0 ? (
-                <div className="forge-sidenav-search-empty">No matching pages or equipment found.</div>
-              ) : (
-                filteredSearch.map((entry, idx) => (
-                  <button
-                    key={entry.key}
-                    type="button"
-                    disabled={Boolean(entry.disabled)}
-                    className={`forge-sidenav-search-result ${idx === focusedIdx ? 'is-focused' : ''}`}
-                    data-testid={`forge-sidenav-search-result-${idx}`}
-                    onMouseEnter={() => setFocusedIdx(idx)}
-                    onClick={() => emitNavigate(entry)}
-                  >
-                    <span className="forge-sidenav-item-text">
-                      <span className="forge-sidenav-item-label">{entry.label}</span>
-                      <span className="forge-sidenav-item-sub">
-                        {entry.group}
-                        {entry.subtitle && entry.subtitle !== entry.group ? ` · ${entry.subtitle}` : ''}
+                  }}
+                />
+                <button
+                  type="button"
+                  className="forge-sidenav-icon-btn"
+                  aria-label="Close search"
+                  onClick={() => setSearchOpen(false)}
+                >
+                  <X size={15} />
+                </button>
+              </div>
+              <div className="forge-sidenav-search-results">
+                {filteredSearch.length === 0 ? (
+                  <div className="forge-sidenav-search-empty">No matching pages or equipment found.</div>
+                ) : (
+                  filteredSearch.map((entry, idx) => (
+                    <button
+                      key={entry.key}
+                      type="button"
+                      disabled={Boolean(entry.disabled)}
+                      className={`forge-sidenav-search-result ${idx === focusedIdx ? 'is-focused' : ''}`}
+                      data-testid={`forge-sidenav-search-result-${idx}`}
+                      onMouseEnter={() => setFocusedIdx(idx)}
+                      onClick={() => emitNavigate(entry)}
+                    >
+                      <span className="forge-sidenav-item-text">
+                        <span className="forge-sidenav-item-label">{entry.label}</span>
+                        <span className="forge-sidenav-item-sub">
+                          {entry.group}
+                          {entry.subtitle && entry.subtitle !== entry.group ? ` · ${entry.subtitle}` : ''}
+                        </span>
                       </span>
-                    </span>
-                    <span className="forge-sidenav-item-right">
-                      {entry.alarm && (
-                        <AlarmMark
-                          priority={entry.alarm.priority}
-                          count={entry.alarm.count}
-                          unack={entry.alarm.unack}
-                          compact
-                        />
-                      )}
-                      {entry.level && <span className="forge-sidenav-level-tag">{entry.level}</span>}
-                    </span>
-                  </button>
-                ))
-              )}
+                      <span className="forge-sidenav-item-right">
+                        {entry.alarm && (
+                          <AlarmMark
+                            priority={entry.alarm.priority}
+                            count={entry.alarm.count}
+                            unack={entry.alarm.unack}
+                            compact
+                          />
+                        )}
+                        {entry.level && <span className="forge-sidenav-level-tag">{entry.level}</span>}
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          )
+
+          if (searchPosition === 'inline') {
+            return (
+              <div
+                className="forge-sidenav-inline-search"
+                role="search"
+                aria-label="Search navigation"
+                data-testid="forge-sidenav-search-inline"
+              >
+                {searchBody}
+              </div>
+            )
+          }
+
+          return (
+            <div
+              className="forge-sidenav-search-overlay"
+              data-testid="forge-sidenav-search-modal"
+              onClick={() => setSearchOpen(false)}
+            >
+              <div
+                className="forge-sidenav-search-dialog"
+                role="dialog"
+                aria-label="Search navigation"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {searchBody}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          )
+        })()}
     </nav>
   )
 }
@@ -1438,6 +1737,8 @@ export class SideNavMeta implements ComponentMeta {
       classNames: (tree.read('classNames', {}) as SideNavClassNamesSpec) ?? {},
       activeItemId: tree.readString('activeItemId', ''),
       activePath: tree.readString('activePath', ''),
+      activeView: tree.readString('activeView', ''),
+      activeParams: (tree.read('activeParams', {}) as Record<string, unknown>) ?? {},
       autoMatchUrl: tree.readBoolean('autoMatchUrl', true),
       collapsed: tree.readBoolean('collapsed', false),
       collapsible: tree.readBoolean('collapsible', true),
@@ -1446,10 +1747,17 @@ export class SideNavMeta implements ComponentMeta {
       railWidth: tree.readString('railWidth', '58px'),
       searchable: tree.readBoolean('searchable', true),
       searchPlaceholder: tree.readString('searchPlaceholder', 'Search pages'),
-      searchHotkey: tree.readString('searchHotkey', 'k'),
+      searchHotkey: tree.readString('searchHotkey', ''),
+      searchPosition:
+        (tree.readString('searchPosition', 'auto') as SideNavProps['searchPosition']) ?? 'auto',
       showAlarmSummary: tree.readBoolean('showAlarmSummary', false),
-      motion: (tree.readString('motion', 'smooth') as 'smooth' | 'none') ?? 'smooth',
-      touchTargetPx: tree.readNumber('touchTargetPx', 36),
+      alarmAggregation:
+        (tree.readString('alarmAggregation', 'rollup') as AlarmAggregationMode) ?? 'rollup',
+      alarmPriorityScale:
+        (tree.readString('alarmPriorityScale', 'named') as AlarmPriorityScale) ?? 'named',
+      motion: (tree.readString('motion', 'auto') as SideNavProps['motion']) ?? 'auto',
+      touchTargetPx: tree.readNumber('touchTargetPx', 0),
+      autoFocusFirst: tree.readBoolean('autoFocusFirst', false),
       storageKey: tree.readString('storageKey', 'forge-side-nav'),
       sections: (tree.readArray('sections', []) as SideNavSectionSpec[]) ?? [],
       hierarchy: (tree.read('hierarchy', {}) as Record<string, unknown>) ?? {},

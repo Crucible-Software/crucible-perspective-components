@@ -5,13 +5,14 @@
 .forge-sidenav {
   --sn-bg: var(--hmi-chrome-bg, var(--forge-surface-elevated, #ffffff));
   --sn-fg: var(--hmi-chrome-fg, var(--forge-text, #0f172a));
-  --sn-secondary: var(--hmi-graphic-line-process, var(--forge-text-muted, #475569));
+  --sn-secondary: var(--hmi-graphic-lineProcess, var(--forge-text-muted, #475569));
   --sn-inset: var(--hmi-surface-inset, var(--forge-surface, #f1f5f9));
   --sn-border: var(--hmi-border-panel, var(--forge-border-subtle, #e2e8f0));
   --sn-accent: var(--hmi-chrome-accent, var(--forge-accent, #2563eb));
   --sn-accent-soft: color-mix(in srgb, var(--sn-accent) 13%, transparent);
   --sn-accent-border: color-mix(in srgb, var(--sn-accent) 32%, transparent);
-  --sn-row-height: var(--hmi-text-touch-target, 36px);
+  --sn-row-height: var(--hmi-text-touchTarget, 36px);
+  --sn-chrome-case: var(--hmi-chrome-textTransform, none);
   --sn-icon-color: var(--sn-secondary);
   --sn-icon-active-color: var(--sn-accent);
   --sn-icon-radius: var(--forge-radius, 6px);
@@ -29,6 +30,10 @@
   transition: width 160ms ease;
 }
 
+.forge-sidenav[data-mode='drilldown'] {
+  --sn-row-height: var(--hmi-text-touchTarget, 48px);
+}
+
 /* Surface presets */
 .forge-sidenav[data-surface='subtle'] {
   --sn-bg: var(--hmi-chrome-bg, var(--forge-surface, #f8fafc));
@@ -37,16 +42,16 @@
 
 .forge-sidenav[data-surface='elevated'] {
   --sn-bg: var(--hmi-chrome-bg, var(--forge-surface-elevated, #ffffff));
-  box-shadow: var(--forge-shadow-sm);
+  box-shadow: var(--hmi-elevation-1, var(--forge-shadow-sm));
 }
 
 .forge-sidenav[data-surface='inverted'] {
-  --sn-bg: #0f172a;
-  --sn-fg: #f8fafc;
-  --sn-secondary: #94a3b8;
-  --sn-inset: #1e293b;
-  --sn-border: #1e293b;
-  --sn-accent: var(--hmi-chrome-accent, var(--forge-accent, #38bdf8));
+  --sn-bg: var(--hmi-surface-inverted, var(--forge-inverted-bg));
+  --sn-fg: var(--hmi-chrome-fg-inverted, var(--forge-inverted-fg));
+  --sn-secondary: var(--hmi-graphic-lineProcess-inverted, var(--forge-inverted-muted));
+  --sn-inset: var(--hmi-surface-inset-inverted, var(--forge-inverted-inset));
+  --sn-border: var(--hmi-border-panel-inverted, var(--forge-inverted-border));
+  --sn-accent: var(--hmi-chrome-accent-inverted, var(--forge-inverted-accent));
   --sn-accent-soft: color-mix(in srgb, var(--sn-accent) 20%, transparent);
   --sn-accent-border: color-mix(in srgb, var(--sn-accent) 44%, transparent);
 }
@@ -561,7 +566,7 @@
 }
 
 .forge-sidenav-alarm-wrap.is-unack .forge-sidenav-alarm-svg {
-  animation: forge-alarm-blink 1s step-end infinite;
+  animation: forge-alarm-blink var(--hmi-motion-blinkUnack, 500ms) step-end infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -570,7 +575,24 @@
   }
 }
 
-/* Drilldown Stack, Level Header & 2-Column Unit Grid */
+/* Drilldown Stack, Level Header, Collapsible Sections & 2-Column Unit Grid */
+.forge-sidenav[data-mode='drilldown'] .forge-sidenav-section-head {
+  text-transform: var(--sn-chrome-case);
+  letter-spacing: 0.01em;
+  font-size: 12px;
+  min-height: var(--sn-row-height);
+}
+
+.forge-sidenav-section-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sn-inset);
+  color: var(--sn-secondary);
+}
+
 .forge-sidenav-stack {
   display: flex;
   flex-direction: column;
@@ -602,10 +624,10 @@
 }
 
 .forge-sidenav-stack-kind {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: var(--sn-chrome-case);
+  letter-spacing: 0.02em;
   color: var(--sn-secondary);
 }
 
@@ -618,6 +640,7 @@
 .forge-sidenav-level-title {
   font-size: 15px;
   font-weight: 700;
+  text-transform: var(--sn-chrome-case);
   color: var(--sn-fg);
 }
 
@@ -707,14 +730,15 @@
   color: var(--sn-accent);
 }
 
-.forge-sidenav-rail-dot {
+.forge-sidenav-rail-alarm {
   position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  border: 1.5px solid var(--sn-bg);
+  top: -3px;
+  right: -3px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .forge-root.forge-sidenav-flyout,
@@ -730,15 +754,15 @@
   border-radius: 9px;
   border: 1px solid var(--sn-border);
   background: var(--sn-bg);
-  box-shadow: var(--forge-shadow-lg);
+  box-shadow: var(--hmi-elevation-3, var(--forge-shadow-lg));
 }
 
 .forge-sidenav-flyout-title {
   padding: 5px 9px 6px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: var(--sn-chrome-case);
   color: var(--sn-secondary);
   border-bottom: 1px solid var(--sn-border);
   margin-bottom: 4px;
@@ -759,17 +783,33 @@
   padding: 8px 6px;
 }
 
+/* Inline Search (stays inside drawer, never covers top bar or alarm banner) */
+.forge-sidenav-inline-search {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--sn-bg);
+  display: flex;
+  flex-direction: column;
+  color: var(--sn-fg);
+}
+
+.forge-sidenav-inline-search .forge-sidenav-search-results {
+  flex: 1 1 auto;
+  max-height: none;
+}
+
 /* Search Modal */
 .forge-sidenav-search-overlay {
   position: fixed;
   inset: 0;
   z-index: 1300;
-  background: rgba(15, 23, 42, 0.42);
+  background: var(--hmi-surface-scrim, rgba(15, 23, 42, 0.42));
   backdrop-filter: blur(2px);
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 12vh;
+  padding-top: var(--sn-modal-top, 12vh);
 }
 
 .forge-sidenav-search-dialog {

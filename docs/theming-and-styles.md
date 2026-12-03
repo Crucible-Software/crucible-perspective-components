@@ -34,10 +34,18 @@ When a custom Perspective theme publishes ISA-101 chrome and alarm custom proper
 | Side Nav Role | Cascade Order |
 |---|---|
 | Chrome background / foreground | `var(--hmi-chrome-bg, var(--forge-surface-elevated))` / `var(--hmi-chrome-fg, var(--forge-text))` |
+| Secondary text | `var(--hmi-graphic-lineProcess, var(--forge-text-muted))` |
 | Active / inset surface | `var(--hmi-surface-inset, var(--forge-surface))` |
 | Panel border & accent | `var(--hmi-border-panel, var(--forge-border-subtle))` / `var(--hmi-chrome-accent, var(--forge-accent))` |
-| Touch target row height | `var(--hmi-text-touch-target, 36px)` (overridable per component via `props.touchTargetPx`) |
-| ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic` (with redundant shape + number coding and neutral row chrome) |
+| Touch target row height | `var(--hmi-text-touchTarget, 48px)` in `drilldown` (`60px` in Daylight) / `36px` in `sections` (when `props.touchTargetPx == 0`) |
+| Unack alarm blink rate | `var(--hmi-motion-blinkUnack, 500ms)` (respecting `prefers-reduced-motion`; zero other animation in `drilldown` mode) |
+| Chrome text casing | `var(--hmi-chrome-textTransform, none)` (sentence case by default; uppercase only when a brand theme sets it) |
+| ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic`, `--hmi-on-alarm-light` / `--hmi-on-alarm-dark` (light text on P1/P4, dark text on P2/P3/D, neutral row chrome) |
+
+#### Alarm Counting & Priority Scale Contracts (`props.alarmAggregation`, `props.alarmPriorityScale`)
+- **`alarmAggregation: "rollup"` (default):** Feed leaf equipment / UDT instance alarm records (array, `{ alarms: [...] }`, or keyed map). `forge.ui.side-nav` rolls up counts by strict path prefix (`path === prefix || path.startsWith(prefix + '/')`) and sums all leaves for the header summary strip.
+- **`alarmAggregation: "exact"`:** Feed gateway pre-rolled-up counts keyed directly by menu path. Each row reads **only** its exact `path` key and the header summary reads only the root path (or `alarms.summary`), preventing double counting.
+- **`alarmPriorityScale`:** Defaults to `"named"` (`p1`..`p4`, `critical`/`high`/`medium`/`low`, `diagnostic`/`diag`/`d`) so bare numeric values from Ignition (`1 = Low`, `4 = Critical`) can never be silently inverted. Set `"ignition"` (`4=P1..1=P4, 0=D`) or `"isa"` (`1=P1..4=P4, 5=D`) to parse numeric priorities explicitly.
 
 In addition to CSS tokens and `props.style`, `forge.ui.side-nav` exposes first-class styling props that integrate directly with Ignition Perspective themes, Designer Style Classes, and Forge `fg-*` utilities:
 

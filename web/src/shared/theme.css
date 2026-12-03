@@ -20,9 +20,16 @@
   --forge-warning-soft: color-mix(in srgb, var(--forge-warning) 16%, transparent);
   --forge-success: var(--qual-good, #16a34a);
   --forge-success-soft: color-mix(in srgb, var(--forge-success) 14%, transparent);
+  --forge-inverted-bg: var(--neutral-100, #0f172a);
+  --forge-inverted-fg: var(--neutral-10, #f8fafc);
+  --forge-inverted-muted: var(--neutral-50, #94a3b8);
+  --forge-inverted-inset: var(--neutral-90, #1e293b);
+  --forge-inverted-border: var(--neutral-80, #1e293b);
+  --forge-inverted-accent: var(--info, #38bdf8);
   --forge-radius: 6px;
   --forge-radius-sm: 4px;
   --forge-radius-lg: 10px;
+  --forge-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
   --forge-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
   --forge-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.22);
   --forge-ring: 0 0 0 2px var(--forge-accent-soft);
