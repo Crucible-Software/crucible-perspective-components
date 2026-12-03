@@ -1,0 +1,395 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": { "height": 860, "width": 1280 }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": { "name": "root" },
+    "props": {
+      "direction": "row",
+      "style": { "height": "100vh", "overflow": "hidden" }
+    },
+    "children": [
+      {
+        "type": "forge.ui.side-nav",
+        "meta": { "name": "PlantSideNav" },
+        "position": { "basis": "auto", "shrink": 0 },
+        "props": {
+          "mode": "sections",
+          "title": "Plant",
+          "siteCode": "PL01",
+          "activeItemId": "calibration",
+          "autoMatchUrl": false,
+          "collapsible": true,
+          "expandedWidth": "252px",
+          "railWidth": "58px",
+          "searchable": true,
+          "searchPlaceholder": "Search pages",
+          "searchHotkey": "k",
+          "showAlarmSummary": false,
+          "motion": "smooth",
+          "touchTargetPx": 34,
+          "storageKey": "forge-showcase-sidenav",
+          "sections": [
+            {
+              "id": "overview",
+              "title": "Overview",
+              "icon": "layout-dashboard",
+              "items": [
+                { "id": "dashboard", "label": "Dashboard", "icon": "layout-dashboard", "badge": 1, "keywords": ["home", "kpi"] },
+                { "id": "plant-floor", "label": "Plant floor", "icon": "factory", "keywords": ["live", "areas"] },
+                { "id": "shift-handover", "label": "Shift handover", "icon": "clipboard-list", "keywords": ["notes", "shift"] },
+                { "id": "my-tasks", "label": "My tasks", "icon": "check-circle" }
+              ]
+            },
+            {
+              "id": "production",
+              "title": "Production",
+              "icon": "layers",
+              "items": [
+                { "id": "lines", "label": "Lines", "icon": "activity" },
+                { "id": "work-orders", "label": "Work orders", "icon": "clipboard-list", "badge": 98, "keywords": ["wo", "orders"] },
+                { "id": "schedule", "label": "Schedule", "icon": "calendar", "badge": 3 },
+                { "id": "recipes", "label": "Recipes", "icon": "flask-conical" },
+                { "id": "batches", "label": "Batches", "icon": "layers", "keywords": ["lot", "sfc"] }
+              ]
+            },
+            {
+              "id": "quality",
+              "title": "Quality",
+              "icon": "flask-conical",
+              "items": [
+                { "id": "inspections", "label": "Inspections", "icon": "check-circle" },
+                { "id": "holds", "label": "Holds", "icon": "shield-alert", "badge": 4, "badgeVariant": "danger", "alarm": { "priority": "p1", "count": 1, "unack": true } },
+                { "id": "ncr", "label": "Nonconformances", "icon": "file-text", "badge": 1, "keywords": ["ncr", "quality"] },
+                { "id": "spc", "label": "SPC charts", "icon": "bar-chart-3" }
+              ]
+            },
+            {
+              "id": "maintenance",
+              "title": "Maintenance",
+              "icon": "wrench",
+              "items": [
+                { "id": "work-requests", "label": "Work requests", "icon": "wrench", "badge": 5 },
+                { "id": "pm-plans", "label": "Preventive plans", "icon": "calendar" },
+                { "id": "assets", "label": "Assets", "icon": "cpu" },
+                { "id": "downtime", "label": "Downtime", "icon": "activity", "badge": 8, "badgeVariant": "warning", "alarm": { "priority": "p2", "count": 2, "unack": false } },
+                { "id": "calibration", "label": "Calibration", "icon": "gauge", "keywords": ["gauges", "instruments"] }
+              ]
+            },
+            {
+              "id": "inventory",
+              "title": "Inventory",
+              "icon": "package",
+              "items": [
+                {
+                  "id": "stock",
+                  "label": "Stock",
+                  "icon": "package",
+                  "badge": 6,
+                  "children": [
+                    { "id": "raw-materials", "label": "Raw materials" },
+                    { "id": "finished-goods", "label": "Finished goods" }
+                  ]
+                },
+                { "id": "receive", "label": "Receive", "icon": "truck" },
+                { "id": "shipping", "label": "Shipping", "icon": "truck" }
+              ]
+            },
+            {
+              "id": "reporting",
+              "title": "Reporting",
+              "icon": "bar-chart-3",
+              "items": [
+                { "id": "oee", "label": "OEE", "icon": "bar-chart-3", "badge": 7 },
+                { "id": "energy", "label": "Energy", "icon": "thermometer" }
+              ]
+            },
+            {
+              "id": "admin",
+              "title": "Admin",
+              "icon": "settings",
+              "items": [
+                { "id": "users", "label": "Users", "icon": "users" },
+                { "id": "system-settings", "label": "System settings", "icon": "settings" },
+                { "id": "archive", "label": "Archive (no access)", "icon": "file-text", "disabled": true }
+              ]
+            }
+          ],
+          "footerItems": [
+            { "id": "all-demos", "label": "All demos", "icon": "home", "url": "/" }
+          ]
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "MainWorkspace" },
+        "position": { "grow": 1, "basis": "0px" },
+        "props": {
+          "direction": "column",
+          "style": { "overflow": "auto", "padding": "24px", "gap": "20px" }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "TopHeader" },
+            "props": {
+              "direction": "row",
+              "justify": "space-between",
+              "alignItems": "center",
+              "style": { "gap": "12px", "flexWrap": "wrap" }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": { "name": "PageTitle" },
+                "props": {
+                  "text": "Forge UI Kit — Side Nav Showcase (Sections Rail + ISA-95 Drilldown Drawer)",
+                  "style": { "classes": "fg-text-lg fg-font-bold" }
+                }
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "HeaderActions" },
+                "props": { "direction": "row", "style": { "gap": "8px", "alignItems": "center" } },
+                "children": [
+                  {
+                    "type": "ia.input.button",
+                    "meta": { "name": "ToggleThemeBtn" },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "type": "script",
+                          "scope": "G",
+                          "config": {
+                            "script": "\tself.session.props.theme = 'light' if self.session.props.theme == 'dark' else 'dark'"
+                          }
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": "Toggle Ignition Theme",
+                      "style": { "classes": "fg-btn" }
+                    }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "CoreLink" },
+                    "props": { "text": "Core 8", "url": "/", "style": { "classes": "fg-btn" } }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "V2Link" },
+                    "props": { "text": "v0.2 SFC", "url": "/v2", "style": { "classes": "fg-btn" } }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "V3Link" },
+                    "props": { "text": "v0.3 shadcn", "url": "/v3", "style": { "classes": "fg-btn" } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "DemoGrid" },
+            "props": { "direction": "row", "style": { "gap": "20px", "alignItems": "stretch", "flexWrap": "wrap" } },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "DrilldownCard" },
+                "position": { "basis": "380px", "shrink": 0 },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "fg-card fg-overflow-hidden", "height": "660px" }
+                },
+                "children": [
+                  {
+                    "type": "forge.ui.side-nav",
+                    "meta": { "name": "Isa95DrilldownNav" },
+                    "position": { "grow": 1, "basis": "100%" },
+                    "props": {
+                      "mode": "drilldown",
+                      "title": "Plant 01",
+                      "siteCode": "ISA-95",
+                      "activePath": "SITE01/AREA1/TK_101",
+                      "autoMatchUrl": false,
+                      "collapsible": false,
+                      "expandedWidth": "100%",
+                      "searchable": true,
+                      "searchPlaceholder": "Jump to area, unit, or device",
+                      "searchHotkey": "j",
+                      "showAlarmSummary": true,
+                      "motion": "none",
+                      "touchTargetPx": 44,
+                      "storageKey": "",
+                      "hierarchy": {
+                        "version": "1.0",
+                        "plant": {
+                          "id": "site_01",
+                          "kind": "plant",
+                          "label": "Plant 01",
+                          "subtitle": "Process Areas & Services",
+                          "path": "SITE01",
+                          "display": { "label": "Plant overview", "level": "L1", "view": "Overview/Plant" },
+                          "sections": [
+                            {
+                              "title": "Process areas",
+                              "layout": "list",
+                              "items": [
+                                {
+                                  "id": "area_1",
+                                  "kind": "area",
+                                  "label": "Process Area 1",
+                                  "subtitle": "Batch Mixing & Thermal",
+                                  "path": "SITE01/AREA1",
+                                  "display": { "label": "Area 1 overview", "level": "L2", "view": "Areas/Area1" },
+                                  "sections": [
+                                    {
+                                      "title": "Operations",
+                                      "layout": "list",
+                                      "items": [
+                                        { "label": "Filling & transfer", "display": { "level": "L2", "view": "Ops/Filling" } },
+                                        { "label": "CIP & steam", "display": { "level": "L2", "view": "Ops/CIP" } }
+                                      ]
+                                    },
+                                    {
+                                      "title": "Units",
+                                      "layout": "grid",
+                                      "items": [
+                                        {
+                                          "id": "tk_101",
+                                          "kind": "unit",
+                                          "label": "TK-101",
+                                          "subtitle": "Process Tank 101",
+                                          "path": "SITE01/AREA1/TK_101",
+                                          "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank", "params": { "unit": "TK-101" } },
+                                          "sections": [
+                                            {
+                                              "title": "Equipment modules",
+                                              "layout": "list",
+                                              "items": [
+                                                {
+                                                  "id": "em_cooling",
+                                                  "kind": "em",
+                                                  "label": "Cooling",
+                                                  "subtitle": "EM_Cooling · TK-101",
+                                                  "path": "SITE01/AREA1/TK_101/EM_COOL",
+                                                  "display": { "label": "Unit screen (Cooling)", "level": "L2", "view": "Units/Tank", "params": { "em": "EM_Cooling" } },
+                                                  "sections": [
+                                                    {
+                                                      "title": "Control modules",
+                                                      "layout": "list",
+                                                      "items": [
+                                                        { "id": "tcv_101", "kind": "cm", "label": "TCV_101", "subtitle": "Jacket control valve", "path": "SITE01/AREA1/TK_101/EM_COOL/TCV_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "TCV_101" } } },
+                                                        { "id": "tic_101", "kind": "cm", "label": "TIC_101", "subtitle": "Temperature PID loop", "path": "SITE01/AREA1/TK_101/EM_COOL/TIC_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "TIC_101" } } }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "id": "em_agitation",
+                                                  "kind": "em",
+                                                  "label": "Agitation",
+                                                  "subtitle": "EM_Agitation · TK-101",
+                                                  "path": "SITE01/AREA1/TK_101/EM_AGIT",
+                                                  "display": { "label": "Unit screen (Agitation)", "level": "L2", "view": "Units/Tank", "params": { "em": "EM_Agitation" } },
+                                                  "sections": [
+                                                    {
+                                                      "title": "Control modules",
+                                                      "layout": "list",
+                                                      "items": [
+                                                        { "id": "mtr_101", "kind": "cm", "label": "MTR_101", "subtitle": "Agitator VFD", "path": "SITE01/AREA1/TK_101/EM_AGIT/MTR_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "MTR_101" } } }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        { "id": "tk_102", "kind": "unit", "label": "TK-102", "path": "SITE01/AREA1/TK_102", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } },
+                                        { "id": "tk_103", "kind": "unit", "label": "TK-103", "path": "SITE01/AREA1/TK_103", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } },
+                                        { "id": "tk_104", "kind": "unit", "label": "TK-104", "path": "SITE01/AREA1/TK_104", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                { "id": "area_2", "kind": "area", "label": "Process Area 2", "subtitle": "Packaging & Fill", "path": "SITE01/AREA2", "display": { "label": "Area 2 overview", "level": "L2", "view": "Areas/Area2" } }
+                              ]
+                            },
+                            {
+                              "title": "Plant services",
+                              "layout": "list",
+                              "items": [
+                                { "id": "svc_cip", "kind": "service", "label": "CIP Skid", "path": "SITE01/CIP", "display": { "label": "CIP overview", "level": "L2", "view": "Services/CIP" } },
+                                { "id": "svc_util", "kind": "service", "label": "Utilities", "path": "SITE01/UTIL", "display": { "label": "Utilities overview", "level": "L2", "view": "Services/Utilities" } }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "alarms": {
+                        "SITE01/AREA1/TK_101/EM_AGIT/MTR_101": { "priority": "p1", "count": 1, "unack": true },
+                        "SITE01/AREA1/TK_101/EM_COOL/TCV_101": { "priority": "p2", "count": 1, "unack": false },
+                        "SITE01/AREA1/TK_103": { "priority": "p3", "count": 2, "unack": false },
+                        "SITE01/UTIL": { "priority": "p4", "count": 1, "unack": false },
+                        "SITE01/CIP": { "priority": "diagnostic", "count": 1, "unack": false }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "NotesCard" },
+                "position": { "grow": 1, "basis": "360px" },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "fg-card fg-p-5 fg-gap-3" }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "CardHead" },
+                    "props": {
+                      "text": "One Component, Two Industrial Navigation Modes",
+                      "style": { "classes": "fg-text-lg fg-font-bold" }
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Banner1" },
+                    "props": {
+                      "text": "Left: mode='sections' — Sticky folding section headers (persisted in localStorage), Ctrl+K quick search across keywords, collapsible 58px icon rail with hover flyout, badges, ISA-18.2 alarm marks, and disabled no-access rows.",
+                      "style": { "classes": "fg-alert fg-alert-info" }
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Banner2" },
+                    "props": {
+                      "text": "Center: mode='drilldown' — ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy with alarm summary strip (P1–P4 & Diagnostic shapes), prefix-based alarm rollups, parent breadcrumb stack, HERE + L1/L2 chips, and zero-motion ISA-101 mode.",
+                      "style": { "classes": "fg-alert fg-alert-success" }
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Banner3" },
+                    "props": {
+                      "text": "Automatic Theme Cascade: reads --hmi-chrome-bg, --hmi-chrome-fg, --hmi-surface-inset, --hmi-alarm-p1..p4, and --hmi-text-touch-target when present in a custom ISA-101 theme, falling back cleanly to Ignition Perspective light/dark variables.",
+                      "style": { "classes": "fg-alert" }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

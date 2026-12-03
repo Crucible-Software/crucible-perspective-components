@@ -1,6 +1,6 @@
 # Ignition Themes, Style Classes & `stylesheet.css` Guide
 
-Forge UI Kit are built to work **with** Ignition Perspective's native styling system—never against it. There is **no global CSS reset (no Tailwind Preflight)**, so installing the module never alters native Ignition buttons, tables, inputs, popups, or existing Designer Style Classes.
+Forge UI Kit components are built to work **with** Ignition Perspective's native styling system—never against it. There is **no global CSS reset (no Tailwind Preflight)**, so installing the module never alters native Ignition buttons, tables, inputs, popups, or existing Designer Style Classes.
 
 ---
 
@@ -8,7 +8,7 @@ Forge UI Kit are built to work **with** Ignition Perspective's native styling sy
 
 Ignition Perspective themes (`light`, `dark`, `light-cool`, `dark-warm`, `light-warm`, `dark-cool`, or your own custom Gateway theme under `data/modules/com.inductiveautomation.perspective/themes/`) publish CSS custom properties on `:root` (`--neutral-10` through `--neutral-100`, `--containerRoot`, `--border`, `--callToAction`, `--info`, `--qual-good`, `--warning`, `--error`, `--font-family`).
 
-### CSS-Driven Components (All 24)
+### CSS-Driven Components (All 25)
 Every Forge component consumes semantic `--forge-*` tokens mapped directly onto Ignition's theme variables:
 
 | Forge Token | Maps To Ignition Perspective Theme Variable |
@@ -26,7 +26,18 @@ Every Forge component consumes semantic `--forge-*` tokens mapped directly onto 
 | `--forge-danger` | `var(--error, #dc2626)` |
 | `--forge-font` | `var(--font-family, system-ui, sans-serif)` |
 
-Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 24 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
+Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 25 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
+
+### ISA-101 / High-Performance HMI Token Cascade (`forge.ui.side-nav`)
+When a custom Perspective theme publishes ISA-101 chrome and alarm custom properties, `forge.ui.side-nav` adopts them automatically before falling back to `--forge-*` and Ignition's built-in variables:
+
+| Side Nav Role | Cascade Order |
+|---|---|
+| Chrome background / foreground | `var(--hmi-chrome-bg, var(--forge-surface-elevated))` / `var(--hmi-chrome-fg, var(--forge-text))` |
+| Active / inset surface | `var(--hmi-surface-inset, var(--forge-surface))` |
+| Panel border & accent | `var(--hmi-border-panel, var(--forge-border-subtle))` / `var(--hmi-chrome-accent, var(--forge-accent))` |
+| Touch target row height | `var(--hmi-text-touch-target, 36px)` (overridable per component via `props.touchTargetPx`) |
+| ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic` (with redundant shape + number coding and neutral row chrome) |
 
 ### Canvas & Code Editor Components (`ECharts 6`, `CodeMirror 6`)
 Canvas/editor libraries don't read CSS variables directly, so leaving `props.theme = "auto"` enables a `MutationObserver` that watches Ignition's `<html data-theme>` / class / computed background luminance and automatically flips:
@@ -53,7 +64,7 @@ Every Forge component passes Ignition's `emit(...)` props straight onto its root
 
 Ignition loads your project's `com.inductiveautomation.perspective/stylesheet/stylesheet.css` **after** module CSS resources, so your project stylesheet always wins the cascade cleanly.
 
-### A. Brand / Theme Skinning Across All 24 Components
+### A. Brand / Theme Skinning Across All 25 Components
 Override any `--forge-*` variable in `stylesheet.css` to globally restyle every Forge component:
 
 ```css
@@ -78,7 +89,7 @@ When a View contains at least one `forge.ui.*` component, the module automatical
 ```
 
 ### C. Purged Offline Utilities, Full Tailwind CSS v4, or Dart Sass / SCSS
-Because Ignition Perspective automatically prefixes every `style.classes` token with `.psc-` (so `style.classes: "fg-card fg-p-4"` renders as `class="psc-cr-card psc-cr-p-4"`), Forge ships `tools/perspective-css-gen.mjs` and ready-to-use Tailwind v4 / SCSS starters in `tools/perspective-tailwind-scss/`:
+Because Ignition Perspective automatically prefixes every `style.classes` token with `.psc-` (so `style.classes: "fg-card fg-p-4"` renders as `class="psc-fg-card psc-fg-p-4"`), Forge ships `tools/perspective-css-gen.mjs` and ready-to-use Tailwind v4 / SCSS starters in `tools/perspective-tailwind-scss/`:
 
 ```sh
 # 1. Zero-dependency scanner: emit ONLY the fg-* classes referenced in your view.json files

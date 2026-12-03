@@ -41,6 +41,8 @@ const entries = [
   { key: 'alert-dialog', entry: 'src/entries/alert-dialog.ts', globalName: 'ForgeAlertDialog' },
   { key: 'tabs', entry: 'src/entries/tabs.ts', globalName: 'ForgeTabs' },
   { key: 'accordion', entry: 'src/entries/accordion.ts', globalName: 'ForgeAccordion' },
+  // v0.5 Navigation
+  { key: 'side-nav', entry: 'src/entries/side-nav.ts', globalName: 'ForgeSideNav' },
 ]
 
 rmSync(distDir, { recursive: true, force: true })

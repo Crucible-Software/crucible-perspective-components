@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["sections", "drilldown"],
+      "default": "sections"
+    },
+    "title": { "type": "string", "default": "Plant" },
+    "siteCode": { "type": "string", "default": "PL01" },
+    "activeItemId": { "type": "string", "default": "" },
+    "activePath": { "type": "string", "default": "" },
+    "autoMatchUrl": { "type": "boolean", "default": true },
+    "collapsed": { "type": "boolean", "default": false },
+    "collapsible": { "type": "boolean", "default": true },
+    "collapseBreakpoint": { "type": "number", "default": 0 },
+    "expandedWidth": { "type": "string", "default": "260px" },
+    "railWidth": { "type": "string", "default": "58px" },
+    "searchable": { "type": "boolean", "default": true },
+    "searchPlaceholder": { "type": "string", "default": "Search pages" },
+    "searchHotkey": { "type": "string", "default": "k" },
+    "showAlarmSummary": { "type": "boolean", "default": false },
+    "motion": { "type": "string", "enum": ["smooth", "none"], "default": "smooth" },
+    "touchTargetPx": { "type": "number", "default": 36 },
+    "storageKey": { "type": "string", "default": "forge-side-nav" },
+    "sections": {
+      "type": "array",
+      "default": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "icon": "layout-dashboard",
+          "items": [
+            { "id": "dashboard", "label": "Dashboard", "icon": "layout-dashboard" },
+            { "id": "plant-floor", "label": "Plant floor", "icon": "factory" }
+          ]
+        },
+        {
+          "id": "operations",
+          "title": "Operations",
+          "icon": "activity",
+          "items": [
+            { "id": "batches", "label": "Batches", "icon": "layers" },
+            { "id": "calibration", "label": "Calibration", "icon": "gauge" }
+          ]
+        }
+      ]
+    },
+    "hierarchy": {
+      "type": "object",
+      "default": {}
+    },
+    "alarms": {
+      "type": "object",
+      "default": {}
+    },
+    "footerItems": {
+      "type": "array",
+      "default": []
+    },
+    "style": { "type": "object", "default": { "classes": "" } }
+  }
+}

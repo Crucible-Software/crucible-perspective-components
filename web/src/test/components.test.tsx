@@ -36,6 +36,8 @@ import { PopoverComponent, PopoverProps } from '@/components/popover/Popover'
 import { AlertDialogComponent, AlertDialogProps } from '@/components/alert-dialog/AlertDialog'
 import { TabsComponent, TabsProps } from '@/components/tabs/Tabs'
 import { AccordionComponent, AccordionProps } from '@/components/accordion/Accordion'
+import { SideNavComponent, SideNavProps } from '@/components/side-nav/SideNav'
+import { rollupAlarmsForPath, summarizeAlarms } from '@/components/side-nav/alarmUtils'
 
 describe('DateTimeRangePickerComponent', () => {
   it('opens popover, applies a preset, writes UTC epoch ms, and fires onChange', () => {
@@ -676,5 +678,170 @@ describe('AccordionComponent', () => {
     fireEvent.click(screen.getByText('Thermal Ramp'))
     expect(screen.getByTestId('embedded-view-mock-accordion-phase-2')).toHaveTextContent('Cards/EquipmentCard')
     expect(events.some((e) => e.name === 'onChange')).toBe(true)
+  })
+})
+
+describe('SideNavComponent & ISA-18.2 alarm rollups', () => {
+  it('rolls up highest priority, total count, and unack state on strict path prefix boundaries', () => {
+    const alarms = [
+      { path: 'SITE01/AREA1/TK_101/EM_COOL/TCV_101', priority: 'p2', count: 1, unack: false },
+      { path: 'SITE01/AREA1/TK_101/EM_AGIT/MTR_101', priority: 'p1', count: 1, unack: true },
+      { path: 'SITE01/AREA10/TK_201', priority: 'p3', count: 2, unack: false },
+    ]
+    const area1 = rollupAlarmsForPath(alarms, 'SITE01/AREA1')
+    expect(area1).toEqual({ priority: 'p1', count: 2, unack: true })
+    const summary = summarizeAlarms(alarms)
+    expect(summary).toEqual({ p1: 1, p2: 1, p3: 2, p4: 0, diagnostic: 0, total: 4 })
+  })
+
+  it('supports sticky folding sections, Ctrl+K quick search, and icon rail collapse with flyout', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'sections',
+      title: 'Plant',
+      siteCode: 'PL01',
+      activeItemId: 'calibration',
+      activePath: '',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: true,
+      collapseBreakpoint: 0,
+      expandedWidth: '260px',
+      railWidth: '58px',
+      searchable: true,
+      searchPlaceholder: 'Search pages',
+      searchHotkey: 'k',
+      showAlarmSummary: false,
+      motion: 'smooth',
+      touchTargetPx: 36,
+      storageKey: '',
+      sections: [
+        {
+          id: 'overview',
+          title: 'Overview',
+          icon: 'layout-dashboard',
+          items: [
+            { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard', badge: 1 },
+          ],
+        },
+        {
+          id: 'maintenance',
+          title: 'Maintenance',
+          icon: 'wrench',
+          items: [
+            { id: 'calibration', label: 'Calibration', icon: 'gauge', keywords: ['gauges', 'instruments'] },
+            { id: 'downtime', label: 'Downtime', icon: 'activity', badge: 8, badgeVariant: 'warning' },
+          ],
+        },
+      ],
+      hierarchy: {},
+      alarms: {},
+      footerItems: [{ id: 'docs', label: 'How it works', icon: 'code' }],
+    })
+
+    render(<SideNavComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-side-nav')).toBeInTheDocument()
+
+    // Fold non-active section
+    fireEvent.click(screen.getByTestId('forge-sidenav-section-head-overview'))
+    expect(screen.queryByTestId('forge-sidenav-item-dashboard')).not.toBeInTheDocument()
+
+    // Open search modal, filter by keyword "gauges", and select result
+    fireEvent.click(screen.getByTestId('forge-sidenav-search-trigger'))
+    fireEvent.change(screen.getByTestId('forge-sidenav-search-input'), { target: { value: 'gauges' } })
+    fireEvent.click(screen.getByTestId('forge-sidenav-search-result-0'))
+    expect(events.some((e) => e.name === 'onNavigate')).toBe(true)
+
+    // Collapse to icon rail and open flyout
+    fireEvent.click(screen.getByTestId('forge-sidenav-collapse-btn'))
+    expect(screen.getByTestId('forge-sidenav-rail')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('forge-sidenav-rail-maintenance'))
+    expect(screen.getByTestId('forge-sidenav-flyout')).toBeInTheDocument()
+  })
+
+  it('supports ISA-95 drilldown hierarchy, 2-column unit grid, alarm summary bar, and breadcrumb stack', () => {
+    const { componentProps, events } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'drilldown',
+      title: 'Site 01',
+      siteCode: 'S01',
+      activeItemId: '',
+      activePath: 'SITE01',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: false,
+      collapseBreakpoint: 0,
+      expandedWidth: '340px',
+      railWidth: '58px',
+      searchable: true,
+      searchPlaceholder: 'Search equipment',
+      searchHotkey: 'k',
+      showAlarmSummary: true,
+      motion: 'none',
+      touchTargetPx: 44,
+      storageKey: '',
+      sections: [],
+      hierarchy: {
+        version: '1.0',
+        plant: {
+          id: 'site_01',
+          kind: 'plant',
+          label: 'Site 01',
+          subtitle: 'Process Areas',
+          path: 'SITE01',
+          display: { label: 'Plant overview', level: 'L1', view: 'Overview/Plant' },
+          sections: [
+            {
+              title: 'Process areas',
+              layout: 'list',
+              items: [
+                {
+                  id: 'area_1',
+                  kind: 'area',
+                  label: 'Process Area 1',
+                  subtitle: 'Area',
+                  path: 'SITE01/AREA1',
+                  display: { label: 'Area 1 overview', level: 'L2', view: 'Areas/Area1' },
+                  sections: [
+                    {
+                      title: 'Units',
+                      layout: 'grid',
+                      items: [
+                        {
+                          id: 'tk_101',
+                          kind: 'unit',
+                          label: 'TK-101',
+                          path: 'SITE01/AREA1/TK_101',
+                          display: { label: 'Tank 101', level: 'L2', view: 'Units/Tank' },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      },
+      alarms: {
+        'SITE01/AREA1/TK_101': { priority: 'p1', count: 2, unack: true },
+      },
+      footerItems: [],
+    })
+
+    render(<SideNavComponent {...componentProps} />)
+    expect(screen.getByTestId('forge-sidenav-alarm-summary')).toBeInTheDocument()
+    expect(screen.getByText('HERE')).toBeInTheDocument()
+
+    // Drill down to Process Area 1
+    fireEvent.click(screen.getByTestId('forge-sidenav-node-area_1'))
+    expect(screen.getByTestId('forge-sidenav-stack-site_01')).toBeInTheDocument()
+    expect(screen.getByTestId('forge-sidenav-grid-tk_101')).toBeInTheDocument()
+
+    // Select unit tile -> fires onNavigate
+    fireEvent.click(screen.getByTestId('forge-sidenav-grid-tk_101'))
+    expect(events.some((e) => e.name === 'onNavigate')).toBe(true)
+
+    // Click Alarm list -> fires onAlarmListClick
+    fireEvent.click(screen.getByTestId('forge-sidenav-alarm-list-btn'))
+    expect(events.some((e) => e.name === 'onAlarmListClick')).toBe(true)
   })
 })
