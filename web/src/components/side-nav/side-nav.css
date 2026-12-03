@@ -566,7 +566,7 @@
 }
 
 .forge-sidenav-alarm-wrap.is-unack .forge-sidenav-alarm-svg {
-  animation: forge-alarm-blink var(--hmi-motion-blinkUnack, 500ms) step-end infinite;
+  animation: forge-alarm-blink calc(var(--hmi-motion-blinkUnack, 500ms) * 2) step-end infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

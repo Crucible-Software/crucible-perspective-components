@@ -102,7 +102,7 @@
       "type": "string",
       "enum": ["rollup", "exact"],
       "default": "rollup",
-      "description": "Counting contract for props.alarms. 'rollup': alarms holds leaf UDT/alarm records and the component rolls up counts by strict path prefix and sums all leaves for the summary strip. 'exact': alarms holds gateway pre-rolled-up counts keyed by exact menu path; each row reads only its own exact path and the summary reads only the root path (or alarms.summary) with zero double counting."
+      "description": "Counting contract for props.alarms. 'rollup': alarms holds leaf UDT/alarm records and the component rolls up counts by strict path prefix and sums all leaves for the summary strip. 'exact': alarms holds gateway pre-rolled-up counts keyed by exact menu path; each row reads only its own exact path and the summary reads only the root path (or alarms.summary) with zero double counting—if neither alarms.summary nor a root-path entry is present in 'exact' mode, the summary strip displays all zeros."
     },
     "alarmPriorityScale": {
       "type": "string",

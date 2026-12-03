@@ -354,14 +354,31 @@ export function SideNavComponent({
   )
   const alarms = parsedAlarms.records
 
-  // Stabilize hierarchy root by serialized content so unrelated prop updates (e.g. live alarm ticks)
-  // never produce a fresh rootNode reference that snaps the operator out of a mid-drill level.
+  // Stabilize hierarchy root so unrelated prop updates (e.g. live alarm ticks)
+  // never snap the operator out of a mid-drill level. Uses O(1) reference/digest fast-path
+  // (payload_sha256 / source_commit) before falling back to structural serialization.
+  const lastHierarchyRef = useRef<{ raw: unknown; sig: string }>({ raw: undefined, sig: '' })
   const hierarchySignature = useMemo(() => {
-    try {
-      return JSON.stringify(props.hierarchy ?? null)
-    } catch {
-      return ''
+    const raw = props.hierarchy
+    if (raw === lastHierarchyRef.current.raw) return lastHierarchyRef.current.sig
+    let sig = ''
+    if (raw && typeof raw === 'object') {
+      const rec = raw as Record<string, unknown>
+      if (typeof rec.payload_sha256 === 'string' && rec.payload_sha256) {
+        sig = `sha:${rec.payload_sha256}`
+      } else if (typeof rec.source_commit === 'string' && rec.source_commit) {
+        sig = `commit:${rec.source_commit}`
+      }
     }
+    if (!sig) {
+      try {
+        sig = JSON.stringify(raw ?? null)
+      } catch {
+        sig = ''
+      }
+    }
+    lastHierarchyRef.current = { raw, sig }
+    return sig
   }, [props.hierarchy])
   const rootNode = useMemo(
     () => resolveRootNode(props.hierarchy as HierarchyRootPayload | HierarchyNode),
