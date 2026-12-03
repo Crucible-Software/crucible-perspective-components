@@ -168,6 +168,7 @@
   font-size: 13px;
   font-weight: 500;
   padding: 6px 14px;
+  text-decoration: none;
   border: 1px solid var(--border, var(--neutral-40, #cbd5e1));
   background: var(--neutral-10, #ffffff);
   color: var(--neutral-90, #0f172a);

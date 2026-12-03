@@ -91,6 +91,24 @@
                     "textDecoration": "none"
                   }
                 }
+              },
+              {
+                "type": "ia.navigation.link",
+                "meta": { "name": "SideNavLink" },
+                "props": {
+                  "text": "v0.5: Side Nav →",
+                  "url": "/sidenav",
+                  "style": {
+                    "padding": "6px 12px",
+                    "borderRadius": "6px",
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#0f172a",
+                    "border": "1px solid #cbd5e1",
+                    "fontWeight": "600",
+                    "fontSize": "13px",
+                    "textDecoration": "none"
+                  }
+                }
               }
             ]
           }

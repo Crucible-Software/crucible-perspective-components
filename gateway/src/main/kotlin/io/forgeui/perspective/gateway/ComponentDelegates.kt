@@ -488,6 +488,52 @@ class AccordionModelDelegate(component: Component) : ForgeComponentModelDelegate
     @ScriptCallable fun collapseAll() = invokeClient("collapseAll")
 }
 
+// ===== v0.5 Navigation Delegate =====
+
+class SideNavModelDelegate(component: Component) : ForgeComponentModelDelegate(component) {
+    @ScriptCallable fun collapse() = invokeClient("collapse")
+    @ScriptCallable fun expand() = invokeClient("expand")
+    @ScriptCallable fun toggleCollapse() = invokeClient("toggleCollapse")
+    @ScriptCallable fun isCollapsed(): PyObject = queryClient("isCollapsed")
+    @ScriptCallable fun openSearch() = invokeClient("openSearch")
+    @ScriptCallable fun closeSearch() = invokeClient("closeSearch")
+    @ScriptCallable fun focusFirst() = invokeClient("focusFirst")
+    @ScriptCallable fun drillUp() = invokeClient("drillUp")
+    @ScriptCallable fun drillRoot() = invokeClient("drillRoot")
+    @ScriptCallable fun getState(): PyObject = queryClient("getState")
+
+    @ScriptCallable
+    @KeywordArgs(names = ["target", "path"], types = [String::class, String::class])
+    fun setActive(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("setActive", JsonObject().apply {
+            addProperty("target", p.requireString("target", 0))
+            p.stringOrNull("path", 1)?.let { addProperty("path", it) }
+        })
+    }
+
+    @ScriptCallable
+    @KeywordArgs(names = ["path"], types = [String::class])
+    fun drillTo(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("drillTo", JsonObject().apply { addProperty("path", p.requireString("path", 0)) })
+    }
+
+    @ScriptCallable
+    @KeywordArgs(names = ["sectionId"], types = [String::class])
+    fun expandSection(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("expandSection", JsonObject().apply { addProperty("sectionId", p.requireString("sectionId", 0)) })
+    }
+
+    @ScriptCallable
+    @KeywordArgs(names = ["sectionId"], types = [String::class])
+    fun collapseSection(args: Array<PyObject>, keywords: Array<String>) {
+        val p = PyArgHelper(args, keywords)
+        invokeClient("collapseSection", JsonObject().apply { addProperty("sectionId", p.requireString("sectionId", 0)) })
+    }
+}
+
 object ForgeDelegateRegistry {
     fun factoryFor(componentId: String): ComponentModelDelegateFactory =
         when (componentId) {
@@ -515,6 +561,7 @@ object ForgeDelegateRegistry {
             ForgeComponents.ALERT_DIALOG.id -> ComponentModelDelegateFactory(::AlertDialogModelDelegate)
             ForgeComponents.TABS.id -> ComponentModelDelegateFactory(::TabsModelDelegate)
             ForgeComponents.ACCORDION.id -> ComponentModelDelegateFactory(::AccordionModelDelegate)
+            ForgeComponents.SIDE_NAV.id -> ComponentModelDelegateFactory(::SideNavModelDelegate)
             else -> ComponentModelDelegateFactory(::ForgeComponentModelDelegate)
         }
 }

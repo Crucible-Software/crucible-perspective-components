@@ -42,7 +42,7 @@ class ComponentDelegatesTest {
         val delegateClasses = ForgeComponents.ALL.map { spec ->
             ForgeDelegateRegistry.factoryFor(spec.id).create(stub)::class
         }
-        assertThat(delegateClasses).hasSize(24).doesNotHaveDuplicates()
+        assertThat(delegateClasses).hasSize(25).doesNotHaveDuplicates()
     }
 
     @Test

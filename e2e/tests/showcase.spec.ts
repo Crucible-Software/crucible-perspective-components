@@ -281,4 +281,116 @@ test.describe('Forge UI Kit — Live Ignition 8.3 Showcase', () => {
     expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
     expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
   })
+
+  test('renders forge.ui.side-nav in both sections rail and ISA-95 drilldown modes on /sidenav', async ({ page }) => {
+    const pageErrors: string[] = []
+    const consoleErrors: string[] = []
+
+    page.on('pageerror', (err) => pageErrors.push(err.message))
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text()
+        if (!text.includes('favicon.ico')) {
+          consoleErrors.push(text)
+        }
+      }
+    })
+
+    await page.goto('/data/perspective/client/forge-ui-showcase/sidenav', { waitUntil: 'domcontentloaded' })
+
+    await expect(
+      page.getByText('Forge UI Kit — Side Nav Showcase (Sections Rail + ISA-95 Drilldown Drawer)'),
+    ).toBeVisible({ timeout: 30_000 })
+
+    // 1. Classic sections mode (left sidebar) with Forge styling & Ignition native icon
+    const sectionsNav = page.locator('[data-testid="forge-side-nav"][data-mode="sections"]')
+    await expect(sectionsNav).toBeVisible()
+    await expect(sectionsNav).toHaveAttribute('data-active-style', 'left-bar')
+    await expect(sectionsNav).toHaveAttribute('data-surface', 'subtle')
+    await expect(sectionsNav).toHaveAttribute('data-icon-container', 'subtle')
+    await expect(sectionsNav.getByTestId('forge-sidenav-item-pid-loops')).toBeVisible()
+    await expect(sectionsNav.locator('[data-ignition-icon="material/tune"]')).toBeVisible()
+    await expect(sectionsNav.getByTestId('forge-sidenav-item-audit-trail')).toBeDisabled()
+
+    // Collapse a non-active section header ("Operations")
+    await sectionsNav.getByTestId('forge-sidenav-section-head-operations').click()
+    await expect(sectionsNav.getByTestId('forge-sidenav-item-process-overview')).not.toBeVisible()
+    await sectionsNav.getByTestId('forge-sidenav-section-head-operations').click()
+    await expect(sectionsNav.getByTestId('forge-sidenav-item-process-overview')).toBeVisible()
+
+    // Live interactive style controls (Active Style, Icon Style, Surface)
+    await page.getByRole('button', { name: 'Filled' }).click()
+    await expect(sectionsNav).toHaveAttribute('data-active-style', 'filled')
+    await page.getByRole('button', { name: 'Tinted Box' }).click()
+    await expect(sectionsNav).toHaveAttribute('data-icon-container', 'tinted')
+    await page.getByRole('button', { name: 'Inverted Dark' }).click()
+    await expect(sectionsNav).toHaveAttribute('data-surface', 'inverted')
+    await page.getByRole('button', { name: 'Subtle', exact: true }).click()
+    await page.getByRole('button', { name: 'Left Bar' }).click()
+
+    // Quick search modal filters by keywords ("gauges" -> Calibration)
+    await sectionsNav.getByTestId('forge-sidenav-search-trigger').click()
+    await expect(sectionsNav.getByTestId('forge-sidenav-search-modal')).toBeVisible()
+    await sectionsNav.getByTestId('forge-sidenav-search-input').fill('gauges')
+    await expect(sectionsNav.getByTestId('forge-sidenav-search-result-0')).toContainText('Calibration')
+    await sectionsNav.getByTestId('forge-sidenav-search-result-0').click()
+    await expect(sectionsNav.getByTestId('forge-sidenav-search-modal')).not.toBeVisible()
+
+    // Collapse to 58px icon rail + open hover/click flyout popover
+    await sectionsNav.getByTestId('forge-sidenav-collapse-btn').click()
+    await expect(sectionsNav).toHaveAttribute('data-collapsed', 'true')
+    await expect(sectionsNav.getByTestId('forge-sidenav-rail')).toBeVisible()
+    await sectionsNav.getByTestId('forge-sidenav-rail-reliability').click()
+    const flyout = sectionsNav.getByTestId('forge-sidenav-flyout')
+    await expect(flyout).toBeVisible()
+    await expect(flyout).toContainText('Calibration')
+    const flyoutBox = await flyout.boundingBox()
+    expect(flyoutBox?.width ?? 0).toBeGreaterThan(200)
+    expect(flyoutBox?.width ?? 9999).toBeLessThan(420)
+    await sectionsNav.getByTestId('forge-sidenav-expand-btn').click()
+    await expect(sectionsNav).toHaveAttribute('data-collapsed', 'false')
+
+    // 2. ISA-95 Equipment Hierarchy Drilldown drawer (center card)
+    const drillNav = page.locator('[data-testid="forge-side-nav"][data-mode="drilldown"]')
+    await expect(drillNav).toBeVisible()
+    await expect(drillNav).toHaveAttribute('data-motion', 'none')
+    await expect(drillNav.getByTestId('forge-sidenav-alarm-summary')).toBeVisible()
+
+    // Auto-opened to activePath SITE01/AREA1/TK_101 with stacked parent breadcrumbs (sentence case)
+    await expect(drillNav.getByTestId('forge-sidenav-stack-site_01')).toBeVisible()
+    await expect(drillNav.getByTestId('forge-sidenav-stack-area_1')).toBeVisible()
+    await expect(drillNav.getByTestId('forge-sidenav-node-em_cooling')).toBeVisible()
+
+    // Drill up to Process Area 1 -> verify 2-column unit grid + collapsed schema 1.2 section ("Reference displays")
+    await drillNav.getByTestId('forge-sidenav-stack-area_1').click()
+    await expect(drillNav.getByTestId('forge-sidenav-grid-tk_101')).toBeVisible()
+    await expect(drillNav.getByTestId('forge-sidenav-grid-tk_103')).toBeVisible()
+    await expect(drillNav.getByTestId('forge-sidenav-drill-section-toggle-refs')).toBeVisible()
+    await expect(drillNav.getByText('Thermal loop overview')).not.toBeVisible()
+    await drillNav.getByTestId('forge-sidenav-drill-section-toggle-refs').click()
+    await expect(drillNav.getByText('Thermal loop overview')).toBeVisible()
+
+    // Inline search stays inside the drilldown drawer (never covers alarm banner)
+    await drillNav.getByTestId('forge-sidenav-search-trigger').click()
+    await expect(drillNav.getByTestId('forge-sidenav-search-inline')).toBeVisible()
+    await drillNav.getByTestId('forge-sidenav-search-input').press('Escape')
+    await expect(drillNav.getByTestId('forge-sidenav-search-inline')).not.toBeVisible()
+
+    // Drill down TK-101 -> Cooling -> verify control module TCV_101 AND live alarm tick does NOT snap stack back!
+    await drillNav.getByTestId('forge-sidenav-grid-tk_101').click()
+    await drillNav.getByTestId('forge-sidenav-node-em_cooling').click()
+    await expect(drillNav.getByTestId('forge-sidenav-node-tcv_101')).toBeVisible()
+    await page.getByRole('button', { name: 'Simulate Alarm Tick' }).click()
+    await expect(drillNav.getByTestId('forge-sidenav-node-tcv_101')).toBeVisible()
+
+    // 3. Live Ignition Dark Theme toggle updates side nav background
+    const lightBg = await sectionsNav.evaluate((el) => window.getComputedStyle(el).backgroundColor)
+    await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
+    await expect
+      .poll(async () => sectionsNav.evaluate((el) => window.getComputedStyle(el).backgroundColor), { timeout: 10_000 })
+      .not.toBe(lightBg)
+
+    expect(pageErrors, `Uncaught page errors: ${pageErrors.join('\n')}`).toEqual([])
+    expect(consoleErrors, `Console errors: ${consoleErrors.join('\n')}`).toEqual([])
+  })
 })

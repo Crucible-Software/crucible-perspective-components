@@ -1,0 +1,625 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": { "height": 860, "width": 1280 }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "meta": { "name": "root" },
+    "props": {
+      "direction": "row",
+      "style": { "height": "100vh", "overflow": "hidden" }
+    },
+    "children": [
+      {
+        "type": "forge.ui.side-nav",
+        "meta": { "name": "PlantSideNav" },
+        "position": { "basis": "auto", "shrink": 0 },
+        "props": {
+          "mode": "sections",
+          "title": "Forge Plant",
+          "siteCode": "AREA-A",
+          "showHeader": true,
+          "brandIcon": "layers",
+          "brandLogoUrl": "",
+          "brandIconStyle": "tinted",
+          "activeStyle": "left-bar",
+          "surface": "subtle",
+          "iconStyle": {
+            "show": true,
+            "size": 15,
+            "strokeWidth": 1.75,
+            "color": "",
+            "activeColor": "",
+            "container": "subtle",
+            "radius": "6px"
+          },
+          "classNames": {
+            "sectionHead": "fg-uppercase"
+          },
+          "activeItemId": "pid-loops",
+          "autoMatchUrl": false,
+          "collapsible": true,
+          "expandedWidth": "256px",
+          "railWidth": "58px",
+          "searchable": true,
+          "searchPlaceholder": "Quick jump",
+          "searchHotkey": "k",
+          "showAlarmSummary": false,
+          "motion": "smooth",
+          "touchTargetPx": 35,
+          "storageKey": "forge-showcase-sidenav",
+          "sections": [
+            {
+              "id": "operations",
+              "title": "Operations",
+              "icon": "layout-dashboard",
+              "items": [
+                { "id": "process-overview", "label": "Process Overview", "icon": "layout-dashboard", "keywords": ["home", "kpi"] },
+                { "id": "batch-monitor", "label": "Batch Monitor", "icon": "layers", "badge": 4, "keywords": ["lot", "running"] },
+                {
+                  "id": "tank-farm",
+                  "label": "Tank Farm",
+                  "icon": "droplets",
+                  "children": [
+                    { "id": "north-row", "label": "North Row" },
+                    { "id": "south-row", "label": "South Row" }
+                  ]
+                },
+                { "id": "shift-log", "label": "Shift Log", "icon": "clipboard-list", "keywords": ["handover", "notes"] }
+              ]
+            },
+            {
+              "id": "automation",
+              "title": "Automation",
+              "icon": "sliders",
+              "items": [
+                { "id": "sfc-sequences", "label": "SFC Sequences", "icon": "workflow", "badge": 2, "keywords": ["charts", "steps"] },
+                { "id": "pid-loops", "label": "PID Loops", "icon": "material/tune", "keywords": ["tuning", "control"] },
+                { "id": "interlocks", "label": "Interlocks", "icon": "shield-alert", "badge": 1, "badgeVariant": "danger", "alarm": { "priority": "p1", "count": 1, "unack": true } },
+                { "id": "recipe-editor", "label": "Recipe Editor", "icon": "flask-conical" }
+              ]
+            },
+            {
+              "id": "reliability",
+              "title": "Reliability",
+              "icon": "wrench",
+              "items": [
+                { "id": "asset-health", "label": "Asset Health", "icon": "cpu" },
+                { "id": "cip-cycles", "label": "CIP Cycles", "icon": "flame", "badge": 3 },
+                { "id": "calibration", "label": "Calibration", "icon": "gauge", "badge": 2, "badgeVariant": "warning", "alarm": { "priority": "p2", "count": 2, "unack": false }, "keywords": ["gauges", "instruments", "sensors"] },
+                { "id": "work-queue", "label": "Work Queue", "icon": "wrench", "badge": 12 }
+              ]
+            },
+            {
+              "id": "system",
+              "title": "System",
+              "icon": "server",
+              "items": [
+                { "id": "historian", "label": "Historian Tags", "icon": "database" },
+                { "id": "gateways", "label": "Gateways", "icon": "server" },
+                { "id": "audit-trail", "label": "Audit Trail (restricted)", "icon": "file-text", "disabled": true }
+              ]
+            }
+          ],
+          "footerItems": [
+            { "id": "all-demos", "label": "All Showcases", "icon": "home", "url": "/" }
+          ]
+        }
+      },
+      {
+        "type": "ia.container.flex",
+        "meta": { "name": "MainWorkspace" },
+        "position": { "grow": 1, "basis": "0px" },
+        "props": {
+          "direction": "column",
+          "style": { "overflow": "auto", "padding": "24px", "gap": "20px" }
+        },
+        "children": [
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "TopHeader" },
+            "props": {
+              "direction": "row",
+              "justify": "space-between",
+              "alignItems": "center",
+              "style": { "gap": "12px", "flexWrap": "wrap" }
+            },
+            "children": [
+              {
+                "type": "ia.display.label",
+                "meta": { "name": "PageTitle" },
+                "props": {
+                  "text": "Forge UI Kit — Side Nav Showcase (Sections Rail + ISA-95 Drilldown Drawer)",
+                  "style": { "classes": "fg-text-lg fg-font-bold" }
+                }
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "HeaderActions" },
+                "props": { "direction": "row", "style": { "gap": "8px", "alignItems": "center" } },
+                "children": [
+                  {
+                    "type": "ia.input.button",
+                    "meta": { "name": "ToggleThemeBtn" },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "type": "script",
+                          "scope": "G",
+                          "config": {
+                            "script": "\tself.session.props.theme = 'light' if self.session.props.theme == 'dark' else 'dark'"
+                          }
+                        }
+                      }
+                    },
+                    "props": {
+                      "text": "Toggle Ignition Theme",
+                      "style": { "classes": "fg-btn" }
+                    }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "CoreLink" },
+                    "props": { "text": "Core 8", "url": "/", "style": { "classes": "fg-btn" } }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "V2Link" },
+                    "props": { "text": "v0.2 SFC", "url": "/v2", "style": { "classes": "fg-btn" } }
+                  },
+                  {
+                    "type": "ia.navigation.link",
+                    "meta": { "name": "V3Link" },
+                    "props": { "text": "v0.3 shadcn", "url": "/v3", "style": { "classes": "fg-btn" } }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ia.container.flex",
+            "meta": { "name": "DemoGrid" },
+            "props": { "direction": "row", "style": { "gap": "20px", "alignItems": "stretch", "flexWrap": "wrap" } },
+            "children": [
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "DrilldownCard" },
+                "position": { "basis": "380px", "shrink": 0 },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "fg-card fg-overflow-hidden", "height": "660px" }
+                },
+                "children": [
+                  {
+                    "type": "forge.ui.side-nav",
+                    "meta": { "name": "Isa95DrilldownNav" },
+                    "position": { "grow": 1, "basis": "100%" },
+                    "props": {
+                      "mode": "drilldown",
+                      "title": "Plant 01",
+                      "siteCode": "ISA-95",
+                      "brandIcon": "factory",
+                      "brandIconStyle": "outlined",
+                      "activePath": "SITE01/AREA1/TK_101",
+                      "autoMatchUrl": false,
+                      "collapsible": false,
+                      "expandedWidth": "100%",
+                      "searchable": true,
+                      "searchPlaceholder": "Jump to area, unit, or device",
+                      "searchHotkey": "",
+                      "searchPosition": "inline",
+                      "showAlarmSummary": true,
+                      "alarmAggregation": "rollup",
+                      "alarmPriorityScale": "named",
+                      "motion": "auto",
+                      "touchTargetPx": 0,
+                      "storageKey": "",
+                      "hierarchy": {
+                        "version": "1.0",
+                        "plant": {
+                          "id": "site_01",
+                          "kind": "plant",
+                          "label": "Plant 01",
+                          "subtitle": "Process Areas & Services",
+                          "path": "SITE01",
+                          "display": { "label": "Plant overview", "level": "L1", "view": "Overview/Plant" },
+                          "sections": [
+                            {
+                              "title": "Process areas",
+                              "layout": "list",
+                              "items": [
+                                {
+                                  "id": "area_1",
+                                  "kind": "area",
+                                  "label": "Process Area 1",
+                                  "subtitle": "Batch Mixing & Thermal",
+                                  "path": "SITE01/AREA1",
+                                  "display": { "label": "Area 1 overview", "level": "L2", "view": "Areas/Area1" },
+                                  "sections": [
+                                    {
+                                      "id": "ops",
+                                      "title": "Operations",
+                                      "layout": "list",
+                                      "items": [
+                                        { "label": "Filling & transfer", "display": { "level": "L2", "view": "Ops/Filling" } },
+                                        { "label": "CIP & steam", "display": { "level": "L2", "view": "Ops/CIP" } }
+                                      ]
+                                    },
+                                    {
+                                      "id": "refs",
+                                      "title": "Reference displays",
+                                      "layout": "list",
+                                      "collapsed": true,
+                                      "items": [
+                                        { "label": "Thermal loop overview", "display": { "level": "L2", "view": "Refs/Thermal" } },
+                                        { "label": "Utility header map", "display": { "level": "L2", "view": "Refs/Utilities" } }
+                                      ]
+                                    },
+                                    {
+                                      "title": "Units",
+                                      "layout": "grid",
+                                      "items": [
+                                        {
+                                          "id": "tk_101",
+                                          "kind": "unit",
+                                          "label": "TK-101",
+                                          "subtitle": "Process Tank 101",
+                                          "path": "SITE01/AREA1/TK_101",
+                                          "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank", "params": { "unit": "TK-101" } },
+                                          "sections": [
+                                            {
+                                              "title": "Equipment modules",
+                                              "layout": "list",
+                                              "items": [
+                                                {
+                                                  "id": "em_cooling",
+                                                  "kind": "em",
+                                                  "label": "Cooling",
+                                                  "subtitle": "EM_Cooling · TK-101",
+                                                  "path": "SITE01/AREA1/TK_101/EM_COOL",
+                                                  "display": { "label": "Unit screen (Cooling)", "level": "L2", "view": "Units/Tank", "params": { "em": "EM_Cooling" } },
+                                                  "sections": [
+                                                    {
+                                                      "title": "Control modules",
+                                                      "layout": "list",
+                                                      "items": [
+                                                        { "id": "tcv_101", "kind": "cm", "label": "TCV_101", "subtitle": "Jacket control valve", "path": "SITE01/AREA1/TK_101/EM_COOL/TCV_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "TCV_101" } } },
+                                                        { "id": "tic_101", "kind": "cm", "label": "TIC_101", "subtitle": "Temperature PID loop", "path": "SITE01/AREA1/TK_101/EM_COOL/TIC_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "TIC_101" } } }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "id": "em_agitation",
+                                                  "kind": "em",
+                                                  "label": "Agitation",
+                                                  "subtitle": "EM_Agitation · TK-101",
+                                                  "path": "SITE01/AREA1/TK_101/EM_AGIT",
+                                                  "display": { "label": "Unit screen (Agitation)", "level": "L2", "view": "Units/Tank", "params": { "em": "EM_Agitation" } },
+                                                  "sections": [
+                                                    {
+                                                      "title": "Control modules",
+                                                      "layout": "list",
+                                                      "items": [
+                                                        { "id": "mtr_101", "kind": "cm", "label": "MTR_101", "subtitle": "Agitator VFD", "path": "SITE01/AREA1/TK_101/EM_AGIT/MTR_101", "display": { "level": "L2", "view": "Units/Tank", "params": { "cm": "MTR_101" } } }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        { "id": "tk_102", "kind": "unit", "label": "TK-102", "path": "SITE01/AREA1/TK_102", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } },
+                                        { "id": "tk_103", "kind": "unit", "label": "TK-103", "path": "SITE01/AREA1/TK_103", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } },
+                                        { "id": "tk_104", "kind": "unit", "label": "TK-104", "path": "SITE01/AREA1/TK_104", "display": { "label": "Unit screen", "level": "L2", "view": "Units/Tank" } }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                { "id": "area_2", "kind": "area", "label": "Process Area 2", "subtitle": "Packaging & Fill", "path": "SITE01/AREA2", "display": { "label": "Area 2 overview", "level": "L2", "view": "Areas/Area2" } }
+                              ]
+                            },
+                            {
+                              "title": "Plant services",
+                              "layout": "list",
+                              "items": [
+                                { "id": "svc_cip", "kind": "service", "label": "CIP Skid", "path": "SITE01/CIP", "display": { "label": "CIP overview", "level": "L2", "view": "Services/CIP" } },
+                                { "id": "svc_util", "kind": "service", "label": "Utilities", "path": "SITE01/UTIL", "display": { "label": "Utilities overview", "level": "L2", "view": "Services/Utilities" } }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "alarms": {
+                        "SITE01/AREA1/TK_101/EM_AGIT/MTR_101": { "priority": "p1", "count": 1, "unack": true },
+                        "SITE01/AREA1/TK_101/EM_COOL/TCV_101": { "priority": "p2", "count": 1, "unack": false },
+                        "SITE01/AREA1/TK_103": { "priority": "p3", "count": 2, "unack": false },
+                        "SITE01/UTIL": { "priority": "p4", "count": 1, "unack": false },
+                        "SITE01/CIP": { "priority": "diagnostic", "count": 1, "unack": false }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "ia.container.flex",
+                "meta": { "name": "NotesCard" },
+                "position": { "grow": 1, "basis": "360px" },
+                "props": {
+                  "direction": "column",
+                  "style": { "classes": "fg-card fg-p-5 fg-gap-3" }
+                },
+                "children": [
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "CardHead" },
+                    "props": {
+                      "text": "Configurable Appearance, Icons & Forge Styling",
+                      "style": { "classes": "fg-text-lg fg-font-bold" }
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "ActiveStyleLabel" },
+                    "props": {
+                      "text": "Active Row Style (props.activeStyle)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "ActiveStyleRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveLeftBarBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'left-bar'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Left Bar", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActivePillBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'pill'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Soft Pill", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveFilledBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'filled'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Filled", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveOutlineBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'outline'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Outline", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "IconStyleLabel" },
+                    "props": {
+                      "text": "Icon Container & Visibility (props.iconStyle)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "IconStyleRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconSubtleBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'subtle'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Subtle Box", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconTintedBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'tinted'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Tinted Box", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconPlainBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'none'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Plain Icons", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconHideBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.iconStyle.show = False"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Hide Icons", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "SurfaceLabel" },
+                    "props": {
+                      "text": "Sidebar Surface (props.surface)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "SurfaceRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceSubtleBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'subtle'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Subtle", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceDefaultBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'default'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Default", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceInvertedBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'inverted'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Inverted Dark", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "AlarmTickBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('MainWorkspace').getChild('DemoGrid').getChild('DrilldownCard').getChild('Isa95DrilldownNav')\n\tnav.props.alarms['SITE01/AREA1/TK_102'] = {'priority': 'p2', 'count': 1, 'unack': True}"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Simulate Alarm Tick", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Banner1" },
+                    "props": {
+                      "text": "Icons support Lucide names, Ignition native Perspective icon paths (e.g. 'material/tune' on PID Loops), or image/SVG URLs — styled via props.iconStyle and props.classNames (fg-* or Designer Style Classes).",
+                      "style": { "classes": "fg-alert fg-alert-info" }
+                    }
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "Banner2" },
+                    "props": {
+                      "text": "Center: mode='drilldown' — ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy with ISA-18.2 alarm rollups, stacked parent breadcrumbs, HERE + L1/L2 chips, and zero-motion ISA-101 mode.",
+                      "style": { "classes": "fg-alert fg-alert-success" }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -31,6 +31,7 @@ body:
         - forge.ui.alert-dialog
         - forge.ui.tabs
         - forge.ui.accordion
+        - forge.ui.side-nav
         - Zero-Preflight fg-* CSS / Tailwind v4 / SCSS
         - Gateway Delegates / RPC
         - Designer / Schemas / Icons

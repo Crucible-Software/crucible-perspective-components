@@ -387,6 +387,22 @@ object ForgeComponents {
         ),
     )
 
+    // ===== v0.5 Navigation =====
+    val SIDE_NAV = ForgeComponentSpec(
+        id = "forge.ui.side-nav",
+        bundleKey = "side-nav",
+        name = "Side Nav",
+        defaultMetaName = "SideNav",
+        description = "Industrial side navigation supporting collapsible sticky sections, icon rail with hover flyouts, Ctrl+K quick search, ISA-95 drill-down hierarchy, and ISA-18.2 alarm priority marks & rollups.",
+        events = listOf(
+            ForgeEventSpec("onNavigate", "Fired when a navigation item, search result, or display link is selected."),
+            ForgeEventSpec("onFooterClick", "Fired when a pinned footer action is clicked."),
+            ForgeEventSpec("onAlarmListClick", "Fired when the alarm summary bar's Alarm List action is clicked."),
+            ForgeEventSpec("onCollapseChange", "Fired when the sidebar collapses to icon rail or expands."),
+            ForgeEventSpec("onLevelChange", "Fired when drilling up or down an ISA-95 hierarchy level."),
+        ),
+    )
+
     val ALL: List<ForgeComponentSpec> = listOf(
         DATE_TIME_RANGE_PICKER,
         FLOW_DIAGRAM,
@@ -412,5 +428,6 @@ object ForgeComponents {
         ALERT_DIALOG,
         TABS,
         ACCORDION,
+        SIDE_NAV,
     )
 }

@@ -11,6 +11,10 @@
     "/v3": {
       "title": "Forge UI Kit — v0.3 Showcase (shadcn Pack 2 & Zero-Preflight fg-* CSS)",
       "viewPath": "ShowcaseV3"
+    },
+    "/sidenav": {
+      "title": "Forge UI Kit — Side Nav Showcase (Sticky Sections, Icon Rail & ISA-95 Drilldown)",
+      "viewPath": "ShowcaseSideNav"
     }
   },
   "sharedDocks": {
