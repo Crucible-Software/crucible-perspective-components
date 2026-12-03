@@ -42,51 +42,55 @@ try {
   await drillNav.waitFor({ state: 'visible', timeout: 15_000 })
   await pause(900)
 
-  // 1. Navigate drilldown drawer up to Process Area 1 so the 2-column unit grid + alarm rollups are showcased,
-  //    then capture the expanded dual-mode Light screenshot
+  // 1. Navigate drilldown drawer up to Process Area 1 so the 2-column unit grid + alarm rollups are visible,
+  //    then capture the expanded dual-mode Light screenshot (Forge left-bar active style + subtle icon boxes)
   await drillNav.getByTestId('forge-sidenav-stack-area_1').click()
   await drillNav.getByTestId('forge-sidenav-grid-tk_101').waitFor({ state: 'visible', timeout: 10_000 })
   await pause(900)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-sidenav-expanded.png') })
   await pause(500)
 
-  // 2. Drill back into TK-101 -> Cooling -> TCV_101 to show deep ISA-95 breadcrumb stack + CM list
-  await drillNav.getByTestId('forge-sidenav-grid-tk_101').click()
-  await pause(650)
-  await drillNav.getByTestId('forge-sidenav-node-em_cooling').click()
+  // 2. Demonstrate live appearance & icon styling configurability
+  await page.getByRole('button', { name: 'Filled' }).click()
+  await pause(550)
+  await page.getByRole('button', { name: 'Tinted Box' }).click()
+  await pause(550)
+  await page.getByRole('button', { name: 'Inverted Dark' }).click()
   await pause(800)
-
-  // 3. Demonstrate sticky section folding + nested item expansion on the left sidebar
-  await sectionsNav.getByTestId('forge-sidenav-section-head-overview').click()
-  await pause(500)
-  await sectionsNav.getByTestId('forge-sidenav-item-stock').click()
-  await pause(650)
-  await sectionsNav.getByTestId('forge-sidenav-section-head-overview').click()
+  await page.getByRole('button', { name: 'Subtle', exact: true }).click()
+  await page.getByRole('button', { name: 'Left Bar' }).click()
+  await page.getByRole('button', { name: 'Subtle Box' }).click()
   await pause(450)
+
+  // 3. Drill back into TK-101 -> Cooling -> TCV_101 to show deep ISA-95 breadcrumb stack + CM list
+  await drillNav.getByTestId('forge-sidenav-grid-tk_101').click()
+  await pause(550)
+  await drillNav.getByTestId('forge-sidenav-node-em_cooling').click()
+  await pause(700)
 
   // 4. Open Ctrl+K Quick Search modal and filter by keyword ("gauges" -> Calibration)
   await sectionsNav.getByTestId('forge-sidenav-search-trigger').click()
   await sectionsNav.getByTestId('forge-sidenav-search-input').waitFor({ state: 'visible', timeout: 5_000 })
-  await pause(400)
-  await sectionsNav.getByTestId('forge-sidenav-search-input').type('gauges', { delay: 85 })
-  await pause(800)
+  await pause(350)
+  await sectionsNav.getByTestId('forge-sidenav-search-input').type('gauges', { delay: 80 })
+  await pause(750)
   await sectionsNav.getByTestId('forge-sidenav-search-result-0').click()
-  await pause(450)
+  await pause(400)
 
-  // 5. Collapse sidebar to 58px icon rail + open Maintenance hover/click flyout popover & capture screenshot
+  // 5. Collapse sidebar to 58px icon rail + open Reliability flyout popover & capture screenshot
   await sectionsNav.getByTestId('forge-sidenav-collapse-btn').click()
-  await pause(600)
-  await sectionsNav.getByTestId('forge-sidenav-rail-maintenance').click()
+  await pause(550)
+  await sectionsNav.getByTestId('forge-sidenav-rail-reliability').click()
   await sectionsNav.getByTestId('forge-sidenav-flyout').waitFor({ state: 'visible', timeout: 5_000 })
-  await pause(900)
+  await pause(850)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-sidenav-rail-search.png') })
-  await pause(500)
+  await pause(450)
 
   // 6. Re-expand left sidebar, return drilldown to Process Area 1 unit grid, and toggle live Ignition Dark Theme
   await sectionsNav.getByTestId('forge-sidenav-expand-btn').click()
-  await pause(500)
+  await pause(450)
   await drillNav.getByTestId('forge-sidenav-stack-area_1').click()
-  await pause(500)
+  await pause(450)
   await page.getByRole('button', { name: 'Toggle Ignition Theme' }).click()
   await pause(1200)
   await page.screenshot({ path: resolve(mediaDir, 'showcase-sidenav-dark.png') })

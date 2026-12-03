@@ -8,6 +8,63 @@
     },
     "title": { "type": "string", "default": "Plant" },
     "siteCode": { "type": "string", "default": "PL01" },
+    "showHeader": { "type": "boolean", "default": true },
+    "brandIcon": { "type": "string", "default": "layers" },
+    "brandLogoUrl": { "type": "string", "default": "" },
+    "brandIconStyle": {
+      "type": "string",
+      "enum": ["tinted", "solid", "outlined", "plain", "none"],
+      "default": "tinted"
+    },
+    "activeStyle": {
+      "type": "string",
+      "enum": ["left-bar", "pill", "filled", "outline"],
+      "default": "left-bar"
+    },
+    "surface": {
+      "type": "string",
+      "enum": ["default", "subtle", "elevated", "inverted"],
+      "default": "default"
+    },
+    "iconStyle": {
+      "type": "object",
+      "properties": {
+        "show": { "type": "boolean", "default": true },
+        "size": { "type": "number", "default": 16 },
+        "strokeWidth": { "type": "number", "default": 1.75 },
+        "color": { "type": "string", "default": "" },
+        "activeColor": { "type": "string", "default": "" },
+        "container": {
+          "type": "string",
+          "enum": ["none", "subtle", "tinted", "outlined"],
+          "default": "none"
+        },
+        "radius": { "type": "string", "default": "6px" }
+      },
+      "default": {
+        "show": true,
+        "size": 16,
+        "strokeWidth": 1.75,
+        "color": "",
+        "activeColor": "",
+        "container": "none",
+        "radius": "6px"
+      }
+    },
+    "classNames": {
+      "type": "object",
+      "properties": {
+        "header": { "type": "string", "default": "" },
+        "search": { "type": "string", "default": "" },
+        "sectionHead": { "type": "string", "default": "" },
+        "item": { "type": "string", "default": "" },
+        "activeItem": { "type": "string", "default": "" },
+        "icon": { "type": "string", "default": "" },
+        "badge": { "type": "string", "default": "" },
+        "footer": { "type": "string", "default": "" }
+      },
+      "default": {}
+    },
     "activeItemId": { "type": "string", "default": "" },
     "activePath": { "type": "string", "default": "" },
     "autoMatchUrl": { "type": "boolean", "default": true },
@@ -27,20 +84,20 @@
       "type": "array",
       "default": [
         {
-          "id": "overview",
-          "title": "Overview",
+          "id": "operations",
+          "title": "Operations",
           "icon": "layout-dashboard",
           "items": [
-            { "id": "dashboard", "label": "Dashboard", "icon": "layout-dashboard" },
-            { "id": "plant-floor", "label": "Plant floor", "icon": "factory" }
+            { "id": "overview", "label": "Process Overview", "icon": "layout-dashboard" },
+            { "id": "batches", "label": "Batch Monitor", "icon": "layers" }
           ]
         },
         {
-          "id": "operations",
-          "title": "Operations",
-          "icon": "activity",
+          "id": "automation",
+          "title": "Automation",
+          "icon": "sliders",
           "items": [
-            { "id": "batches", "label": "Batches", "icon": "layers" },
+            { "id": "sequences", "label": "SFC Sequences", "icon": "workflow" },
             { "id": "calibration", "label": "Calibration", "icon": "gauge" }
           ]
         }

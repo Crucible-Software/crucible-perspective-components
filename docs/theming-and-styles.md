@@ -28,7 +28,7 @@ Every Forge component consumes semantic `--forge-*` tokens mapped directly onto 
 
 Switching `session.props.theme` at runtime (for example, `self.session.props.theme = "dark"`) updates all 25 components and all `fg-*` utility classes (`fg-card`, `fg-badge-*`, `fg-alert-*`, `fg-btn-*`) immediately with proper contrast—no page reload needed.
 
-### ISA-101 / High-Performance HMI Token Cascade (`forge.ui.side-nav`)
+### ISA-101 / High-Performance HMI Token Cascade & Configurable Chrome (`forge.ui.side-nav`)
 When a custom Perspective theme publishes ISA-101 chrome and alarm custom properties, `forge.ui.side-nav` adopts them automatically before falling back to `--forge-*` and Ignition's built-in variables:
 
 | Side Nav Role | Cascade Order |
@@ -38,6 +38,13 @@ When a custom Perspective theme publishes ISA-101 chrome and alarm custom proper
 | Panel border & accent | `var(--hmi-border-panel, var(--forge-border-subtle))` / `var(--hmi-chrome-accent, var(--forge-accent))` |
 | Touch target row height | `var(--hmi-text-touch-target, 36px)` (overridable per component via `props.touchTargetPx`) |
 | ISA-18.2 alarm priority marks (`P1`–`P4`, `D`) | `--hmi-alarm-p1`..`--hmi-alarm-p4`, `--hmi-alarm-diagnostic` (with redundant shape + number coding and neutral row chrome) |
+
+In addition to CSS tokens and `props.style`, `forge.ui.side-nav` exposes first-class styling props that integrate directly with Ignition Perspective themes, Designer Style Classes, and Forge `fg-*` utilities:
+
+- **Icons (`props.iconStyle` + per-item `icon` / `iconColor`):** Accepts built-in Lucide names (`"gauge"`, `"workflow"`, `"droplets"`), **Ignition Perspective native icon library paths** (`"material/tune"`, `"ignition/tag"`), or image/SVG URLs (`"/system/images/..."`). Configure `iconStyle: { show, size, strokeWidth, color, activeColor, container: "none" | "subtle" | "tinted" | "outlined", radius }`.
+- **Brand Header:** Configure `showHeader`, `brandIcon`, `brandLogoUrl`, and `brandIconStyle` (`"tinted"` | `"solid"` | `"outlined"` | `"plain"` | `"none"`).
+- **Visual Presets:** Choose `activeStyle` (`"left-bar"` | `"pill"` | `"filled"` | `"outline"`) and `surface` (`"default"` | `"subtle"` | `"elevated"` | `"inverted"` for a dark control-room rail on a light page).
+- **Per-Slot Style Classes (`props.classNames`):** Apply Forge `fg-*` utilities or Ignition Designer Style Classes directly to internal slots (`header`, `search`, `sectionHead`, `item`, `activeItem`, `icon`, `badge`, `footer`) — both direct and Perspective `.psc-*` selectors are expanded automatically.
 
 ### Canvas & Code Editor Components (`ECharts 6`, `CodeMirror 6`)
 Canvas/editor libraries don't read CSS variables directly, so leaving `props.theme = "auto"` enables a `MutationObserver` that watches Ignition's `<html data-theme>` / class / computed background luminance and automatically flips:

@@ -18,108 +18,93 @@
         "position": { "basis": "auto", "shrink": 0 },
         "props": {
           "mode": "sections",
-          "title": "Plant",
-          "siteCode": "PL01",
-          "activeItemId": "calibration",
+          "title": "Forge Plant",
+          "siteCode": "AREA-A",
+          "showHeader": true,
+          "brandIcon": "layers",
+          "brandLogoUrl": "",
+          "brandIconStyle": "tinted",
+          "activeStyle": "left-bar",
+          "surface": "subtle",
+          "iconStyle": {
+            "show": true,
+            "size": 15,
+            "strokeWidth": 1.75,
+            "color": "",
+            "activeColor": "",
+            "container": "subtle",
+            "radius": "6px"
+          },
+          "classNames": {
+            "sectionHead": "fg-uppercase"
+          },
+          "activeItemId": "pid-loops",
           "autoMatchUrl": false,
           "collapsible": true,
-          "expandedWidth": "252px",
+          "expandedWidth": "256px",
           "railWidth": "58px",
           "searchable": true,
-          "searchPlaceholder": "Search pages",
+          "searchPlaceholder": "Quick jump",
           "searchHotkey": "k",
           "showAlarmSummary": false,
           "motion": "smooth",
-          "touchTargetPx": 34,
+          "touchTargetPx": 35,
           "storageKey": "forge-showcase-sidenav",
           "sections": [
             {
-              "id": "overview",
-              "title": "Overview",
+              "id": "operations",
+              "title": "Operations",
               "icon": "layout-dashboard",
               "items": [
-                { "id": "dashboard", "label": "Dashboard", "icon": "layout-dashboard", "badge": 1, "keywords": ["home", "kpi"] },
-                { "id": "plant-floor", "label": "Plant floor", "icon": "factory", "keywords": ["live", "areas"] },
-                { "id": "shift-handover", "label": "Shift handover", "icon": "clipboard-list", "keywords": ["notes", "shift"] },
-                { "id": "my-tasks", "label": "My tasks", "icon": "check-circle" }
-              ]
-            },
-            {
-              "id": "production",
-              "title": "Production",
-              "icon": "layers",
-              "items": [
-                { "id": "lines", "label": "Lines", "icon": "activity" },
-                { "id": "work-orders", "label": "Work orders", "icon": "clipboard-list", "badge": 98, "keywords": ["wo", "orders"] },
-                { "id": "schedule", "label": "Schedule", "icon": "calendar", "badge": 3 },
-                { "id": "recipes", "label": "Recipes", "icon": "flask-conical" },
-                { "id": "batches", "label": "Batches", "icon": "layers", "keywords": ["lot", "sfc"] }
-              ]
-            },
-            {
-              "id": "quality",
-              "title": "Quality",
-              "icon": "flask-conical",
-              "items": [
-                { "id": "inspections", "label": "Inspections", "icon": "check-circle" },
-                { "id": "holds", "label": "Holds", "icon": "shield-alert", "badge": 4, "badgeVariant": "danger", "alarm": { "priority": "p1", "count": 1, "unack": true } },
-                { "id": "ncr", "label": "Nonconformances", "icon": "file-text", "badge": 1, "keywords": ["ncr", "quality"] },
-                { "id": "spc", "label": "SPC charts", "icon": "bar-chart-3" }
-              ]
-            },
-            {
-              "id": "maintenance",
-              "title": "Maintenance",
-              "icon": "wrench",
-              "items": [
-                { "id": "work-requests", "label": "Work requests", "icon": "wrench", "badge": 5 },
-                { "id": "pm-plans", "label": "Preventive plans", "icon": "calendar" },
-                { "id": "assets", "label": "Assets", "icon": "cpu" },
-                { "id": "downtime", "label": "Downtime", "icon": "activity", "badge": 8, "badgeVariant": "warning", "alarm": { "priority": "p2", "count": 2, "unack": false } },
-                { "id": "calibration", "label": "Calibration", "icon": "gauge", "keywords": ["gauges", "instruments"] }
-              ]
-            },
-            {
-              "id": "inventory",
-              "title": "Inventory",
-              "icon": "package",
-              "items": [
+                { "id": "process-overview", "label": "Process Overview", "icon": "layout-dashboard", "keywords": ["home", "kpi"] },
+                { "id": "batch-monitor", "label": "Batch Monitor", "icon": "layers", "badge": 4, "keywords": ["lot", "running"] },
                 {
-                  "id": "stock",
-                  "label": "Stock",
-                  "icon": "package",
-                  "badge": 6,
+                  "id": "tank-farm",
+                  "label": "Tank Farm",
+                  "icon": "droplets",
                   "children": [
-                    { "id": "raw-materials", "label": "Raw materials" },
-                    { "id": "finished-goods", "label": "Finished goods" }
+                    { "id": "north-row", "label": "North Row" },
+                    { "id": "south-row", "label": "South Row" }
                   ]
                 },
-                { "id": "receive", "label": "Receive", "icon": "truck" },
-                { "id": "shipping", "label": "Shipping", "icon": "truck" }
+                { "id": "shift-log", "label": "Shift Log", "icon": "clipboard-list", "keywords": ["handover", "notes"] }
               ]
             },
             {
-              "id": "reporting",
-              "title": "Reporting",
-              "icon": "bar-chart-3",
+              "id": "automation",
+              "title": "Automation",
+              "icon": "sliders",
               "items": [
-                { "id": "oee", "label": "OEE", "icon": "bar-chart-3", "badge": 7 },
-                { "id": "energy", "label": "Energy", "icon": "thermometer" }
+                { "id": "sfc-sequences", "label": "SFC Sequences", "icon": "workflow", "badge": 2, "keywords": ["charts", "steps"] },
+                { "id": "pid-loops", "label": "PID Loops", "icon": "material/tune", "keywords": ["tuning", "control"] },
+                { "id": "interlocks", "label": "Interlocks", "icon": "shield-alert", "badge": 1, "badgeVariant": "danger", "alarm": { "priority": "p1", "count": 1, "unack": true } },
+                { "id": "recipe-editor", "label": "Recipe Editor", "icon": "flask-conical" }
               ]
             },
             {
-              "id": "admin",
-              "title": "Admin",
-              "icon": "settings",
+              "id": "reliability",
+              "title": "Reliability",
+              "icon": "wrench",
               "items": [
-                { "id": "users", "label": "Users", "icon": "users" },
-                { "id": "system-settings", "label": "System settings", "icon": "settings" },
-                { "id": "archive", "label": "Archive (no access)", "icon": "file-text", "disabled": true }
+                { "id": "asset-health", "label": "Asset Health", "icon": "cpu" },
+                { "id": "cip-cycles", "label": "CIP Cycles", "icon": "flame", "badge": 3 },
+                { "id": "calibration", "label": "Calibration", "icon": "gauge", "badge": 2, "badgeVariant": "warning", "alarm": { "priority": "p2", "count": 2, "unack": false }, "keywords": ["gauges", "instruments", "sensors"] },
+                { "id": "work-queue", "label": "Work Queue", "icon": "wrench", "badge": 12 }
+              ]
+            },
+            {
+              "id": "system",
+              "title": "System",
+              "icon": "server",
+              "items": [
+                { "id": "historian", "label": "Historian Tags", "icon": "database" },
+                { "id": "gateways", "label": "Gateways", "icon": "server" },
+                { "id": "audit-trail", "label": "Audit Trail (restricted)", "icon": "file-text", "disabled": true }
               ]
             }
           ],
           "footerItems": [
-            { "id": "all-demos", "label": "All demos", "icon": "home", "url": "/" }
+            { "id": "all-demos", "label": "All Showcases", "icon": "home", "url": "/" }
           ]
         }
       },
@@ -215,6 +200,8 @@
                       "mode": "drilldown",
                       "title": "Plant 01",
                       "siteCode": "ISA-95",
+                      "brandIcon": "factory",
+                      "brandIconStyle": "outlined",
                       "activePath": "SITE01/AREA1/TK_101",
                       "autoMatchUrl": false,
                       "collapsible": false,
@@ -356,15 +343,236 @@
                     "type": "ia.display.label",
                     "meta": { "name": "CardHead" },
                     "props": {
-                      "text": "One Component, Two Industrial Navigation Modes",
+                      "text": "Configurable Appearance, Icons & Forge Styling",
                       "style": { "classes": "fg-text-lg fg-font-bold" }
                     }
                   },
                   {
                     "type": "ia.display.label",
+                    "meta": { "name": "ActiveStyleLabel" },
+                    "props": {
+                      "text": "Active Row Style (props.activeStyle)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "ActiveStyleRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveLeftBarBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'left-bar'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Left Bar", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActivePillBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'pill'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Soft Pill", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveFilledBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'filled'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Filled", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "ActiveOutlineBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.activeStyle = 'outline'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Outline", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "IconStyleLabel" },
+                    "props": {
+                      "text": "Icon Container & Visibility (props.iconStyle)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "IconStyleRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconSubtleBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'subtle'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Subtle Box", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconTintedBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'tinted'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Tinted Box", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconPlainBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tnav = self.view.getChild('root').getChild('PlantSideNav')\n\tnav.props.iconStyle.show = True\n\tnav.props.iconStyle.container = 'none'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Plain Icons", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "IconHideBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.iconStyle.show = False"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Hide Icons", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
+                    "meta": { "name": "SurfaceLabel" },
+                    "props": {
+                      "text": "Sidebar Surface (props.surface)",
+                      "style": { "classes": "fg-text-xs fg-font-semibold fg-uppercase fg-text-muted" }
+                    }
+                  },
+                  {
+                    "type": "ia.container.flex",
+                    "meta": { "name": "SurfaceRow" },
+                    "props": { "direction": "row", "style": { "gap": "8px", "flexWrap": "wrap" } },
+                    "children": [
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceSubtleBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'subtle'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Subtle", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceDefaultBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'default'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Default", "style": { "classes": "fg-btn" } }
+                      },
+                      {
+                        "type": "ia.input.button",
+                        "meta": { "name": "SurfaceInvertedBtn" },
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "type": "script",
+                              "scope": "G",
+                              "config": {
+                                "script": "\tself.view.getChild('root').getChild('PlantSideNav').props.surface = 'inverted'"
+                              }
+                            }
+                          }
+                        },
+                        "props": { "text": "Inverted Dark", "style": { "classes": "fg-btn" } }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ia.display.label",
                     "meta": { "name": "Banner1" },
                     "props": {
-                      "text": "Left: mode='sections' — Sticky folding section headers (persisted in localStorage), Ctrl+K quick search across keywords, collapsible 58px icon rail with hover flyout, badges, ISA-18.2 alarm marks, and disabled no-access rows.",
+                      "text": "Icons support Lucide names, Ignition native Perspective icon paths (e.g. 'material/tune' on PID Loops), or image/SVG URLs — styled via props.iconStyle and props.classNames (fg-* or Designer Style Classes).",
                       "style": { "classes": "fg-alert fg-alert-info" }
                     }
                   },
@@ -372,16 +580,8 @@
                     "type": "ia.display.label",
                     "meta": { "name": "Banner2" },
                     "props": {
-                      "text": "Center: mode='drilldown' — ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy with alarm summary strip (P1–P4 & Diagnostic shapes), prefix-based alarm rollups, parent breadcrumb stack, HERE + L1/L2 chips, and zero-motion ISA-101 mode.",
+                      "text": "Center: mode='drilldown' — ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy with ISA-18.2 alarm rollups, stacked parent breadcrumbs, HERE + L1/L2 chips, and zero-motion ISA-101 mode.",
                       "style": { "classes": "fg-alert fg-alert-success" }
-                    }
-                  },
-                  {
-                    "type": "ia.display.label",
-                    "meta": { "name": "Banner3" },
-                    "props": {
-                      "text": "Automatic Theme Cascade: reads --hmi-chrome-bg, --hmi-chrome-fg, --hmi-surface-inset, --hmi-alarm-p1..p4, and --hmi-text-touch-target when present in a custom ISA-101 theme, falling back cleanly to Ignition Perspective light/dark variables.",
-                      "style": { "classes": "fg-alert" }
                     }
                   }
                 ]

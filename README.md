@@ -112,7 +112,7 @@ Each component compiles to its own per-component UMD asset (`/res/forge-ui/forge
 
 | Component | Type ID | Library | Highlights |
 |---|---|---|---|
-| **Side Nav** | `forge.ui.side-nav` | Custom React + `lucide-react` | Dual-mode navigation: **`sections`** (sticky collapsible headers persisted in `localStorage`, `Ctrl+K` quick-search modal, 58px icon rail with flyout, badges, disabled rows, footer actions) and **`drilldown`** (ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy, ISA-18.2 shape+number alarm summary & prefix rollups, stacked parent breadcrumbs, `motion: "none"` ISA-101 mode, `--hmi-*` theme cascade) |
+| **Side Nav** | `forge.ui.side-nav` | Custom React + `lucide-react` | Dual-mode navigation: **`sections`** (sticky collapsible headers in `localStorage`, `Ctrl+K` quick-search modal, 58px icon rail with flyout, badges, disabled rows, footer actions) and **`drilldown`** (ISA-95 Plant → Area → 2-Column Unit Grid → EM → CM hierarchy, ISA-18.2 shape+number alarm summary & prefix rollups, stacked parent breadcrumbs, `motion: "none"` ISA-101 mode). Fully configurable **icons** (Lucide, Ignition Perspective `material/*` paths, image/SVG URLs, `iconStyle` box/size/stroke/color), **brand logo**, `activeStyle` (`left-bar`/`pill`/`filled`/`outline`), `surface` (`default`/`subtle`/`elevated`/`inverted`), per-slot `classNames` (`fg-*` & Designer Style Classes), and `--hmi-*` theme cascade |
 | **Command Palette** | `forge.ui.command-palette` | `cmdk` + `@radix-ui/react-dialog` | Keyboard-first `⌘K`/`Ctrl+K` quick jumper for Views, equipment faceplates, and operator actions |
 | **Toaster** | `forge.ui.toaster` | `sonner` | Non-blocking stacked operator toast notifications (`default`/`success`/`info`/`warning`/`error`), triggerable via props or Python `notify()` |
 | **Sheet** | `forge.ui.sheet` | `@radix-ui/react-dialog` | Slide-over drawer (left/right/top/bottom) mounting any **live embedded Perspective View** with parameters |
@@ -268,7 +268,7 @@ self.getSibling("ProcessChart").runJavaScriptAsync(
 ## Build & Verify
 
 ```sh
-# 1. Web typecheck + unit tests (34 Vitest specs)
+# 1. Web typecheck + unit tests (35 Vitest specs)
 cd web && npm install --legacy-peer-deps && npm run typecheck && npm test
 
 # 2. Kotlin tests + Ignition 8.3 .modl + importable showcase project zip

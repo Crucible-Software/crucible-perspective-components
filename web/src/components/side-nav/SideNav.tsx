@@ -10,6 +10,7 @@ import {
 import {
   Activity,
   BarChart3,
+  Bell,
   Calendar,
   CheckCircle2,
   ChevronDown,
@@ -17,9 +18,13 @@ import {
   ChevronRight,
   ClipboardList,
   Code2,
+  Compass,
   Cpu,
+  Database,
+  Droplets,
   Factory,
   FileText,
+  Flame,
   FlaskConical,
   Gauge,
   Home,
@@ -30,14 +35,17 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  Server,
   Settings,
   ShieldAlert,
   Sliders,
   Thermometer,
   Truck,
   Users,
+  Workflow,
   Wrench,
   X,
+  Zap,
 } from 'lucide-react'
 import '@/shared/theme.css'
 import './side-nav.css'
@@ -69,6 +77,7 @@ export interface SideNavItemSpec {
   label: string
   subtitle?: string
   icon?: string
+  iconColor?: string
   url?: string
   view?: string
   params?: Record<string, unknown>
@@ -94,14 +103,44 @@ export interface SideNavFooterItemSpec {
   id: string
   label: string
   icon?: string
+  iconColor?: string
   url?: string
   disabled?: boolean
+}
+
+export interface SideNavIconStyleSpec {
+  show?: boolean
+  size?: number
+  strokeWidth?: number
+  color?: string
+  activeColor?: string
+  container?: 'none' | 'subtle' | 'tinted' | 'outlined'
+  radius?: string
+}
+
+export interface SideNavClassNamesSpec {
+  header?: string
+  search?: string
+  sectionHead?: string
+  item?: string
+  activeItem?: string
+  icon?: string
+  badge?: string
+  footer?: string
 }
 
 export interface SideNavProps {
   mode: 'sections' | 'drilldown'
   title: string
   siteCode: string
+  showHeader?: boolean
+  brandIcon?: string
+  brandLogoUrl?: string
+  brandIconStyle?: 'tinted' | 'solid' | 'outlined' | 'plain' | 'none'
+  activeStyle?: 'left-bar' | 'pill' | 'filled' | 'outline'
+  surface?: 'default' | 'subtle' | 'elevated' | 'inverted'
+  iconStyle?: SideNavIconStyleSpec
+  classNames?: SideNavClassNamesSpec
   activeItemId: string
   activePath: string
   autoMatchUrl: boolean
@@ -157,12 +196,86 @@ const ICON_MAP: Record<string, LucideIcon> = {
   truck: Truck,
   shipping: Truck,
   'check-circle': CheckCircle2,
+  workflow: Workflow,
+  sfc: Workflow,
+  database: Database,
+  historian: Database,
+  server: Server,
+  gateway: Server,
+  bell: Bell,
+  compass: Compass,
+  droplets: Droplets,
+  cip: Droplets,
+  flame: Flame,
+  zap: Zap,
+  energy: Zap,
 }
 
-function renderIcon(name?: string, size = 16): React.ReactNode {
+/**
+ * Expands a space-separated list of Forge `fg-*` utilities or Ignition Designer
+ * Style Classes so both direct selectors (`.fg-*`) and Perspective-prefixed
+ * selectors (`.psc-*`) match seamlessly.
+ */
+function expandPerspectiveClasses(raw?: string): string {
+  if (!raw || !raw.trim()) return ''
+  const out: string[] = []
+  for (const token of raw.trim().split(/\s+/)) {
+    if (!token) continue
+    out.push(token)
+    if (!token.startsWith('psc-')) {
+      out.push(`psc-${token}`)
+    }
+  }
+  return out.join(' ')
+}
+
+function renderIcon(name?: string, size = 16, strokeWidth = 1.75): React.ReactNode {
   if (!name) return null
-  const IconComp = ICON_MAP[name.toLowerCase()] ?? LayoutDashboard
-  return <IconComp size={size} />
+  const trimmed = name.trim()
+  if (!trimmed) return null
+
+  // 1. Image or SVG URL (e.g., /system/images/..., https://..., data:image/...)
+  if (
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('data:image/')
+  ) {
+    return (
+      <img
+        src={trimmed}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        style={{ width: size, height: size, objectFit: 'contain' }}
+      />
+    )
+  }
+
+  // 2. Ignition Perspective native icon library path (e.g., material/tune, ignition/tag)
+  const slashIdx = trimmed.indexOf('/')
+  if (slashIdx > 0 && slashIdx < trimmed.length - 1) {
+    const library = trimmed.slice(0, slashIdx)
+    const iconId = trimmed.slice(slashIdx + 1)
+    const href = `/data/perspective/icons/${library}.svg#${iconId}`
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        fill="currentColor"
+        aria-hidden="true"
+        data-ignition-icon={trimmed}
+      >
+        <use href={href} xlinkHref={href} />
+      </svg>
+    )
+  }
+
+  // 3. Built-in Lucide icon map
+  const IconComp = ICON_MAP[trimmed.toLowerCase()] ?? LayoutDashboard
+  return <IconComp size={size} strokeWidth={strokeWidth} />
 }
 
 function dotColorForPriority(priority: AlarmPriority): string {
@@ -578,6 +691,26 @@ export function SideNavComponent({
   const currentNode = stack[stack.length - 1] ?? rootNode
   const parentStack = stack.slice(0, -1)
 
+  const iconCfg = props.iconStyle ?? {}
+  const showIcons = iconCfg.show !== false
+  const iconSize = Math.max(12, Math.min(28, Number(iconCfg.size) || 16))
+  const iconStrokeWidth = Math.max(1, Math.min(3, Number(iconCfg.strokeWidth) || 1.75))
+  const iconContainer = iconCfg.container ?? 'none'
+  const activeStyle = props.activeStyle ?? 'left-bar'
+  const surface = props.surface ?? 'default'
+  const brandIconStyle = props.brandIconStyle ?? 'tinted'
+  const brandIconName = props.brandIcon !== undefined ? props.brandIcon : 'layers'
+  const showHeader = props.showHeader !== false
+  const cls = props.classNames ?? {}
+  const slotHeaderCls = expandPerspectiveClasses(cls.header)
+  const slotSearchCls = expandPerspectiveClasses(cls.search)
+  const slotSectionHeadCls = expandPerspectiveClasses(cls.sectionHead)
+  const slotItemCls = expandPerspectiveClasses(cls.item)
+  const slotActiveItemCls = expandPerspectiveClasses(cls.activeItem)
+  const slotIconCls = expandPerspectiveClasses(cls.icon)
+  const slotBadgeCls = expandPerspectiveClasses(cls.badge)
+  const slotFooterCls = expandPerspectiveClasses(cls.footer)
+
   const renderBadge = (item: SideNavItemSpec) => {
     if (item.badge === undefined || item.badge === null || item.badge === '') return null
     const variantClass =
@@ -588,7 +721,30 @@ export function SideNavComponent({
           : item.badgeVariant === 'pill'
             ? 'is-pill'
             : ''
-    return <span className={`forge-sidenav-badge ${variantClass}`}>{String(item.badge)}</span>
+    return (
+      <span className={`forge-sidenav-badge ${variantClass} ${slotBadgeCls}`.trim()}>
+        {String(item.badge)}
+      </span>
+    )
+  }
+
+  const renderBrandGraphic = (size = 16) => {
+    if (props.brandLogoUrl) {
+      return (
+        <img
+          src={props.brandLogoUrl}
+          alt={props.title || 'Logo'}
+          className="forge-sidenav-brand-logo"
+          data-testid="forge-sidenav-brand-logo"
+        />
+      )
+    }
+    if (brandIconStyle === 'none' || !brandIconName) return null
+    return (
+      <span className="forge-sidenav-brand-icon" aria-hidden="true" data-testid="forge-sidenav-brand-icon">
+        {renderIcon(brandIconName, size, iconStrokeWidth)}
+      </span>
+    )
   }
 
   const renderSectionItem = (item: SideNavItemSpec, sectionId: string) => {
@@ -602,7 +758,7 @@ export function SideNavComponent({
         <button
           type="button"
           disabled={Boolean(item.disabled)}
-          className={`forge-sidenav-item ${active ? 'is-active' : ''}`}
+          className={`forge-sidenav-item ${slotItemCls} ${active ? `is-active ${slotActiveItemCls}` : ''}`.trim()}
           aria-current={active ? 'page' : undefined}
           data-testid={`forge-sidenav-item-${item.id}`}
           onClick={() => {
@@ -626,7 +782,14 @@ export function SideNavComponent({
           }}
         >
           <span className="forge-sidenav-item-main">
-            {item.icon && <span className="forge-sidenav-item-icon">{renderIcon(item.icon, 15)}</span>}
+            {showIcons && item.icon && (
+              <span
+                className={`forge-sidenav-item-icon ${slotIconCls}`.trim()}
+                style={item.iconColor && !active ? { color: item.iconColor } : undefined}
+              >
+                {renderIcon(item.icon, iconSize, iconStrokeWidth)}
+              </span>
+            )}
             <span className="forge-sidenav-item-text">
               <span className="forge-sidenav-item-label">{item.label}</span>
               {item.subtitle && <span className="forge-sidenav-item-sub">{item.subtitle}</span>}
@@ -661,6 +824,12 @@ export function SideNavComponent({
   }
 
   const emitted = emit({ classes: ['forge-root', 'forge-sidenav', collapsed ? 'is-collapsed' : ''] })
+  const navVars: Record<string, string> = {
+    '--sn-row-height': `${touchPx}px`,
+  }
+  if (iconCfg.color) navVars['--sn-icon-color'] = iconCfg.color
+  if (iconCfg.activeColor) navVars['--sn-icon-active-color'] = iconCfg.activeColor
+  if (iconCfg.radius) navVars['--sn-icon-radius'] = iconCfg.radius
 
   return (
     <nav
@@ -670,10 +839,14 @@ export function SideNavComponent({
       data-mode={mode}
       data-motion={props.motion === 'none' ? 'none' : 'smooth'}
       data-collapsed={collapsed ? 'true' : 'false'}
+      data-active-style={activeStyle}
+      data-surface={surface}
+      data-brand-style={brandIconStyle}
+      data-icon-container={iconContainer}
       style={{
         ...(emitted.style ?? {}),
+        ...navVars,
         width: navWidth,
-        ['--sn-row-height' as string]: `${touchPx}px`,
       }}
       onKeyDown={(e) => {
         if (
@@ -689,45 +862,49 @@ export function SideNavComponent({
       }}
     >
       {/* Header */}
-      <div className="forge-sidenav-header">
-        {!collapsed ? (
-          <>
-            <div className="forge-sidenav-brand">
-              <span className="forge-sidenav-brand-icon" aria-hidden="true">
-                <Factory size={16} />
-              </span>
-              <span className="forge-sidenav-brand-title">{props.title || 'Plant'}</span>
-              {props.siteCode && <span className="forge-sidenav-site-badge">{props.siteCode}</span>}
-            </div>
-            {props.collapsible !== false && (
-              <button
-                type="button"
-                className="forge-sidenav-icon-btn"
-                aria-label="Collapse sidebar"
-                data-testid="forge-sidenav-collapse-btn"
-                onClick={() => setCollapsedState(true)}
-              >
-                <PanelLeftClose size={16} />
-              </button>
-            )}
-          </>
-        ) : (
-          <button
-            type="button"
-            className="forge-sidenav-brand-icon"
-            style={{ border: 0, cursor: 'pointer' }}
-            aria-label="Expand sidebar"
-            data-testid="forge-sidenav-expand-btn"
-            onClick={() => setCollapsedState(false)}
-          >
-            <Factory size={16} />
-          </button>
-        )}
-      </div>
+      {showHeader && (
+        <div className={`forge-sidenav-header ${slotHeaderCls}`.trim()}>
+          {!collapsed ? (
+            <>
+              <div className="forge-sidenav-brand">
+                {renderBrandGraphic(16)}
+                <span className="forge-sidenav-brand-title">{props.title || 'Plant'}</span>
+                {props.siteCode && <span className="forge-sidenav-site-badge">{props.siteCode}</span>}
+              </div>
+              {props.collapsible !== false && (
+                <button
+                  type="button"
+                  className="forge-sidenav-icon-btn"
+                  aria-label="Collapse sidebar"
+                  data-testid="forge-sidenav-collapse-btn"
+                  onClick={() => setCollapsedState(true)}
+                >
+                  <PanelLeftClose size={16} strokeWidth={iconStrokeWidth} />
+                </button>
+              )}
+            </>
+          ) : (
+            <button
+              type="button"
+              className="forge-sidenav-brand-icon"
+              style={{ cursor: 'pointer' }}
+              aria-label="Expand sidebar"
+              data-testid="forge-sidenav-expand-btn"
+              onClick={() => setCollapsedState(false)}
+            >
+              {props.brandLogoUrl ? (
+                <img src={props.brandLogoUrl} alt="" style={{ width: 18, height: 18, objectFit: 'contain' }} />
+              ) : (
+                renderIcon(brandIconName || 'panel-left', 16, iconStrokeWidth)
+              )}
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Search Trigger */}
       {props.searchable !== false && (
-        <div className="forge-sidenav-search-wrap">
+        <div className={`forge-sidenav-search-wrap ${slotSearchCls}`.trim()}>
           {!collapsed ? (
             <button
               type="button"
@@ -823,7 +1000,11 @@ export function SideNavComponent({
                       )
                     }}
                   >
-                    {renderIcon(sec.icon || sec.items[0]?.icon || 'layout-dashboard', 17)}
+                    {renderIcon(
+                      sec.icon || sec.items[0]?.icon || 'layout-dashboard',
+                      Math.max(17, iconSize),
+                      iconStrokeWidth,
+                    )}
                     {secAlarm && (
                       <span
                         className="forge-sidenav-rail-dot"
@@ -1031,7 +1212,7 @@ export function SideNavComponent({
               <div key={sec.id} className="forge-sidenav-section" data-testid={`forge-sidenav-section-${sec.id}`}>
                 <button
                   type="button"
-                  className="forge-sidenav-section-head"
+                  className={`forge-sidenav-section-head ${slotSectionHeadCls}`.trim()}
                   aria-expanded={!isFolded}
                   data-testid={`forge-sidenav-section-head-${sec.id}`}
                   onClick={() => toggleSectionFold(sec.id)}
@@ -1072,19 +1253,23 @@ export function SideNavComponent({
 
       {/* Pinned Footer */}
       {(props.collapsible !== false || footerItems.length > 0) && (
-        <div className="forge-sidenav-footer">
+        <div className={`forge-sidenav-footer ${slotFooterCls}`.trim()}>
           {props.collapsible !== false && (
             <button
               type="button"
-              className={collapsed ? 'forge-sidenav-rail-btn' : 'forge-sidenav-item'}
+              className={collapsed ? 'forge-sidenav-rail-btn' : `forge-sidenav-item ${slotItemCls}`.trim()}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               title={collapsed ? 'Expand' : 'Collapse'}
               data-testid="forge-sidenav-footer-collapse"
               onClick={() => setCollapsedState(!collapsed)}
             >
               <span className="forge-sidenav-item-main" style={collapsed ? { justifyContent: 'center' } : undefined}>
-                <span className="forge-sidenav-item-icon">
-                  {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+                <span className={`forge-sidenav-item-icon ${slotIconCls}`.trim()}>
+                  {collapsed ? (
+                    <PanelLeftOpen size={iconSize} strokeWidth={iconStrokeWidth} />
+                  ) : (
+                    <PanelLeftClose size={iconSize} strokeWidth={iconStrokeWidth} />
+                  )}
                 </span>
                 {!collapsed && <span className="forge-sidenav-item-label">Collapse</span>}
               </span>
@@ -1095,7 +1280,7 @@ export function SideNavComponent({
               key={fi.id}
               type="button"
               disabled={Boolean(fi.disabled)}
-              className={collapsed ? 'forge-sidenav-rail-btn' : 'forge-sidenav-item'}
+              className={collapsed ? 'forge-sidenav-rail-btn' : `forge-sidenav-item ${slotItemCls}`.trim()}
               title={fi.label}
               data-testid={`forge-sidenav-footer-${fi.id}`}
               onClick={() =>
@@ -1107,7 +1292,14 @@ export function SideNavComponent({
               }
             >
               <span className="forge-sidenav-item-main" style={collapsed ? { justifyContent: 'center' } : undefined}>
-                {fi.icon && <span className="forge-sidenav-item-icon">{renderIcon(fi.icon, 15)}</span>}
+                {showIcons && fi.icon && (
+                  <span
+                    className={`forge-sidenav-item-icon ${slotIconCls}`.trim()}
+                    style={fi.iconColor ? { color: fi.iconColor } : undefined}
+                  >
+                    {renderIcon(fi.icon, iconSize, iconStrokeWidth)}
+                  </span>
+                )}
                 {!collapsed && <span className="forge-sidenav-item-label">{fi.label}</span>}
               </span>
             </button>
@@ -1234,6 +1426,16 @@ export class SideNavMeta implements ComponentMeta {
       mode: (tree.readString('mode', 'sections') as 'sections' | 'drilldown') ?? 'sections',
       title: tree.readString('title', 'Plant'),
       siteCode: tree.readString('siteCode', 'PL01'),
+      showHeader: tree.readBoolean('showHeader', true),
+      brandIcon: tree.readString('brandIcon', 'layers'),
+      brandLogoUrl: tree.readString('brandLogoUrl', ''),
+      brandIconStyle:
+        (tree.readString('brandIconStyle', 'tinted') as SideNavProps['brandIconStyle']) ?? 'tinted',
+      activeStyle:
+        (tree.readString('activeStyle', 'left-bar') as SideNavProps['activeStyle']) ?? 'left-bar',
+      surface: (tree.readString('surface', 'default') as SideNavProps['surface']) ?? 'default',
+      iconStyle: (tree.read('iconStyle', {}) as SideNavIconStyleSpec) ?? {},
+      classNames: (tree.read('classNames', {}) as SideNavClassNamesSpec) ?? {},
       activeItemId: tree.readString('activeItemId', ''),
       activePath: tree.readString('activePath', ''),
       autoMatchUrl: tree.readBoolean('autoMatchUrl', true),

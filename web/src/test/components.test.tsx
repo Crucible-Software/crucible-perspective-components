@@ -844,4 +844,73 @@ describe('SideNavComponent & ISA-18.2 alarm rollups', () => {
     fireEvent.click(screen.getByTestId('forge-sidenav-alarm-list-btn'))
     expect(events.some((e) => e.name === 'onAlarmListClick')).toBe(true)
   })
+
+  it('supports configurable iconStyle, Ignition material/* icons, surface/activeStyle presets, and fg-* classNames', () => {
+    const { componentProps } = createMockPerspectiveProps<SideNavProps>({
+      mode: 'sections' as const,
+      title: 'Forge Plant',
+      siteCode: 'AREA-A',
+      brandLogoUrl: '/system/images/plant-logo.svg',
+      activeStyle: 'filled' as const,
+      surface: 'inverted' as const,
+      iconStyle: {
+        show: true,
+        size: 18,
+        strokeWidth: 2,
+        container: 'tinted' as const,
+        radius: '8px',
+        color: '#94a3b8',
+      },
+      classNames: {
+        item: 'fg-font-semibold',
+        badge: 'fg-badge-primary',
+      },
+      activeItemId: 'pid-loops',
+      activePath: '',
+      autoMatchUrl: false,
+      collapsed: false,
+      collapsible: true,
+      collapseBreakpoint: 0,
+      expandedWidth: '260px',
+      railWidth: '58px',
+      searchable: true,
+      searchPlaceholder: 'Quick jump',
+      searchHotkey: 'k',
+      showAlarmSummary: false,
+      motion: 'smooth' as const,
+      touchTargetPx: 36,
+      storageKey: '',
+      sections: [
+        {
+          id: 'automation',
+          title: 'Automation',
+          icon: 'sliders',
+          items: [
+            { id: 'pid-loops', label: 'PID Loops', icon: 'material/tune', badge: 6 },
+            { id: 'sfc', label: 'SFC Sequences', icon: 'workflow' },
+          ],
+        },
+      ],
+      hierarchy: {},
+      alarms: {},
+      footerItems: [],
+    })
+
+    const { container } = render(<SideNavComponent {...componentProps} />)
+    const nav = screen.getByTestId('forge-side-nav')
+    expect(nav).toHaveAttribute('data-active-style', 'filled')
+    expect(nav).toHaveAttribute('data-surface', 'inverted')
+    expect(nav).toHaveAttribute('data-icon-container', 'tinted')
+    expect(screen.getByTestId('forge-sidenav-brand-logo')).toHaveAttribute('src', '/system/images/plant-logo.svg')
+
+    // Ignition Perspective icon library path renders <svg><use href="/data/perspective/icons/material.svg#tune">
+    const ignIcon = container.querySelector('[data-ignition-icon="material/tune"]')
+    expect(ignIcon).not.toBeNull()
+    expect(ignIcon?.querySelector('use')?.getAttribute('href')).toBe('/data/perspective/icons/material.svg#tune')
+
+    // classNames expand both direct fg-* and Perspective psc-fg-* classes
+    const pidItem = screen.getByTestId('forge-sidenav-item-pid-loops')
+    expect(pidItem.className).toContain('fg-font-semibold')
+    expect(pidItem.className).toContain('psc-fg-font-semibold')
+  })
 })

@@ -10,7 +10,11 @@
   --sn-border: var(--hmi-border-panel, var(--forge-border-subtle, #e2e8f0));
   --sn-accent: var(--hmi-chrome-accent, var(--forge-accent, #2563eb));
   --sn-accent-soft: color-mix(in srgb, var(--sn-accent) 13%, transparent);
+  --sn-accent-border: color-mix(in srgb, var(--sn-accent) 32%, transparent);
   --sn-row-height: var(--hmi-text-touch-target, 36px);
+  --sn-icon-color: var(--sn-secondary);
+  --sn-icon-active-color: var(--sn-accent);
+  --sn-icon-radius: var(--forge-radius, 6px);
 
   display: flex;
   flex-direction: column;
@@ -23,6 +27,28 @@
   user-select: none;
   box-sizing: border-box;
   transition: width 160ms ease;
+}
+
+/* Surface presets */
+.forge-sidenav[data-surface='subtle'] {
+  --sn-bg: var(--hmi-chrome-bg, var(--forge-surface, #f8fafc));
+  --sn-inset: color-mix(in srgb, var(--sn-fg) 6%, var(--sn-bg));
+}
+
+.forge-sidenav[data-surface='elevated'] {
+  --sn-bg: var(--hmi-chrome-bg, var(--forge-surface-elevated, #ffffff));
+  box-shadow: var(--forge-shadow-sm);
+}
+
+.forge-sidenav[data-surface='inverted'] {
+  --sn-bg: #0f172a;
+  --sn-fg: #f8fafc;
+  --sn-secondary: #94a3b8;
+  --sn-inset: #1e293b;
+  --sn-border: #1e293b;
+  --sn-accent: var(--hmi-chrome-accent, var(--forge-accent, #38bdf8));
+  --sn-accent-soft: color-mix(in srgb, var(--sn-accent) 20%, transparent);
+  --sn-accent-border: color-mix(in srgb, var(--sn-accent) 44%, transparent);
 }
 
 .forge-sidenav[data-motion='none'],
@@ -51,12 +77,43 @@
 .forge-sidenav-brand-icon {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  background: var(--sn-accent);
-  color: #ffffff;
+  border-radius: var(--forge-radius, 6px);
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent);
+  border: 1px solid var(--sn-accent-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.forge-sidenav[data-brand-style='solid'] .forge-sidenav-brand-icon {
+  background: var(--sn-accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.forge-sidenav[data-brand-style='outlined'] .forge-sidenav-brand-icon {
+  background: var(--sn-bg);
+  color: var(--sn-fg);
+  border-color: var(--sn-border);
+}
+
+.forge-sidenav[data-brand-style='plain'] .forge-sidenav-brand-icon {
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: var(--sn-accent);
+  border-color: transparent;
+}
+
+.forge-sidenav-brand-logo {
+  height: 24px;
+  max-width: 120px;
+  width: auto;
+  object-fit: contain;
+  display: block;
   flex: 0 0 auto;
 }
 
@@ -245,6 +302,7 @@
 
 /* Nav Row Item */
 .forge-sidenav-item {
+  position: relative;
   width: 100%;
   min-height: var(--sn-row-height);
   display: flex;
@@ -252,8 +310,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  border: 0;
-  border-radius: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--forge-radius, 6px);
   background: transparent;
   color: var(--sn-fg);
   font-family: inherit;
@@ -267,16 +325,63 @@
   background: var(--sn-inset);
 }
 
-.forge-sidenav-item.is-active {
+/* Active Row Styles: left-bar (Forge default), pill, filled, outline */
+.forge-sidenav-item.is-active,
+.forge-sidenav[data-active-style='left-bar'] .forge-sidenav-item.is-active {
+  background: var(--sn-inset);
+  color: var(--sn-fg);
+  font-weight: 600;
+}
+
+.forge-sidenav[data-active-style='left-bar'] .forge-sidenav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sn-accent);
+}
+
+.forge-sidenav[data-active-style='pill'] .forge-sidenav-item.is-active {
   background: var(--sn-accent-soft);
   color: var(--sn-accent);
   font-weight: 600;
+}
+
+.forge-sidenav[data-active-style='filled'] .forge-sidenav-item.is-active {
+  background: var(--sn-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.forge-sidenav[data-active-style='filled'] .forge-sidenav-item.is-active .forge-sidenav-item-sub {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.forge-sidenav[data-active-style='filled'] .forge-sidenav-item.is-active .forge-sidenav-badge {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.forge-sidenav[data-active-style='outline'] .forge-sidenav-item.is-active {
+  background: var(--sn-bg);
+  border-color: var(--sn-accent-border);
+  color: var(--sn-accent);
+  font-weight: 600;
+  box-shadow: var(--forge-shadow-sm);
 }
 
 .forge-sidenav[data-mode='drilldown'] .forge-sidenav-item.is-active {
   background: var(--sn-inset);
   color: var(--sn-fg);
   font-weight: 700;
+  border-color: transparent;
+}
+
+.forge-sidenav[data-mode='drilldown'] .forge-sidenav-item.is-active::before {
+  display: none;
 }
 
 .forge-sidenav-item:disabled {
@@ -293,14 +398,60 @@
 }
 
 .forge-sidenav-item-icon {
-  color: var(--sn-secondary);
+  color: var(--sn-icon-color);
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  border-radius: var(--sn-icon-radius);
+  box-sizing: border-box;
+}
+
+.forge-sidenav-item-icon svg,
+.forge-sidenav-item-icon img {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.forge-sidenav[data-icon-container='subtle'] .forge-sidenav-item-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--sn-inset);
+  border: 1px solid transparent;
+}
+
+.forge-sidenav[data-icon-container='tinted'] .forge-sidenav-item-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--sn-accent-soft);
+  color: var(--sn-accent);
+}
+
+.forge-sidenav[data-icon-container='outlined'] .forge-sidenav-item-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--sn-bg);
+  border: 1px solid var(--sn-border);
 }
 
 .forge-sidenav-item.is-active .forge-sidenav-item-icon {
-  color: inherit;
+  color: var(--sn-icon-active-color);
+}
+
+.forge-sidenav[data-active-style='left-bar'] .forge-sidenav-item.is-active .forge-sidenav-item-icon,
+.forge-sidenav[data-icon-container='subtle'] .forge-sidenav-item.is-active .forge-sidenav-item-icon {
+  background: var(--sn-accent-soft);
+  color: var(--sn-icon-active-color);
+}
+
+.forge-sidenav[data-active-style='filled'] .forge-sidenav-item.is-active .forge-sidenav-item-icon {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: transparent;
+}
+
+.forge-sidenav[data-icon-container='none'] .forge-sidenav-item.is-active .forge-sidenav-item-icon {
+  background: transparent;
 }
 
 .forge-sidenav-item-text {
